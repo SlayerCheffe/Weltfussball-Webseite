@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Weltfussball</title>
+<meta name="description" content="Fußball-Manager für iPhone, iPad, PC und Fernseher">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Weltfussball">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#6060E0">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<style>
+*{box-sizing:border-box}html{background:#6060E0}body{margin:0;min-height:100vh;min-height:100dvh;background:#C4C4C4;font:17px/1.4 Arial,Helvetica,sans-serif;color:#111;-webkit-text-size-adjust:100%}
+.kopf{background:#6060E0;padding:calc(env(safe-area-inset-top,0px) + 14px) 14px 14px;text-align:center;border-bottom:3px solid #000}.kopf svg{display:block;margin:0 auto}
+h1{font:700 40px/1.1 Georgia,"Times New Roman",serif;color:#fff;margin:6px 0 0}
+main{max-width:860px;margin:0 auto;padding:18px calc(14px + env(safe-area-inset-right,0px)) calc(24px + env(safe-area-inset-bottom,0px)) calc(14px + env(safe-area-inset-left,0px))}
+.wahl{display:grid;gap:14px}@media(min-width:700px){.wahl{grid-template-columns:1fr 1fr}}
+a.regel{display:block;background:#fff;border:3px solid #000;border-radius:14px;padding:16px;text-decoration:none;color:#111;position:relative}a.regel:active{transform:scale(.985)}
+.regel b{display:block;font-size:25px;color:#0000C0;margin-bottom:4px}.regel.alt b{color:#800000}.regel ul{margin:8px 0 0;padding-left:19px}.regel li{margin:2px 0}
+.regel .go{display:block;margin-top:13px;background:#00A000;color:#fff;font-weight:700;font-size:19px;text-align:center;border-radius:9px;padding:12px}.regel.alt .go{background:#0000C0}
+.letzt{position:absolute;right:12px;top:-12px;background:#FFD400;border:2px solid #000;border-radius:20px;padding:1px 11px;font-size:13px;font-weight:700}
+.reihe{display:flex;flex-wrap:wrap;gap:9px;margin-top:16px}.reihe a,.reihe button{flex:1;min-width:140px;font:700 16px Arial,sans-serif;background:#fff;border:2px solid #000;border-radius:9px;padding:12px 8px;color:#0000C0;text-align:center;text-decoration:none;cursor:pointer}
+.nt{font-size:14px;color:#444;text-align:center;margin-top:16px}
+dialog{border:3px solid #000;border-radius:12px;padding:0;max-width:720px;width:calc(100% - 20px);max-height:88vh;overflow:auto;background:#C4C4C4}dialog::backdrop{background:rgba(0,0,0,.55)}
+.dk{position:sticky;top:0;background:#6060E0;color:#fff;font-weight:700;font-size:19px;display:flex;justify-content:space-between;align-items:center;padding:9px 9px 9px 15px}.dk button{font:700 18px Arial;background:#fff;border:2px solid #000;border-radius:8px;width:44px;height:38px}
+.karte{background:#fff;border:2px solid #000;border-radius:9px;margin:11px;padding:11px 14px}.karte h2{margin:0 0 5px;font-size:18px;color:#800000}.karte ul{margin:0;padding-left:20px}.karte li{margin:3px 0}.karte a{display:block;padding:9px 0;color:#0000C0;font-weight:700}
+#hin{background:#fff;border:2px solid #00A000;border-radius:9px;padding:10px 13px;margin-bottom:14px;display:none}
+</style>
+</head>
+<body>
+<div class="kopf"><svg width="70" height="70" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="46" fill="#fff" stroke="#000" stroke-width="5"/><path d="M50 30 L69 44 L62 66 L38 66 L31 44Z" fill="#000"/><path d="M50 30V6M69 44L92 37M62 66L76 87M38 66L24 87M31 44L8 37" stroke="#000" stroke-width="5"/></svg><h1>Weltfussball</h1></div>
+<main>
+<div id="hin"></div>
+<div class="wahl">
+<a class="regel neu" id="rn" href="neu/index.html"><b>Neue Regeln</b>Der erweiterte Manager für iPhone, iPad, PC und Fernseher.<ul><li>Alter, Talente, Jugend, Leihe, großer Transfermarkt</li><li>Vier Ligen, DFB-Pokal, Champions League</li><li>Spieltag live, zu zweit an zwei Geräten</li></ul><span class="go">Neue Regeln spielen</span></a>
+<a class="regel alt" id="ra" href="alt/index.html"><b>Alte Regeln</b>So wie das Spiel von 2017, mit Korrekturen.<ul><li>Gleiche Bildschirme und gleiche Berechnung</li><li>Manager wechseln sich am Gerät ab</li><li>Am besten mit Maus oder auf dem iPad im Querformat</li></ul><span class="go">Alte Regeln spielen</span></a>
+</div>
+<div class="reihe"><button id="ba" type="button">Anleitungen</button><button id="bv" type="button">Versionen</button></div>
+<p class="nt"><span id="ver"></span> von Slayer Cheffe. Privates Fanprojekt ohne Gewinnabsicht, nicht verbunden mit Vereinen, Verbänden oder Spielern.</p>
+</main>
+<dialog id="d"><div class="dk"><span id="dt"></span><button type="button" aria-label="Schließen">✕</button></div><div id="di"></div></dialog>
+<script src="versionen.js"></script>
+<script>
+(function(){'use strict';
+const $=i=>document.getElementById(i),V=window.WF_VERSIONEN||[];const esc=t=>String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;');
+$('ver').textContent=V[0]?'Version '+V[0].v:'';
+const lies=k=>{try{return localStorage.getItem(k);}catch(e){return null;}},merk=(k,v)=>{try{localStorage.setItem(k,v);}catch(e){}};
+const m=/alt=([A-Za-z0-9-]+)/.exec(location.hash);if(m){merk('wf-alt',m[1].toUpperCase());history.replaceState(null,'',location.pathname);$('hin').style.display='block';$('hin').textContent='Die alten Regeln sind auf diesem Gerät freigeschaltet.';}
+const r=/raum=([A-Za-z0-9]{6})/.exec(location.hash);if(r)location.replace('neu/index.html#raum='+r[1]);
+const l=lies('wf-letzt');if(l){const e=$(l==='alt'?'ra':'rn');const s=document.createElement('span');s.className='letzt';s.textContent='zuletzt gespielt';e.appendChild(s);}
+$('rn').onclick=()=>merk('wf-letzt','neu');$('ra').onclick=()=>merk('wf-letzt','alt');
+const zeig=(t,h)=>{$('dt').textContent=t;$('di').innerHTML=h;$('d').showModal?$('d').showModal():$('d').setAttribute('open','');};$('d').querySelector('button').onclick=()=>$('d').close?$('d').close():$('d').removeAttribute('open');$('d').onclick=e=>{if(e.target===$('d'))$('d').close();};
+$('bv').onclick=()=>zeig('Versionen',V.map(v=>`<div class="karte"><h2>Version ${esc(v.v)} <small>(${esc(v.d)}, ${esc(v.t)})</small></h2><ul>${v.p.map(p=>`<li>${esc(p)}</li>`).join('')}</ul></div>`).join(''));
+$('ba').onclick=()=>zeig('Anleitungen','<div class="karte"><h2>Neue Regeln</h2><a href="anleitung/Anleitung_Neu_Spieler.html">Anleitung für Spieler</a><a href="anleitung/Anleitung_Neu_Technik.html">Alle Zahlen und Formeln</a></div><div class="karte"><h2>Alte Regeln</h2><p>Beide Anleitungen findest du im Spiel im Menü EXTRAS.</p></div>');
+if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
+})();
+</script>
+</body>
+</html>

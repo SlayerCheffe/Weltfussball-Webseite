@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Weltfussball: Neue Regeln: Alle Zahlen und Formeln</title><style>
+@font-face{font-family:"WF Mono";font-weight:700;src:url(../alt/schrift/WFMono-Bold.woff2) format("woff2")}
+:root{--blau:#1414c4;--rot:#800000;--grau:#c8c8c8;--hell:#efefef;--linie:#000}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:#fff;color:#111;font:16px/1.55 "Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;overflow-wrap:break-word}
+main{max-width:920px;margin:0 auto;padding:22px 16px 70px}
+.kopf{background:var(--grau);border:2px solid var(--linie);box-shadow:5px 5px 0 #000;padding:18px 20px;margin:4px 6px 28px 0}
+.kopf h1{font:700 30px/1.15 "WF Mono","Courier New",monospace;color:var(--blau);margin:0 0 4px}
+.kopf p{margin:0;color:var(--rot);font-weight:600}
+h2{font:700 22px/1.25 "WF Mono","Courier New",monospace;color:var(--rot);margin:44px 0 10px;padding-top:12px;border-top:2px solid var(--linie);scroll-margin-top:8px}
+h3{font-size:17px;margin:24px 0 6px;color:var(--blau)}
+p{margin:0 0 12px}
+ul,ol{margin:0 0 14px;padding-left:24px}
+li{margin:0 0 5px}
+a{color:var(--blau)}
+.inhalt{columns:2;column-gap:34px;list-style:none;padding:0;margin:0 0 8px}
+.inhalt li{break-inside:avoid;margin:0 0 4px}
+.rahmen{overflow-x:auto;margin:0 0 16px}
+table{border-collapse:collapse;width:100%;font-size:15px;font-variant-numeric:tabular-nums}
+th,td{border:1px solid #555;padding:5px 8px;text-align:left;vertical-align:top}
+th{background:var(--grau)}
+td.z,th.z{text-align:right;white-space:nowrap}
+td.m,th.m{text-align:center}
+.merke{background:var(--hell);border:1px solid #000;box-shadow:3px 3px 0 #000;padding:10px 14px;margin:14px 4px 18px 0}
+.merke p:last-child,.merke ul:last-child{margin-bottom:0}
+.formel{font-family:"WF Mono","Courier New",monospace;font-weight:700;font-size:15px;background:var(--hell);border:1px solid #888;padding:8px 12px;margin:0 0 14px;white-space:pre-wrap}
+code{font-family:"WF Mono","Courier New",monospace;font-size:.95em;background:var(--hell);padding:0 3px}
+figure{margin:12px 0 18px}
+figure img{display:block;width:100%;height:auto;border:1px solid #000}
+figcaption{font-size:14px;color:#333;margin-top:5px}
+.taste{display:inline-block;border:1px solid #000;background:var(--grau);padding:0 7px;font-size:.93em;white-space:nowrap}
+@media (max-width:640px){.inhalt{columns:1}.kopf h1{font-size:22px}h2{font-size:19px}table{font-size:14px}}
+@media print{@page{size:A4;margin:15mm 14mm}body{font-size:10.6pt;line-height:1.42}main{max-width:none;padding:0}.kopf h1{font-size:21pt}h2{font-size:14pt;margin-top:20pt;break-after:avoid}h3{font-size:11.5pt;break-after:avoid}table{font-size:9.6pt}.formel{font-size:9.6pt}tr,figure,.merke,.formel{break-inside:avoid}figure img{max-height:98mm;width:auto;max-width:100%}.rahmen{overflow:visible}a{color:inherit;text-decoration:none}}
+
+.fotos{display:flex;flex-wrap:wrap;gap:14px;margin:12px 0 18px}.fotos figure{margin:0;flex:1 1 200px;max-width:290px}.fotos.quer figure{max-width:none;flex-basis:100%}
+@media (max-width:640px){.fotos figure{flex-basis:140px}}
+@media print{.fotos figure{flex:1 1 30%;max-width:31%;break-inside:avoid}}
+.zurueck{display:inline-block;margin:0 0 12px;font-weight:700}
+</style></head><body><main>
+<div class="kopf"><h1>Weltfussball</h1><p>Neue Regeln: Alle Zahlen und Formeln<br>Version 1.0</p></div>
+<ol class="inhalt"><li><a href="#k1">1. Grundlagen</a></li><li><a href="#k2">2. Wert eines Spielers im Spiel</a></li><li><a href="#k3">3. Abwehr und Sturm der Mannschaft</a></li><li><a href="#k4">4. Tore</a></li><li><a href="#k5">5. Karten, Verletzungen, Kraft</a></li><li><a href="#k6">6. Technik und Stärke</a></li><li><a href="#k7">7. Alter</a></li><li><a href="#k8">8. Marktwert, Ablöse, Gehalt</a></li><li><a href="#k9">9. Zuschauer und Eintritt</a></li><li><a href="#k10">10. Einnahmen je Saison</a></li><li><a href="#k11">11. Pokal und Europapokal</a></li><li><a href="#k12">12. Stadion, Gelände, Kredit, Steuer</a></li><li><a href="#k13">13. Jugend</a></li><li><a href="#k14">14. Trainer und Trainingslager</a></li><li><a href="#k15">15. Vorstand, Ruf, Punkte</a></li><li><a href="#k16">16. Computer-Vereine</a></li><li><a href="#k17">17. Zwei Geräte und Fernseher</a></li></ol>
+<h2 id="k1">1. Grundlagen</h2>
+<p>Diese Seite erklärt, wie das Spiel rechnet. Alle Werte stehen so im Programm (Ordner <code>neu/js</code>).</p>
+<ul>
+<li>Zufall kommt aus einem eigenen Zufallsgenerator im Spielstand. Gleiche Eingaben ergeben überall dasselbe Ergebnis. Nur so können zwei Geräte zusammen spielen.</li>
+<li>Die Stärken der echten Spieler sind Schätzungen aus öffentlichen Daten (Einsätze, Marktwerte, Spielewertungen).</li>
+</ul>
+<h2 id="k2">2. Wert eines Spielers im Spiel</h2>
+<div class="formel">Grundwert = Stärke + (Technik - 100) / 200      (Zuschlag höchstens +0,5, mindestens -0,3)
+Wirkung  = Grundwert x (1 - (100 - Kraft) x 0,003)</div>
+<p>Beispiel: Stärke 6, Technik 150, Kraft 90 ergibt (6 + 0,25) x 0,97 = 6,06.</p>
+<p>Im Live-Spiel werden Spieler ab der 50. Minute müde: je Minute 0,07 % weniger (Dauerläufer 0,02 %). Eingewechselte bekommen +0,12, ein Joker zusätzlich +0,8.</p>
+<h2 id="k3">3. Abwehr und Sturm der Mannschaft</h2>
+<div class="formel">Abwehr = (1,5 x Torwart + Summe Abwehr + 0,35 x Summe Mittelfeld) / 6,9
+Sturm  = (0,96 x Summe Sturm + 0,69 x Summe Mittelfeld + 0,18 x Summe Abwehr) / 5,4</div><div class="rahmen"><table><thead><tr><th>Zuschlag</th><th class="z">Abwehr</th><th class="z">Sturm</th></tr></thead><tbody><tr><td>Trainer, je Stärkepunkt</td><td class="z">+0,07</td><td class="z">+0,07</td></tr><tr><td>Siegprämie normal / hoch</td><td class="z">+0,08 / +0,16</td><td class="z">+0,08 / +0,16</td></tr><tr><td>Ausrichtung Offensiv</td><td class="z">-0,45</td><td class="z">+0,45</td></tr><tr><td>Ausrichtung Defensiv</td><td class="z">+0,45</td><td class="z">-0,45</td></tr><tr><td>Einsatz Kämpferisch</td><td class="z">+0,22</td><td class="z">0</td></tr><tr><td>Einsatz Hart</td><td class="z">+0,42</td><td class="z">0</td></tr><tr><td>Spielweise schlägt die des Gegners</td><td class="z">+0,10</td><td class="z">+0,25</td></tr><tr><td>Kapitän (Führungsspieler)</td><td class="z">+0,14</td><td class="z">+0,14</td></tr><tr><td>Kapitän (anderer Spieler)</td><td class="z">+0,05</td><td class="z">+0,05</td></tr><tr><td>Heimvorteil</td><td class="z">+0,13 bis +0,40</td><td class="z">+0,13 bis +0,40</td></tr><tr><td>Tagesform (Zufall)</td><td class="z">meist bis ±0,25</td><td class="z">meist bis ±0,42</td></tr></tbody></table></div><div class="rahmen"><table><thead><tr><th>Eigenschaft</th><th>Wirkung</th></tr></thead><tbody><tr><td>Torjäger</td><td>Sturm +0,05, trifft 1,5-mal so oft</td></tr><tr><td>Spielmacher</td><td>Sturm +0,08, 1,7-mal so viele Vorlagen</td></tr><tr><td>Elfmeterschütze</td><td>12 Punkte höhere Trefferquote</td></tr><tr><td>Führungsspieler</td><td>Abwehr und Sturm +0,05, als Kapitän siehe oben</td></tr><tr><td>Dauerläufer</td><td>3 Kraft weniger Verlust je Spiel</td></tr><tr><td>Kopfballstark</td><td>doppelt so oft Torschütze nach Ecken, in der Abwehr +0,04</td></tr><tr><td>Freistoßspezialist</td><td>Sturm +0,06, 4-mal so oft Schütze bei Freistößen</td></tr><tr><td>Publikumsliebling</td><td>2 % mehr Zuschauer, 3 % mehr Fanartikel (höchstens drei zählen); beim Verkauf Fans -8</td></tr><tr><td>Joker</td><td>+0,8 nach Einwechslung</td></tr><tr><td>Eisern</td><td>70 % weniger Verletzungen</td></tr><tr><td>Elfmetertöter</td><td>16 Punkte niedrigere Trefferquote des Schützen</td></tr><tr><td>Abwehrchef</td><td>Abwehr +0,10</td></tr></tbody></table></div><p>Alle Eigenschaften zusammen bringen höchstens +0,35 in der Abwehr und +0,40 im Sturm. 24 % aller Spieler haben eine Eigenschaft.</p>
+<h2 id="k4">4. Tore</h2>
+<p>Entscheidend ist der Unterschied <b>eigener Sturm minus gegnerische Abwehr</b>. Daraus folgt der Durchschnitt an Toren je Spiel:</p><div class="rahmen"><table><thead><tr><th class="z">Unterschied</th><th class="z">Tore im Schnitt</th></tr></thead><tbody><tr><td class="z">−7</td><td class="z">0,08</td></tr><tr><td class="z">−5</td><td class="z">0,20</td></tr><tr><td class="z">−3</td><td class="z">0,50</td></tr><tr><td class="z">−2</td><td class="z">0,76</td></tr><tr><td class="z">−1</td><td class="z">1,05</td></tr><tr><td class="z">0</td><td class="z">1,42</td></tr><tr><td class="z">1</td><td class="z">1,92</td></tr><tr><td class="z">2</td><td class="z">2,52</td></tr><tr><td class="z">3</td><td class="z">3,25</td></tr><tr><td class="z">4</td><td class="z">4,00</td></tr><tr><td class="z">5</td><td class="z">4,70</td></tr><tr><td class="z">7</td><td class="z">6,00</td></tr></tbody></table></div>
+<p>Dazwischen wird gerade verbunden. Im Live-Spiel gibt es je Minute eine Chance mit Wahrscheinlichkeit Durchschnitt x 3,35 %. 31,8 % der Chancen werden Tore. Dazu kommen Elfmeter (Durchschnitt x 0,11 % je Minute).</p>
+<p>Elfmeter: 73,5 % Trefferquote, +0,9 Punkte je Stärke des Schützen, −0,6 je Stärke des Torwarts.</p>
+<p>Gemessen über mehrere Saisons: 3,2 Tore je Spiel, 44 % Heimsiege, 23 % Unentschieden, 33 % Auswärtssiege.</p>
+<h2 id="k5">5. Karten, Verletzungen, Kraft</h2>
+<div class="rahmen"><table><thead><tr><th></th><th class="z">Normal</th><th class="z">Kämpferisch</th><th class="z">Hart</th></tr></thead><tbody><tr><td>Gelbe Karte je Minute</td><td class="z">2,05 %</td><td class="z">x 1,35</td><td class="z">x 1,9</td></tr><tr><td>Rote Karte je Minute</td><td class="z">0,06 %</td><td class="z">x 1,6</td><td class="z">x 2,6</td></tr><tr><td>Verletzung je Minute</td><td class="z">0,15 %</td><td class="z">x 1,15</td><td class="z">x 1,4</td></tr></tbody></table></div>
+<ul>
+<li>5., 10., 15. Gelbe: ein Spiel Sperre. Gelb-Rot: ein Spiel. Rot: 2 bis 4 Spiele.</li>
+<li>Dauer einer Verletzung: 55 % 1 bis 2 Wochen, 30 % 3 bis 6, 12 % 7 bis 14, 3 % 16 bis 28. Je Stufe Medizinzentrum 8 % kürzer.</li>
+<li>Müde Spieler verletzen sich öfter: je fehlender Kraft 4 %. Ab 31 Jahren zusätzlich 30 %.</li>
+<li>Kraftverlust je Spiel: 5 bis 9 (Torwart 1 bis 2), Kämpferisch +1, Hart +2, ab 30 Jahren +1, ab 32 Jahren +2. Eingewechselte verlieren 45 % davon.</li>
+<li>Erholung nach einem Ligaspieltag: +4, wer nicht gespielt hat +7. Nach Pokal und Europapokal +1, ohne Einsatz +3. Schonen +1, Hart −1, Medizinzentrum +0,3 je Stufe. Winterpause +22.</li>
+</ul>
+<h2 id="k6">6. Technik und Stärke</h2>
+<div class="formel">Technik je Woche = 1,7 x Alter x Talent x Luft nach oben x Einsatz x Training</div><div class="rahmen"><table><thead><tr><th>Faktor</th><th>Wert</th></tr></thead><tbody><tr><td>Alter</td><td>bis 21: 1,5 · bis 25: 0,9 · bis 29: 0,35 · 30 bis 32: sinkt um etwa 0,2 · ab 33: sinkt um etwa 0,5</td></tr><tr><td>Talent</td><td>klein 0,8 · mittel 1 · riesig 1,4</td></tr><tr><td>Luft nach oben</td><td>Jeder Spieler hat eine verborgene Grenze. Kurz davor geht es langsamer, an der Grenze gar nicht mehr.</td></tr><tr><td>Einsatz</td><td>gespielt 1, nicht gespielt 0,42</td></tr><tr><td>Training</td><td>(0,85 + 0,04 x Trainerstärke) x (1 + 6 % je Stufe Trainingsgelände) x Schonen 0,8 / Normal 1 / Hart 1,25</td></tr><tr><td>Einzeltraining</td><td>x 1,5</td></tr></tbody></table></div>
+<p>Tore bringen +2 Technik (höchstens 6 je Spiel), eine Note bis 1,5 bringt +1,5. Eine Verletzung kostet 6, Rot 4, Gelb-Rot 2.</p>
+<p>Bei 200 Technik steigt die Stärke um 1 und die Technik fällt auf 100. Unter 70 sinkt die Stärke um 1 und die Technik steht auf 112.</p>
+<h3>Grenze nach Talent</h3><div class="rahmen"><table><thead><tr><th>Talent</th><th>Grenze der Stärke (Wahrscheinlichkeit)</th></tr></thead><tbody><tr><td>klein</td><td>2 (28 %), 3 (37 %), 4 (23 %), 5 (9 %), 6 (3 %)</td></tr><tr><td>mittel</td><td>5 (12 %), 6 (40 %), 7 (35 %), 8 (13 %)</td></tr><tr><td>riesig</td><td>7 (16 %), 8 (39 %), 9 (45 %)</td></tr></tbody></table></div>
+<h2 id="k7">7. Alter</h2>
+<div class="rahmen"><table><thead><tr><th class="z">Alter</th><th class="z">Stärke −1 am Saisonende</th><th class="z">Ankündigung Karriereende</th></tr></thead><tbody><tr><td class="z">30, 31</td><td class="z">15 %</td><td class="z">0 %</td></tr><tr><td class="z">32</td><td class="z">35 %</td><td class="z">0 %</td></tr><tr><td class="z">33</td><td class="z">45 %</td><td class="z">12 %</td></tr><tr><td class="z">34</td><td class="z">55 %</td><td class="z">22 %</td></tr><tr><td class="z">35</td><td class="z">65 %</td><td class="z">35 %</td></tr><tr><td class="z">36</td><td class="z">75 %</td><td class="z">50 %</td></tr><tr><td class="z">37</td><td class="z">85 %</td><td class="z">70 %</td></tr><tr><td class="z">38</td><td class="z">95 %</td><td class="z">85 %</td></tr><tr><td class="z">39</td><td class="z">95 %</td><td class="z">100 %</td></tr></tbody></table></div><p>In der Winterpause gibt es eine zweite Gelegenheit für die Ankündigung mit 35 % dieser Wahrscheinlichkeit. Beim Start wird das Alter ausgelost, bis jede Mannschaft im Schnitt 25 Jahre alt ist. Sehr starke Spieler sind dabei mindestens 19 bis 22.</p>
+<h2 id="k8">8. Marktwert, Ablöse, Gehalt</h2>
+<div class="rahmen"><table><thead><tr><th class="z">Stärke</th><th class="z">Grundpreis</th><th class="z">Gehalt je Saison</th></tr></thead><tbody><tr><td class="z">1</td><td class="z">30.000 €</td><td class="z">15.000 €</td></tr><tr><td class="z">2</td><td class="z">80.000 €</td><td class="z">25.000 €</td></tr><tr><td class="z">3</td><td class="z">200.000 €</td><td class="z">45.000 €</td></tr><tr><td class="z">4</td><td class="z">600.000 €</td><td class="z">110.000 €</td></tr><tr><td class="z">5</td><td class="z">2.000.000 €</td><td class="z">320.000 €</td></tr><tr><td class="z">6</td><td class="z">6.500.000 €</td><td class="z">900.000 €</td></tr><tr><td class="z">7</td><td class="z">17.000.000 €</td><td class="z">2.000.000 €</td></tr><tr><td class="z">8</td><td class="z">40.000.000 €</td><td class="z">3.900.000 €</td></tr><tr><td class="z">9</td><td class="z">80.000.000 €</td><td class="z">6.500.000 €</td></tr></tbody></table></div>
+<ul>
+<li><b>Technik:</b> Der Wert bewegt sich bis zur Hälfte in Richtung der nächsten Stärke.</li>
+<li><b>Alter:</b> bis 21 x 1,4 · bis 25 x 1,2 · bis 29 x 1 · bis 31 x 0,7 · bis 33 x 0,4 · älter x 0,15.</li>
+<li><b>Talent</b> (bis 25 Jahre): mittel x 1,2, riesig x 1,6. <b>Torwart</b> x 0,85. <b>Letztes Vertragsjahr</b> x 0,8.</li>
+<li><b>Ablöse</b> ohne Transferliste: Marktwert x 1,25, für die besten fünf eines Vereins +0,35, für die nächsten sechs +0,2. Ist sein Verein deutlich größer, x 1,2. Im letzten Vertragsjahr x 0,85.</li>
+<li><b>Weniger bieten:</b> ab 95 % klappt es zu 62 %, ab 90 % zu 40 %, ab 85 % zu 22 %, ab 80 % zu 10 %.</li>
+<li><b>Handgeld</b> bei ablösefreien Spielern: 10 % des Marktwerts. <b>Leihgebühr:</b> 10 %.</li>
+<li><b>Transferliste:</b> Preis 88 %, 100 % oder 115 % des Marktwerts.</li>
+</ul>
+<h3>Will der Spieler zu dir?</h3>
+<p>Jede Stärke erwartet einen bestimmten Ruf des Vereins: Stärke 1 bis 9 = 8, 16, 28, 44, 56, 65, 73, 80, 88. Ab 30 Jahren 4 weniger, ab 32 Jahren 9 weniger, ohne Verein 5 weniger. Fehlen bis zu 8 Punkte, verlangt er 25 % mehr Gehalt, bis 16 Punkte 60 % mehr, bis 25 Punkte 110 % mehr. Darüber sagt er ab.</p>
+<h2 id="k9">9. Zuschauer und Eintritt</h2>
+<div class="formel">Zuschauer = Fans x Liga x (0,85 + 0,3 x Stimmung) x Tabellenplatz x Gegner x Preis x Zufall</div><div class="rahmen"><table><thead><tr><th></th><th class="z">1. Liga</th><th class="z">2. Liga</th><th class="z">3. Liga</th><th class="z">4. Liga</th></tr></thead><tbody><tr><td>Zugkraft der Liga</td><td class="z">1</td><td class="z">0,74</td><td class="z">0,52</td><td class="z">0,36</td></tr><tr><td>Üblicher Preis</td><td class="z">35 €</td><td class="z">25 €</td><td class="z">16 €</td><td class="z">10 €</td></tr></tbody></table></div>
+<ul>
+<li>Ab dem 4. Spieltag: Platz 1 +17 %, je Platz 2,1 Punkte weniger. Große Gegner bringen bis +13 %. Derby +15 %. Endspurt ab dem 31. Spieltag +8 % für Platz 1 bis 4 und ab Platz 14.</li>
+<li>Preis doppelt so hoch wie üblich: 88 % weniger Zuschauer. 20 % teurer: 19 % weniger. 20 % billiger: 7 % mehr.</li>
+<li>Pokal: üblicher Preis +5 €, Einnahmen werden geteilt. Champions League 45 €, Europa League 38 €.</li>
+<li>Ein Drittel der Zuschauer möchte stehen. Ist dort alles voll, nehmen 50 % von ihnen einen Sitzplatz. Umgekehrt gehen 60 % auf die Stehplätze.</li>
+<li>Stehplatz: 45 % des Preises. Dazu 2,20 € je Zuschauer für Imbiss, +15 % je Stufe Fanshop.</li>
+</ul>
+<h3>Heimvorteil</h3><div class="formel">0,13 + 0,20 x (besetzte Stehplätze / 14.000, höchstens 1) x (0,5 + Stimmung / 200) + 0,07 x Auslastung</div>
+<h2 id="k10">10. Einnahmen je Saison</h2>
+<div class="rahmen"><table><thead><tr><th></th><th class="z">1. Liga</th><th class="z">2. Liga</th><th class="z">3. Liga</th><th class="z">4. Liga</th></tr></thead><tbody><tr><td>Fernsehen Platz 1</td><td class="z">21,75 Mio</td><td class="z">8,25 Mio</td><td class="z">1,78 Mio</td><td class="z">420.000</td></tr><tr><td>Fernsehen Platz 18</td><td class="z">9 Mio</td><td class="z">4 Mio</td><td class="z">1,1 Mio</td><td class="z">250.000</td></tr><tr><td>Verwaltung (Kosten)</td><td class="z">6 Mio</td><td class="z">3 Mio</td><td class="z">1,2 Mio</td><td class="z">400.000</td></tr><tr><td>VIP-Logen je Stufe</td><td class="z">900.000</td><td class="z">400.000</td><td class="z">150.000</td><td class="z">50.000</td></tr><tr><td>Prämie Platz 1 / 2 / 3</td><td class="z">5 / 2,5 / 1,5 Mio</td><td class="z">1,5 / 1 / 0,5 Mio</td><td class="z">500.000 / 300.000 / 200.000</td><td class="z">150.000 / 100.000 / 50.000</td></tr></tbody></table></div>
+<ul>
+<li><b>Trikot</b> (r = Ruf des Vereins): 1. Liga 2,5 Mio + (r − 60) x 350.000, 2. Liga 1,2 Mio + (r − 50) x 100.000, 3. Liga 350.000 + (r − 35) x 30.000, 4. Liga 120.000 + (r − 28) x 12.000. Angebot 2: 55 % fest und 1,25 % je Punkt. Angebot 3: 70 % fest und 55 % Bonus.</li>
+<li><b>Bande:</b> 22 % davon, Platz 1 +16 %, je Platz 1,8 Punkte weniger, dann 70 bis 135 % Zufall.</li>
+<li><b>Stadionname:</b> 30 bis 42 % der Trikotsumme je Saison, drei Saisons, Stimmung −8.</li>
+<li><b>Fanartikel:</b> je Fan 60 / 34 / 20 / 12 € x (0,6 + 0,8 x Stimmung).</li>
+</ul>
+<h2 id="k11">11. Pokal und Europapokal</h2>
+<div class="rahmen"><table><thead><tr><th></th><th class="z">Champions League</th><th class="z">Europa League</th></tr></thead><tbody><tr><td>Startgeld</td><td class="z">6 Mio</td><td class="z">2,2 Mio</td></tr><tr><td>Sieg / Unentschieden in der Gruppe</td><td class="z">1 Mio / 350.000</td><td class="z">400.000 / 150.000</td></tr><tr><td>Achtelfinale</td><td class="z">4 Mio</td><td class="z">1,3 Mio</td></tr><tr><td>Viertelfinale</td><td class="z">5 Mio</td><td class="z">1,9 Mio</td></tr><tr><td>Halbfinale</td><td class="z">6,5 Mio</td><td class="z">2,8 Mio</td></tr><tr><td>Endspiel</td><td class="z">8 Mio</td><td class="z">4 Mio</td></tr><tr><td>Sieger zusätzlich</td><td class="z">6 Mio</td><td class="z">2,5 Mio</td></tr></tbody></table></div>
+<p>Ein Sieger der Champions League bekommt so rund 40 Mio € an Prämien, dazu sechs bis sieben Heimspiele mit 45 € Eintritt. Zum Vergleich: Der Meister erhält 21,75 Mio € Fernsehgeld.</p>
+<p><b>DFB-Pokal:</b> 150.000, 350.000, 800.000, 1,7 Mio, 3,4 Mio, 3 Mio € für das Erreichen der Runden 1 bis 6, der Sieger +1,5 Mio €. <b>Supercup</b> 1 Mio, <b>Weltpokal</b> 3 Mio €.</p>
+<p><b>Startplätze:</b> Bundesliga Platz 1 bis 4 und beide Titelverteidiger in die Champions League. Pokalsieger und die nächsten Plätze in die Europa League (drei Plätze). Ausland nach Stärke, je Land begrenzt.</p>
+<h2 id="k12">12. Stadion, Gelände, Kredit, Steuer</h2>
+<ul>
+<li><b>Bau:</b> Stehplatz 350 €, Sitzplatz 1.100 €. Ab 20.000 Plätzen x 1,25, ab 40.000 x 1,6, ab 60.000 x 2,1, ab 80.000 x 2,8. Umbau von Steh- zu Sitzplatz 800 € (ab 60.000 Plätzen x 1,6). Dauer: 2 Spieltage + 0,8 je 1.000 Plätze.</li>
+<li><b>Unterhalt je Saison:</b> Sitzplatz 45 €, Stehplatz 18 € (2. Liga x 0,85, 3. Liga x 0,6, 4. Liga x 0,45).</li>
+<li><b>Gelände:</b> Stufe 1 bis 5 kosten 1 / 2,5 / 5 / 9 / 15 Mio €, Medizinzentrum x 0,8, Fanshop x 0,6, VIP-Logen x 1,2. Unterhalt 6 % der Baukosten je Saison.</li>
+<li><b>Kredit:</b> höchstens 22 % des Kaderwerts plus 20 / 8 / 3 / 1 Mio € je nach Liga. Zinsen 10 %, Konto im Minus 15 %.</li>
+<li><b>Lizenz:</b> Liegen Schulden und Minus am Saisonende über 110 % des Kreditrahmens, gibt es 6 Punkte Abzug.</li>
+<li><b>Steuer auf den Gewinn:</b> bis 1 Mio 0 %, bis 10 Mio 20 %, bis 50 Mio 30 %, darüber 40 %.</li>
+<li><b>Zwangsverkauf:</b> wenn das Konto tiefer im Minus ist als der freie Kreditrahmen (mindestens 500.000 €). Preis: 75 % des Marktwerts.</li>
+</ul>
+<h2 id="k13">13. Jugend</h2>
+<div class="rahmen"><table><thead><tr><th class="z">Geld je Saison</th><th class="z">Neue Spieler je Jahr (Schnitt)</th></tr></thead><tbody><tr><td class="z">0</td><td class="z">0,35</td></tr><tr><td class="z">1 Mio</td><td class="z">1</td></tr><tr><td class="z">3 Mio</td><td class="z">1,7</td></tr><tr><td class="z">6 Mio</td><td class="z">2,4</td></tr><tr><td class="z">10 Mio</td><td class="z">3,1</td></tr></tbody></table></div>
+<p>Es zählt der Durchschnitt der letzten drei Saisons. Jede Stufe Jugendinternat bringt +0,15 Spieler.</p>
+<p>Talent bei schlechtester / bester Jugendarbeit: klein 82 / 50 %, mittel 14 / 32 %, riesig 4 / 18 %. Neue Spieler sind 16 bis 18 Jahre alt und haben Stärke 1 bis 4. Wer in der Jugend bleibt, wird im Sommer mit 40 / 60 / 80 % um 1 stärker (höchstens Stärke 4).</p>
+<h3>Leihe</h3><p>Verliehene Spieler werden bis Saisonende stärker mit 36 / 52 / 68 % (bis 21 Jahre, nach Talent), 20 / 30 / 42 % (bis 25), 10 % (bis 29) oder 3 %. Schwächer werden 9 %, ab 30 Jahren 30 %.</p>
+<h2 id="k14">14. Trainer und Trainingslager</h2>
+<p>Gehalt nach Stärke 1 bis 9: 40.000, 80.000, 150.000, 300.000, 550.000, 900.000, 1,5 Mio, 2,5 Mio, 4 Mio €. Abfindung beim Wechsel: ein halbes Jahresgehalt.</p><div class="rahmen"><table><thead><tr><th>Trainingslager</th><th class="z">1. Liga</th><th class="z">2. Liga</th><th class="z">3. Liga</th><th class="z">4. Liga</th></tr></thead><tbody><tr><td>Sporthotel</td><td class="z">400.000</td><td class="z">160.000</td><td class="z">55.000</td><td class="z">20.000</td></tr><tr><td>Südtirol (besser)</td><td class="z">880.000</td><td class="z">350.000</td><td class="z">120.000</td><td class="z">44.000</td></tr><tr><td>Spanien (am besten)</td><td class="z">1,6 Mio</td><td class="z">640.000</td><td class="z">220.000</td><td class="z">80.000</td></tr></tbody></table></div>
+<p>Jeder Feldspieler bekommt drei Auswertungen:</p><div class="rahmen"><table><thead><tr><th>Auswertung</th><th class="z">Technik</th><th class="z">Kraft</th><th class="z">Sporthotel</th><th class="z">Südtirol</th><th class="z">Spanien</th></tr></thead><tbody><tr><td>Verletzt (1 bis 2 Wochen)</td><td class="z">−3</td><td class="z">−10</td><td class="z">1,2 %</td><td class="z">0 %</td><td class="z">0 %</td></tr><tr><td>Leichte Verletzung</td><td class="z">−2</td><td class="z">−5</td><td class="z">3,8 %</td><td class="z">2,6 %</td><td class="z">0 %</td></tr><tr><td>Keine Verbesserung</td><td class="z">0</td><td class="z">+5</td><td class="z">14 %</td><td class="z">14,4 %</td><td class="z">14,7 %</td></tr><tr><td>Gute Einstellung</td><td class="z">+2,5</td><td class="z">+10</td><td class="z">43 %</td><td class="z">44 %</td><td class="z">45,3 %</td></tr><tr><td>Starke Einstellung</td><td class="z">+5</td><td class="z">+15</td><td class="z">38 %</td><td class="z">39 %</td><td class="z">40 %</td></tr></tbody></table></div>
+<h2 id="k15">15. Vorstand, Ruf, Punkte</h2>
+<ul>
+<li><b>Ziel:</b> ergibt sich aus der Stärke deines Kaders im Vergleich zur Liga (Leicht: zwei Plätze milder, Schwer: ein Platz strenger).</li>
+<li><b>Vertrauen</b> je Spieltag: Sieg +0,9, Niederlage −0,9, ab dem 5. Spieltag bis +1,3 oder −1,9 für den Abstand zum Ziel. Entlassung bei 2 oder weniger zwischen dem 10. und 33. Spieltag oder am Saisonende.</li>
+<li><b>Um Geld bitten:</b> 6 Mio / 2 Mio / 600.000 / 200.000 € je nach Liga. Chance: 5 % + 0,85 x Vertrauen, höchstens 90 %. Zusage −6 Vertrauen, Absage −10.</li>
+<li><b>Stimmung der Fans:</b> Sieg etwa +2, Niederlage etwa −1,7, Derby x 1,7. Sie zieht langsam zur Mitte zurück.</li>
+</ul><div class="rahmen"><table><thead><tr><th>Managerpunkte</th><th class="z">Punkte</th></tr></thead><tbody><tr><td>Deutscher Meister</td><td class="z">120</td></tr><tr><td>DFB-Pokal</td><td class="z">60</td></tr><tr><td>Champions League</td><td class="z">170</td></tr><tr><td>Europa League</td><td class="z">80</td></tr><tr><td>Weltpokal</td><td class="z">40</td></tr><tr><td>Supercup</td><td class="z">10</td></tr><tr><td>Meister 2. / 3. / 4. Liga</td><td class="z">45 / 30 / 20</td></tr><tr><td>Aufstieg</td><td class="z">35</td></tr><tr><td>Ziel erreicht</td><td class="z">15</td></tr><tr><td>Tabellenplatz</td><td class="z">(19 − Platz) x 5 / 2,5 / 1,5 / 1</td></tr></tbody></table></div><p>Leicht x 0,8, Schwer x 1,25.</p>
+<h2 id="k16">16. Computer-Vereine</h2>
+<p>179 Vereine mit rund 4.000 Spielern: 72 in den vier Ligen, 24 in der Oberliga, 77 in Europa, 6 in Übersee. Sie kaufen, verkaufen, verleihen, bilden Jugend aus und wechseln Trainer. Bis zum 17. Spieltag suchen sie Verstärkung für ihre schwächste Position. Danach gelten für sie dieselben Regeln wie für dich.</p>
+<p>In einem Test über 60 Saisons blieb die Stärke der Ligen stabil: 1. Liga 6,8 bis 7,1, 2. Liga 5,3 bis 5,5, 3. Liga 4,4 bis 4,7, 4. Liga 3,6 bis 3,9.</p>
+<h2 id="k17">17. Zwei Geräte und Fernseher</h2>
+<ul>
+<li>Jedes Gerät rechnet das ganze Spiel selbst. Übertragen werden nur die Eingaben. Das erste Gerät gibt die Reihenfolge vor.</li>
+<li>Die Geräte finden sich mit dem Raumcode über kostenlose öffentliche Vermittler (MQTT). Danach sprechen sie möglichst direkt miteinander (WebRTC). Klappt das nicht, laufen die Nachrichten weiter über den Vermittler.</li>
+<li>Alle Nachrichten über den Vermittler sind mit einem Schlüssel aus dem Raumcode verschlüsselt (AES-256).</li>
+<li>Nach jedem Termin vergleichen die Geräte eine Prüfsumme. Stimmt sie nicht, schickt das erste Gerät den ganzen Stand neu.</li>
+<li>Windows-Programm am Fernseher: kleiner Webserver auf Port 8095, nur im eigenen WLAN, startet erst auf Knopfdruck.</li>
+</ul>
+</main></body></html>
