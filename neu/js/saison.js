@@ -30,7 +30,7 @@ W.eintragen=function(S,r){const H=S.cl[r.h],A=S.cl[r.a];const liga=r.wb==='L';
       if(v){p.vo=(p.vo|0)+v;p.kv=(p.kv|0)+v;}
       if(voll||t||v){let n=3.45-0.33*d+glocke(S)*0.6;if(p.p==='T'||p.p==='A')n+=(geg-1.2)*(p.p==='T'?0.2:0.13);else if(p.p==='S'&&!t&&!v)n+=0.15;if(r.nt)n+=(r.nt[i]||0);else n-=t*0.9+v*0.5;const n2=kl(Math.round(n*2),2,12);p.no=(p.no|0)+n2;p.nn=(p.nn|0)+1;r.no[i]=n2/2;if(n2<=3)p.t=Math.min(199,p.t+1.5);}
       if(t)p.t=Math.min(199,p.t+Math.min(6,t*2));
-      let k=p.p==='T'?z(S,1,2):z(S,5,9);k+=p.p==='T'?0:r.ein[s]-1;if(p.a>=32)k-=2;else if(p.a>=30)k-=1;if(p.ei===5)k-=3;if(!voll)k=Math.round(k*0.45);p.k=Math.max(40,p.k-Math.max(1,k));};
+      let k=p.p==='T'?z(S,1,2):z(S,5,9);k+=p.p==='T'?0:r.ein[s]-1;if(p.a>=32)k+=2;else if(p.a>=30)k+=1;if(p.ei===5)k-=3;if(!voll)k=Math.round(k*0.45);p.k=Math.max(40,p.k-Math.max(1,k));};
     for(const i of r.ids[s])teil(i,true);for(const i of r.sub[s])teil(i,false);
     // Karten und Verletzungen
     if(r.live){for(const i in r.gb){const p=S.sp[i];if(!p||p.c!==c.i)continue;karte(S,p,r.gb[i],mi,r);}for(const i in r.vl){const p=S.sp[i];if(!p||p.c!==c.i)continue;const w=W.verletze(S,p);if(mi>=0)W.melde(S,'M',W.name(p)+' ist verletzt ('+W.VERL[p.vt][1]+') und fällt '+w+(w===1?' Woche':' Wochen')+' aus.',{m:mi,p:p.i,w:1});}}
