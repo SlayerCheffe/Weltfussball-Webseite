@@ -2,33 +2,31 @@
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<title>Weltfussball – Alte Regeln</title>
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<title>Weltfussball 2017</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="robots" content="noindex">
-<link rel="icon" href="../icons/icon-192.png">
-<style id="ls">body{margin:0;background:#C4C4C4;font:18px/1.45 Arial,sans-serif;color:#111}.k{max-width:460px;margin:9vh auto 0;background:#fff;border:3px solid #000;border-radius:12px;padding:20px;text-align:center}.k h1{margin:0 0 8px;color:#800000;font-size:25px}.k input{box-sizing:border-box;font:700 22px Arial;width:100%;padding:11px;text-align:center;text-transform:uppercase;border:2px solid #000;border-radius:8px;margin:10px 0}.k button,.k a{display:block;width:100%;font:700 18px Arial;padding:12px;border-radius:8px;border:2px solid #000;background:#00A000;color:#fff;text-decoration:none;box-sizing:border-box;margin-top:10px}.k a{background:#fff;color:#0000C0}#f{color:#B40000;font-weight:700;min-height:1.4em}</style>
+<link rel="icon" href="grafik/icon.png">
+<link rel="stylesheet" href="stil.css">
 </head>
 <body>
-<div class="k"><h1>Alte Regeln</h1><p id="t">Wird geladen …</p><div id="e" hidden><input id="c" autocomplete="off" autocapitalize="characters" placeholder="Code"><button id="b" type="button">Öffnen</button></div><p id="f"></p><a href="../index.html">Zurück</a></div>
+<div id="rolle"><div id="rahmen"><div id="buehne">
+  <div id="titelzeile"><img src="grafik/icon.png" alt=""><span>WELTFUSSBALL 2017&nbsp;&nbsp;&nbsp;Schluss - Version&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(c) 2017</span></div>
+  <div id="menue"></div>
+  <button id="zurueck" type="button" aria-label="Weiter oder zurück">↩</button>
+  <canvas id="flaeche"></canvas>
+  <div id="dialog"></div>
+  <div id="ende"><div>Spiel beendet.<button type="button" onclick="location.reload()">Neu starten</button><button type="button" onclick="location.href='../index.html'">Alte / neue Regeln wählen</button></div></div>
+</div></div></div>
+<button id="weiterknopf" type="button" title="entspricht der rechten Maustaste">Weiter / Zurück<small>(rechte Maustaste)</small></button>
+<div id="dreh">Bitte das Gerät quer halten.</div>
+<div id="lade">Weltfussball wird geladen …</div>
+<script src="js/daten.js"></script>
 <script src="../versionen.js"></script>
-<script>
-(async function(){'use strict';
-const $=i=>document.getElementById(i);const lies=()=>{try{return localStorage.getItem('wf-alt')||'';}catch(e){return '';}},merk=v=>{try{localStorage.setItem('wf-alt',v);}catch(e){}};
-const norm=s=>s.toUpperCase().replace(/[^A-Z0-9]/g,'');let bin=null;
-async function auf(code){if(!bin){const r=await fetch('alt.bin');if(!r.ok)throw new Error('Datei fehlt');bin=new Uint8Array(await r.arrayBuffer());}
-  const k0=await crypto.subtle.importKey('raw',new TextEncoder().encode(norm(code)),'PBKDF2',false,['deriveKey']);const k=await crypto.subtle.deriveKey({name:'PBKDF2',salt:bin.slice(0,16),iterations:210000,hash:'SHA-256'},k0,{name:'AES-GCM',length:256},false,['decrypt']);
-  const d=await crypto.subtle.decrypt({name:'AES-GCM',iv:bin.slice(16,28)},k,bin.slice(28));return JSON.parse(await new Response(new Blob([d]).stream().pipeThrough(new DecompressionStream('gzip'))).text());}
-function starte(P){const url={};for(const [n,x] of Object.entries(P.dateien)){const b=x.b?Uint8Array.from(atob(x.b),c=>c.charCodeAt(0)):x.t;url[n]=URL.createObjectURL(new Blob([b],{type:x.art}));}window.WF_URL=url;
-  $('ls').remove();const s=document.createElement('style');s.textContent=P.css;document.head.appendChild(s);document.title='Weltfussball 2017';document.body.innerHTML=P.html.replace(/src="(grafik\/[^"]+)"/g,(a,n)=>url[n]?'src="'+url[n]+'"':a);
-  for(const t of P.js){const e=document.createElement('script');e.textContent=t;document.body.appendChild(e);}}
-async function los(code,still){$('t').textContent='Wird geladen …';$('f').textContent='';try{const P=await auf(code);merk(norm(code));starte(P);return true;}catch(e){$('t').textContent='Die alten Regeln bilden ein fremdes Programm nach. Deshalb sind sie nur mit Code spielbar.';$('e').hidden=false;if(!still)$('f').textContent=e&&e.name==='OperationError'?'Der Code stimmt nicht.':'Das hat nicht geklappt: '+(e&&e.message||e);return false;}}
-$('b').onclick=()=>los($('c').value);$('c').onkeydown=e=>{if(e.key==='Enter')los($('c').value);};
-const m=/alt=([A-Za-z0-9-]+)/.exec(location.hash);if(m){merk(norm(m[1]));history.replaceState(null,'',location.pathname);}
-if(!window.crypto||!crypto.subtle||!window.DecompressionStream){$('t').textContent='Dieser Browser ist zu alt für die alten Regeln.';return;}
-if(lies())await los(lies(),false);else await los('',true);
-})();
-</script>
+<script src="js/versionen.js"></script>
+<script src="js/kern.js"></script>
+<script src="js/anzeige.js"></script>
+<script src="js/spiel.js"></script>
+<script src="js/extras.js"></script>
 </body>
 </html>

@@ -2,7 +2,7 @@
 // Wichtig: Der ganze Zustand steckt in S (reines JSON). Nur Grundrechenarten benutzen, damit jedes Geraet gleich rechnet.
 (function(W){
 'use strict';
-W.VERSION='1.0';
+W.VERSION='1.1';
 // ---------- Zufall (xoshiro128**), Zustand in S.r ----------
 function dreh(x,k){return (x<<k)|(x>>>(32-k));}
 W.rnd=function(S){const s=S.r;const r=Math.imul(dreh(Math.imul(s[1],5),7),9)>>>0;const t=s[1]<<9;s[2]^=s[0];s[3]^=s[1];s[1]^=s[2];s[0]^=s[3];s[2]^=t;s[3]=dreh(s[3],11);return r/4294967296;};

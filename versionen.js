@@ -1,5 +1,13 @@
 // Versionsuebersicht fuer alte und neue Regeln. Neueste Version oben. Wird im Menue beider Spielarten angezeigt.
 window.WF_VERSIONEN=[
+{v:'1.1',d:'23.12.2026',t:'Ansicht und Bedienung',p:[
+'Hilfe auf der Startseite: Spiel auf den Home-Bildschirm legen',
+'Alte Regeln ohne Code spielbar, mit Erlaubnis des Autors',
+'Zoomen mit zwei Fingern',
+'Zoom und Schriftgröße einstellbar (Alte Regeln: EXTRAS, neue Regeln: Einstellungen), mit Scrollen bei großen Seiten',
+'Alte Regeln am Handy quer: volle Breite',
+'Knopf „Weiter / Zurück“ verschiebbar, zusätzlich Zeichen ↩ oben rechts',
+'Neue Regeln: rote Zahl verdeckt im Querformat das Wort „Geld“ nicht mehr']},
 {v:'1.0',d:'22.12.2026',t:'Zusätzliche Ideen',p:[
 'Spieltag live mit Minuten, Torschützen, Vorlagen, Karten und Verletzungen; bis zu 5 Wechsel und Taktik während des Spiels, Konferenz mit Blitztabelle',
 'Drei Spielweisen: Kurzpass schlägt Konter, Konter schlägt Pressing, Pressing schlägt Kurzpass',

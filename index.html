@@ -37,9 +37,9 @@ dialog{border:3px solid #000;border-radius:12px;padding:0;max-width:720px;width:
 <div id="hin"></div>
 <div class="wahl">
 <a class="regel neu" id="rn" href="neu/index.html"><b>Neue Regeln</b>Der erweiterte Manager für iPhone, iPad, PC und Fernseher.<ul><li>Alter, Talente, Jugend, Leihe, großer Transfermarkt</li><li>Vier Ligen, DFB-Pokal, Champions League</li><li>Spieltag live, zu zweit an zwei Geräten</li></ul><span class="go">Neue Regeln spielen</span></a>
-<a class="regel alt" id="ra" href="alt/index.html"><b>Alte Regeln</b>So wie das Spiel von 2017, mit Korrekturen.<ul><li>Gleiche Bildschirme und gleiche Berechnung</li><li>Manager wechseln sich am Gerät ab</li><li>Am besten mit Maus oder auf dem iPad im Querformat</li></ul><span class="go">Alte Regeln spielen</span></a>
+<a class="regel alt" id="ra" href="alt/index.html"><b>Alte Regeln</b>So wie das Spiel von 2017, mit Korrekturen.<ul><li>Gleiche Bildschirme und gleiche Berechnung</li><li>Manager wechseln sich am Gerät ab</li><li>Am Handy und iPad am besten im Querformat</li></ul><span class="go">Alte Regeln spielen</span></a>
 </div>
-<div class="reihe"><button id="ba" type="button">Anleitungen</button><button id="bv" type="button">Versionen</button></div>
+<div class="reihe"><button id="bh" type="button">Hilfe</button><button id="ba" type="button">Anleitungen</button><button id="bv" type="button">Versionen</button></div>
 <p class="nt"><span id="ver"></span> von Slayer Cheffe. Privates Fanprojekt ohne Gewinnabsicht, nicht verbunden mit Vereinen, Verbänden oder Spielern.</p>
 </main>
 <dialog id="d"><div class="dk"><span id="dt"></span><button type="button" aria-label="Schließen">✕</button></div><div id="di"></div></dialog>
@@ -49,12 +49,12 @@ dialog{border:3px solid #000;border-radius:12px;padding:0;max-width:720px;width:
 const $=i=>document.getElementById(i),V=window.WF_VERSIONEN||[];const esc=t=>String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;');
 $('ver').textContent=V[0]?'Version '+V[0].v:'';
 const lies=k=>{try{return localStorage.getItem(k);}catch(e){return null;}},merk=(k,v)=>{try{localStorage.setItem(k,v);}catch(e){}};
-const m=/alt=([A-Za-z0-9-]+)/.exec(location.hash);if(m){merk('wf-alt',m[1].toUpperCase());history.replaceState(null,'',location.pathname);$('hin').style.display='block';$('hin').textContent='Die alten Regeln sind auf diesem Gerät freigeschaltet.';}
 const r=/raum=([A-Za-z0-9]{6})/.exec(location.hash);if(r)location.replace('neu/index.html#raum='+r[1]);
 const l=lies('wf-letzt');if(l){const e=$(l==='alt'?'ra':'rn');const s=document.createElement('span');s.className='letzt';s.textContent='zuletzt gespielt';e.appendChild(s);}
 $('rn').onclick=()=>merk('wf-letzt','neu');$('ra').onclick=()=>merk('wf-letzt','alt');
 const zeig=(t,h)=>{$('dt').textContent=t;$('di').innerHTML=h;$('d').showModal?$('d').showModal():$('d').setAttribute('open','');};$('d').querySelector('button').onclick=()=>$('d').close?$('d').close():$('d').removeAttribute('open');$('d').onclick=e=>{if(e.target===$('d'))$('d').close();};
 $('bv').onclick=()=>zeig('Versionen',V.map(v=>`<div class="karte"><h2>Version ${esc(v.v)} <small>(${esc(v.d)}, ${esc(v.t)})</small></h2><ul>${v.p.map(p=>`<li>${esc(p)}</li>`).join('')}</ul></div>`).join(''));
+$('bh').onclick=()=>zeig('Hilfe','<div class="karte"><h2>Auf den Home-Bildschirm (iPhone und iPad)</h2><ol><li>Diese Seite in <b>Safari</b> öffnen.</li><li>Auf <b>Teilen</b> tippen (Viereck mit Pfeil nach oben). Fehlt das Zeichen, zuerst auf die drei Punkte tippen.</li><li><b>Zum Home-Bildschirm</b> wählen. Eventuell musst du dafür in der Liste nach unten wischen.</li><li>Auf <b>Hinzufügen</b> tippen.</li></ol><p>Danach startest du das Spiel wie eine App über das Symbol, ohne Safari-Leisten.</p><p>Die App speichert ihre Spielstände getrennt von Safari.</p></div><div class="karte"><h2>Android</h2><p>In Chrome das Menü mit den drei Punkten öffnen und „Zum Startbildschirm hinzufügen“ wählen.</p></div><div class="karte"><h2>Größer sehen</h2><ul><li>Mit zwei Fingern auseinanderziehen.</li><li>Alte Regeln: Menü EXTRAS, „Schrift und Zoom“.</li><li>Neue Regeln: Info, Einstellungen.</li></ul></div><div class="karte"><h2>Alte Regeln am Handy</h2><p>Der gelbe Knopf „Weiter / Zurück“ lässt sich mit dem Finger verschieben. Zusätzlich gibt es oben rechts das Zeichen ↩.</p></div><div class="karte"><h2>Kein Ton?</h2><p>Lautstärke und Stummschaltung prüfen und einmal ins Spiel tippen.</p></div>');
 $('ba').onclick=()=>zeig('Anleitungen','<div class="karte"><h2>Neue Regeln</h2><a href="anleitung/Anleitung_Neu_Spieler.html">Anleitung für Spieler</a><a href="anleitung/Anleitung_Neu_Technik.html">Alle Zahlen und Formeln</a></div><div class="karte"><h2>Alte Regeln</h2><p>Beide Anleitungen findest du im Spiel im Menü EXTRAS.</p></div>');
 if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
 })();

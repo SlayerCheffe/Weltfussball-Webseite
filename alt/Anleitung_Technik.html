@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Weltfussball 2017: Alte Regeln: so rechnet das Spiel</title><style>
+@font-face{font-family:"WF Mono";font-weight:700;src:url(schrift/WFMono-Bold.woff2) format("woff2")}
+:root{--blau:#1414c4;--rot:#800000;--grau:#c8c8c8;--hell:#efefef;--linie:#000}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:#fff;color:#111;font:16px/1.55 "Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;overflow-wrap:break-word}
+main{max-width:920px;margin:0 auto;padding:22px 16px 70px}
+.kopf{background:var(--grau);border:2px solid var(--linie);box-shadow:5px 5px 0 #000;padding:18px 20px;margin:4px 6px 28px 0}
+.kopf h1{font:700 30px/1.15 "WF Mono","Courier New",monospace;color:var(--blau);margin:0 0 4px}
+.kopf p{margin:0;color:var(--rot);font-weight:600}
+h2{font:700 22px/1.25 "WF Mono","Courier New",monospace;color:var(--rot);margin:44px 0 10px;padding-top:12px;border-top:2px solid var(--linie);scroll-margin-top:8px}
+h3{font-size:17px;margin:24px 0 6px;color:var(--blau)}
+p{margin:0 0 12px}
+ul,ol{margin:0 0 14px;padding-left:24px}
+li{margin:0 0 5px}
+a{color:var(--blau)}
+.inhalt{columns:2;column-gap:34px;list-style:none;padding:0;margin:0 0 8px}
+.inhalt li{break-inside:avoid;margin:0 0 4px}
+.rahmen{overflow-x:auto;margin:0 0 16px}
+table{border-collapse:collapse;width:100%;font-size:15px;font-variant-numeric:tabular-nums}
+th,td{border:1px solid #555;padding:5px 8px;text-align:left;vertical-align:top}
+th{background:var(--grau)}
+td.z,th.z{text-align:right;white-space:nowrap}
+td.m,th.m{text-align:center}
+.merke{background:var(--hell);border:1px solid #000;box-shadow:3px 3px 0 #000;padding:10px 14px;margin:14px 4px 18px 0}
+.merke p:last-child,.merke ul:last-child{margin-bottom:0}
+.formel{font-family:"WF Mono","Courier New",monospace;font-weight:700;font-size:15px;background:var(--hell);border:1px solid #888;padding:8px 12px;margin:0 0 14px;white-space:pre-wrap}
+code{font-family:"WF Mono","Courier New",monospace;font-size:.95em;background:var(--hell);padding:0 3px}
+figure{margin:12px 0 18px}
+figure img{display:block;width:100%;height:auto;border:1px solid #000}
+figcaption{font-size:14px;color:#333;margin-top:5px}
+.taste{display:inline-block;border:1px solid #000;background:var(--grau);padding:0 7px;font-size:.93em;white-space:nowrap}
+@media (max-width:640px){.inhalt{columns:1}.kopf h1{font-size:22px}h2{font-size:19px}table{font-size:14px}}
+@media print{@page{size:A4;margin:15mm 14mm}body{font-size:10.6pt;line-height:1.42}main{max-width:none;padding:0}.kopf h1{font-size:21pt}h2{font-size:14pt;margin-top:20pt;break-after:avoid}h3{font-size:11.5pt;break-after:avoid}table{font-size:9.6pt}.formel{font-size:9.6pt}tr,figure,.merke,.formel{break-inside:avoid}figure img{max-height:98mm;width:auto;max-width:100%}.rahmen{overflow:visible}a{color:inherit;text-decoration:none}}
+</style></head><body><main>
+<div class="kopf"><h1>Weltfussball 2017</h1><p>Alte Regeln: so rechnet das Spiel<br>Version 1.1, alle Formeln mit Zahlen</p></div>
+<ol class="inhalt"><li><a href="#k1">1. Lesehilfe</a></li><li><a href="#k2">2. Vereine, Ligen, Spielplan</a></li><li><a href="#k3">3. Stärke der Gegner</a></li><li><a href="#k4">4. Stärke deiner Mannschaft</a></li><li><a href="#k5">5. Angriffe und Tore</a></li><li><a href="#k6">6. Punkte und Tabelle</a></li><li><a href="#k7">7. Zuschauer in der Liga</a></li><li><a href="#k8">8. Einnahmen und Ausgaben je Heimspiel</a></li><li><a href="#k9">9. Pokale</a></li><li><a href="#k10">10. Kraft und Technik</a></li><li><a href="#k11">11. Karten und Verletzungen</a></li><li><a href="#k12">12. Trainingslager</a></li><li><a href="#k13">13. Preise, Verkauf, Angebote</a></li><li><a href="#k14">14. Verträge</a></li><li><a href="#k15">15. Werbung</a></li><li><a href="#k16">16. Zufällige Ereignisse</a></li><li><a href="#k17">17. Managerscore, Kredit und Lizenz</a></li><li><a href="#k18">18. Steuer</a></li><li><a href="#k19">19. Stadion</a></li><li><a href="#k20">20. Saisonende</a></li><li><a href="#k21">21. Tempo und Ton</a></li><li><a href="#k22">22. Berichtigte Fehler</a></li><li><a href="#k23">23. Unterschiede zum Original</a></li><li><a href="#k24">24. Dateien und Spielstände</a></li><li><a href="#k25">25. Wie wurde geprüft?</a></li></ol>
+<h2 id="k1">1. Lesehilfe</h2>
+<p>Diese Anleitung beschreibt, wie das Spiel im Hintergrund rechnet. Die Regeln wurden aus dem Programmcode des Originals gelesen und übernommen. Fehler des Originals sind seit Version 0.3 berichtigt, siehe Kapitel „Berichtigte Fehler“.</p>
+<div class="rahmen"><table><thead><tr><th>Schreibweise</th><th>Bedeutung</th></tr></thead><tbody><tr><td><code>Z(1–20)</code></td><td>Zufallszahl von 1 bis 20, jede gleich wahrscheinlich</td></tr><tr><td><code>a \ b</code></td><td>teilen und die Nachkommastellen weglassen: 47 \ 5 = 9</td></tr><tr><td><code>S</code></td><td>Nummer der Saison, beginnt bei 1. Im Spiel zu zweit zählt für die Gegner und einige Kosten die Saison von Manager 1.</td></tr><tr><td>Platz</td><td>Tabellenplatz vor dem Spieltag</td></tr></tbody></table></div>
+<h2 id="k2">2. Vereine, Ligen, Spielplan</h2>
+<ul>
+<li>Es gibt 10 Gruppen zu 16 Vereinen: Liga 1 bis 4 sind die deutschen Ligen, 5 bis 10 enthalten die Gegner für Europa- und Welt-Pokal.</li>
+<li>Jede deutsche Liga spielt 30 Spieltage mit je 8 Begegnungen nach einem festen Plan.</li>
+<li>Der Transfermarkt hat 150 Einträge: je 30 Torhüter, Verteidiger, Mittelfeldspieler, Stürmer und Trainer.</li>
+<li>20 davon sind Nationalspieler: 3 Torhüter, 7 Verteidiger, 6 Mittelfeldspieler, 4 Stürmer.</li>
+</ul>
+<p>Dein Verein startet auf dem ersten Platz der Vereinsliste der 2. Liga (Manager 2: auf dem zweiten). Der bisherige Verein dort rückt auf den Platz deines Vereins.</p>
+<h2 id="k3">3. Stärke der Gegner</h2>
+<p>Jeder Computer-Verein bekommt zu Saisonbeginn eine Abwehr- und eine Sturmstärke. Beide werden aus diesen Bereichen ausgewürfelt und bleiben die ganze Saison gleich. Angegeben ist Abwehr / Sturm.</p>
+<div class="rahmen"><table><thead><tr><th>Saison</th><th>Liga 1</th><th>Liga 2</th><th>Liga 3</th><th>Liga 4</th><th>Europa und Welt</th></tr></thead><tbody><tr><td>1</td><td>3–6 / 3–7</td><td>1–4 / 3–5</td><td>1–3 / 3–4</td><td>1–3 / 2–4</td><td>5–7 / 5–7</td></tr><tr><td>2</td><td>3–6 / 3–7</td><td>1–5 / 3–5</td><td>2–3 / 3–4</td><td>1–3 / 2–4</td><td>5–7 / 5–7</td></tr><tr><td>3 und 4</td><td>4–7 / 4–7</td><td>2–5 / 3–5</td><td>2–3 / 3–4</td><td>1–3 / 2–4</td><td>5–7 / 5–7</td></tr><tr><td>5</td><td>4–7 / 5–7</td><td>4–5 / 4–5</td><td>2–3 / 3–4</td><td>1–3 / 2–4</td><td>5–7 / 5–7</td></tr><tr><td>6</td><td>4–7 / 6–8</td><td>4–7 / 4–7</td><td>3–5 / 3–5</td><td>3–5 / 3–5</td><td>5–7 / 5–7</td></tr><tr><td>7</td><td>4–8 / 5–8</td><td>4–7 / 4–7</td><td>3–5 / 3–5</td><td>3–5 / 3–5</td><td>5–7 / 5–7</td></tr><tr><td>8 und 9</td><td>4–8 / 5–9</td><td>4–7 / 4–7</td><td>3–5 / 3–5</td><td>3–5 / 3–5</td><td>5–8 / 6–8</td></tr><tr><td>ab 10</td><td>6–9 / 7–9</td><td>4–7 / 4–7</td><td>3–5 / 3–5</td><td>3–5 / 3–5</td><td>5–8 / 6–8</td></tr></tbody></table></div>
+<ul>
+<li><b>Bayern München, Borussia Dortmund und VFB Stuttgart</b> sind in der 1. Liga immer stark: Abwehr mindestens 6, Sturm genau 7, ab Saison 9 genau 8.</li>
+<li>Das System wird ebenfalls gewürfelt, jedes ist gleich wahrscheinlich: 532, 442, 433, 541, 343, 424, 244 oder 154.</li>
+</ul>
+<h2 id="k4">4. Stärke deiner Mannschaft</h2>
+<div class="formel">Abwehrsumme = Torhüter + Verteidiger (+ Mittelfeld nach Tabelle) + Trainerstärke \ 2
+Sturmsumme  = Stürmer + übriges Mittelfeld + Trainerstärke \ 2
+
+Abwehr = Abwehrsumme \ 6 + Taktik (Technisch 0, Kämpferisch 1, Hart 2)
+Sturm  = Sturmsumme \ 5</div><div class="rahmen"><table><thead><tr><th>Verteidiger</th><th>Mittelfeldspieler, die zur Abwehr zählen</th><th>Spieler in der Abwehrsumme</th><th>Spieler in der Sturmsumme</th></tr></thead><tbody><tr><td>6</td><td>keiner</td><td>7</td><td>4</td></tr><tr><td>5</td><td>keiner</td><td>6</td><td>5</td></tr><tr><td>4</td><td>der erste aufgestellte in der Liste</td><td>6</td><td>5</td></tr><tr><td>3</td><td>keiner</td><td>4</td><td>7</td></tr><tr><td>2</td><td>keiner</td><td>3</td><td>8</td></tr><tr><td>1</td><td>keiner</td><td>2</td><td>9</td></tr></tbody></table></div>
+<p>Danach folgen in dieser Reihenfolge:</p>
+<ol>
+<li><b>Kraft,</b> Durchschnitt der aufgestellten Feldspieler: 70 bis 79 gibt Sturm −1. Unter 70 gibt Abwehr −2 und Sturm −2. Beide bleiben mindestens 1.</li>
+<li><b>Ausrichtung:</b> Offensiv gibt Sturm +1 und Abwehr −1, Defensiv umgekehrt. Beide bleiben mindestens 0.</li>
+<li><b>Obergrenze an Ligaspieltagen:</b> 9 in der 1. Liga, 6 in der 2. Liga. An Pokaltagen gilt keine Grenze.</li>
+<li><b>Zu wenige Spieler</b> (7 bis 10): Sturm minus die Zahl der fehlenden Spieler, mindestens 1.</li>
+</ol>
+<div class="merke"><p><b>Beispiel</b> (Bild in der Spieleranleitung, Kapitel 6): System 442, Trainerstärke 5, also je +2.</p>
+<ul><li>Abwehr: Torhüter 3, Verteidiger 3+3+4+1, erster Mittelfeldspieler 4, Trainer 2 = 20. 20 \ 6 = <b>3</b>.</li>
+<li>Sturm: Mittelfeld 3+5+4, Stürmer 6+5, Trainer 2 = 25. 25 \ 5 = <b>5</b>.</li></ul></div>
+<h3>Systembonus</h3>
+<p>Er gilt nur, wenn der Gegner mit 424, 154, 244, 253 oder 343 spielt, und wird erst beim Anpfiff dazugerechnet.</p>
+<div class="rahmen"><table><thead><tr><th>Dein System</th><th>Zu Hause</th><th>Auswärts</th></tr></thead><tbody><tr><td>442, 352, 532, 451</td><td>Abwehr +1, Sturm +1</td><td>Sturm +1</td></tr><tr><td>433</td><td>Sturm +1</td><td>kein Bonus</td></tr><tr><td>541</td><td>Abwehr +2</td><td>Abwehr +1</td></tr><tr><td>alle anderen</td><td>kein Bonus</td><td>kein Bonus</td></tr></tbody></table></div>
+<h2 id="k5">5. Angriffe und Tore</h2>
+<p>Ein Spiel hat 10 Abschnitte. In jedem greift zuerst die Heimmannschaft an, dann die Gastmannschaft. Entscheidend ist der Unterschied <code>b = eigener Sturm − gegnerische Abwehr</code>.</p>
+<div class="formel">Computer, b ab 0:   Tor, wenn Z(0–14) + b + 1 mindestens 15 ist        = (b + 1) / 15
+Computer, b unter 0: k = b + 7                                       = (k + 1) / (k + 130)
+
+Manager, b ab 0 (0 zählt wie 1): zwei Würfe Z(0–14) + b, beide mindestens 10 = ((5 + b) / 15)²
+Manager, b unter 0: k = b + 7                                        = k / (k + 40) × 6 / 15</div><div class="rahmen"><table><thead><tr><th>b</th><th class="z">Manager: Tor je Angriff</th><th class="z">Manager: Tore je Spiel im Schnitt</th><th class="z">Computer: Tor je Angriff</th><th class="z">Computer: Tore je Spiel im Schnitt</th></tr></thead><tbody><tr><td>−7</td><td class="z">0,0 %</td><td class="z">0,0</td><td class="z">0,8 %</td><td class="z">0,1</td></tr><tr><td>−6</td><td class="z">1,0 %</td><td class="z">0,1</td><td class="z">1,5 %</td><td class="z">0,2</td></tr><tr><td>−5</td><td class="z">1,9 %</td><td class="z">0,2</td><td class="z">2,3 %</td><td class="z">0,2</td></tr><tr><td>−4</td><td class="z">2,8 %</td><td class="z">0,3</td><td class="z">3,0 %</td><td class="z">0,3</td></tr><tr><td>−3</td><td class="z">3,6 %</td><td class="z">0,4</td><td class="z">3,7 %</td><td class="z">0,4</td></tr><tr><td>−2</td><td class="z">4,4 %</td><td class="z">0,4</td><td class="z">4,4 %</td><td class="z">0,4</td></tr><tr><td>−1</td><td class="z">5,2 %</td><td class="z">0,5</td><td class="z">5,1 %</td><td class="z">0,5</td></tr><tr><td>0</td><td class="z">16,0 %</td><td class="z">1,6</td><td class="z">6,7 %</td><td class="z">0,7</td></tr><tr><td>+1</td><td class="z">16,0 %</td><td class="z">1,6</td><td class="z">13,3 %</td><td class="z">1,3</td></tr><tr><td>+2</td><td class="z">21,8 %</td><td class="z">2,2</td><td class="z">20,0 %</td><td class="z">2,0</td></tr><tr><td>+3</td><td class="z">28,4 %</td><td class="z">2,8</td><td class="z">26,7 %</td><td class="z">2,7</td></tr><tr><td>+4</td><td class="z">36,0 %</td><td class="z">3,6</td><td class="z">33,3 %</td><td class="z">3,3</td></tr><tr><td>+5</td><td class="z">44,4 %</td><td class="z">4,4</td><td class="z">40,0 %</td><td class="z">4,0</td></tr><tr><td>+6</td><td class="z">53,8 %</td><td class="z">5,4</td><td class="z">46,7 %</td><td class="z">4,7</td></tr><tr><td>+7</td><td class="z">64,0 %</td><td class="z">6,4</td><td class="z">53,3 %</td><td class="z">5,3</td></tr><tr><td>+8</td><td class="z">75,1 %</td><td class="z">7,5</td><td class="z">60,0 %</td><td class="z">6,0</td></tr><tr><td>+9</td><td class="z">87,1 %</td><td class="z">8,7</td><td class="z">66,7 %</td><td class="z">6,7</td></tr></tbody></table></div>
+<ul>
+<li>Zwischen b = −1 und b = 0 verdreifacht sich die Torchance deiner Mannschaft.</li>
+<li>Angezeigte Minute in der Liga: Abschnitt (0 bis 9) × 9 + Z(1–7), höchstens 90.</li>
+<li>Auch die Spiele der Computer-Vereine untereinander werden so ausgewürfelt.</li>
+</ul>
+<h3>Wer schießt das Tor?</h3>
+<div class="rahmen"><table><thead><tr><th>Z(1–20)</th><th>Mannschaftsteil</th><th>Anteil</th></tr></thead><tbody><tr><td>1–7</td><td>Abwehr</td><td>35 %</td></tr><tr><td>8–13</td><td>Mittelfeld</td><td>30 %</td></tr><tr><td>14–20</td><td>Sturm</td><td>35 %</td></tr></tbody></table></div>
+<p>Aus dem Teil wird ein aufgestellter Spieler gelost. Er bekommt 1 Tor und 10 Technik. Bei Stärke 9 bleibt die Technik höchstens bei 130.</p>
+<h2 id="k6">6. Punkte und Tabelle</h2>
+<p>Sieg 3 Punkte, Unentschieden 1 Punkt. Sortiert wird nach Punkten, dann Tordifferenz, dann erzielten Toren.</p>
+<h2 id="k7">7. Zuschauer in der Liga</h2>
+<div class="formel">s = Platz Heim + Platz Gast        (am 1. Spieltag: s = 8)
+ab s = 27 wird mit s = 6 gerechnet
+Zuschauer = (Stadionplätze \ 31) × (34 − s), Faktor mindestens 16</div>
+<p><b>Ausnahme für dein Heimspiel:</b> Liegt s zwischen 15 und 25 und verlangst du den höchsten Preis, kommen nur</p>
+<ul><li>1. Liga, ab 31 Euro: 15.000 + Z(0–999) Zuschauer,</li><li>2. Liga, ab 21 Euro: 10.000 + Z(0–999) Zuschauer.</li></ul>
+<p>Sonst hat der Preis keinen Einfluss auf die Zuschauerzahl.</p>
+<div class="rahmen"><table><thead><tr><th>Summe s</th><th class="z">Faktor</th><th class="z">Stadion 20.000</th><th class="z">Stadion 50.000</th><th class="z">Stadion 100.000</th></tr></thead><tbody><tr><td>3 (Platz 1 gegen 2)</td><td class="z">31</td><td class="z">19.995</td><td class="z">49.972</td><td class="z">99.975</td></tr><tr><td>8 (1. Spieltag)</td><td class="z">26</td><td class="z">16.770</td><td class="z">41.912</td><td class="z">83.850</td></tr><tr><td>14</td><td class="z">20</td><td class="z">12.900</td><td class="z">32.240</td><td class="z">64.500</td></tr><tr><td>15</td><td class="z">19</td><td class="z">12.255</td><td class="z">30.628</td><td class="z">61.275</td></tr><tr><td>18 bis 26</td><td class="z">16</td><td class="z">10.320</td><td class="z">25.792</td><td class="z">51.600</td></tr><tr><td>27 bis 31 (Abstiegskampf)</td><td class="z">28</td><td class="z">18.060</td><td class="z">45.136</td><td class="z">90.300</td></tr></tbody></table></div><div class="merke"><p><b>Lohnt sich der höchste Preis bei s von 15 bis 25?</b> In der 2. Liga bringen 30 Euro rund 300.000 bis 330.000 Euro.
+Mit 20 Euro sind es bei 20.000 Plätzen 206.400 bis 245.100 Euro, bei 40.000 Plätzen 412.800 bis 490.200 Euro. Im kleinen Stadion ist der höchste Preis also trotzdem besser, im großen nicht.</p></div>
+<h2 id="k8">8. Einnahmen und Ausgaben je Heimspiel</h2>
+<div class="formel">Einnahme  = Eintritt × Zuschauer + S × 100.000 (Fernsehgeld)
+Abzug     = (Einnahme \ 100) × 6,54, abgerundet</div><div class="rahmen"><table><thead><tr><th>Ausgabe</th><th>Rechnung</th></tr></thead><tbody><tr><td>Gehälter</td><td>Jahresgehälter aller Spieler und des Trainers \ 15</td></tr><tr><td>Jahresgehalt</td><td>1-Jahres-Vertrag: Stärke² × 35.000, 2-Jahres-Vertrag: Stärke² × 33.000</td></tr><tr><td>Stadion</td><td>S × Plätze, höchstens 300.000</td></tr><tr><td>Zinsen auf Schulden</td><td>(Schulden \ 100) × 2/3, das sind 10 % in 15 Heimspielen</td></tr><tr><td>Konto im Minus</td><td>1 % des Minusbetrags, das sind 15 % in 15 Heimspielen</td></tr><tr><td>Fest</td><td>5.000 Euro</td></tr></tbody></table></div><div class="merke"><p><b>Beispiel aus deinem Spiel</b> (1. Spieltag, 2. Liga, 30 Euro Eintritt, Stadion 20.000):</p>
+<ul><li>Zuschauer: (20.000 \ 31) × 26 = 645 × 26 = 16.770</li>
+<li>Einnahme: 16.770 × 30 + 100.000 = 603.100, Abzug 39.442, bleiben <b>563.658</b></li>
+<li>Ausgaben: 7.557.000 \ 15 = 503.800 Gehälter + 20.000 Stadion + 5.000 = <b>528.800</b></li></ul>
+<p>Beide Beträge stimmen auf den Euro mit deinem Bildschirmfoto überein.</p></div><p>Auswärtsspiele in der Liga bringen und kosten nichts.</p>
+<h2 id="k9">9. Pokale</h2>
+<h3>Teilnehmer</h3>
+<ul>
+<li><b>DFB-Pokal:</b> alle 64 Vereine der Ligen 1 bis 4.</li>
+<li><b>Europa-Pokal:</b> 59 Vereine aus den Gruppen 5 bis 8 und 5 deutsche. Zuerst Sieger von Europa- und DFB-Pokal, wenn sie in Liga 1 oder 2 spielen, dann die Abschlusstabelle der 1. Liga von oben.</li>
+<li><b>Welt-Pokal:</b> 62 Vereine aus den Gruppen 5 bis 10 und 2 deutsche: DFB-Pokal-Sieger, dann die Abschlusstabelle der 1. Liga von oben.</li>
+<li><b>Erste Saison:</b> die Vereine 1 bis 5 (Europa) und 1 bis 2 (Welt) der Vereinsliste der 1. Liga.</li>
+</ul>
+<h3>Ablauf</h3>
+<ul>
+<li>Jede Runde wird neu gelost, der zuerst gezogene Verein hat Heimrecht.</li>
+<li><b>Verlängerung:</b> 6 weitere Abschnitte mit je einem Angriff.</li>
+<li><b>Elfmeterschießen:</b> je Runde ein Angriff mit b + 6, höchstens 9. Nach mindestens 5 Runden gewinnt, wer vorne liegt. Bei gleicher Stärke (b = 0) trifft deine Mannschaft zu 54 %, der Computer zu 47 %.</li>
+</ul>
+<h3>Zuschauer im DFB-Pokal</h3>
+<p>P = Plätze des Heimvereins \ 10. Zu jeder Zahl mit × P kommt Z(1–900) dazu. Ab dem Viertelfinale sind höchstens 8 Vereine dabei.</p>
+<div class="rahmen"><table><thead><tr><th>Begegnung</th><th>Du spielst zu Hause</th><th>Du spielst auswärts</th><th>Preis auswärts</th></tr></thead><tbody><tr><td>Heimverein aus höherer Liga</td><td>6 × P. In Runde 1 und 2 nur 2 × P, wenn der Eintritt ab 41 Euro (1. Liga) oder ab 31 Euro (2. Liga) liegt.</td><td>6 × P</td><td>50 (Heimverein 1. Liga), sonst 40</td></tr><tr><td>Gleiche Liga</td><td>8 × P, ab Viertelfinale ausverkauft. In der 2. Liga ab 41 Euro immer nur 3 × P.</td><td>8 × P, ab Viertelfinale ausverkauft</td><td>50</td></tr><tr><td>Heimverein aus tieferer Liga</td><td>kommt für dich nur gegen einen Verein der 1. Liga vor: ausverkauft</td><td>du bist 1. Liga: ausverkauft. Sonst 9 × P.</td><td>du bist 1. Liga: 50, sonst 40</td></tr></tbody></table></div>
+<h3>Zuschauer in Europa- und Welt-Pokal</h3>
+<ul><li>Ab Viertelfinale ausverkauft, Preis auswärts 60.</li><li>Vorher 8 × P, Preis auswärts 50. In Runde 1 und 2 ab 51 Euro Eintritt nur 4 × P.</li></ul>
+<h3>Geld im Pokal</h3>
+<div class="formel">Einnahme = Zuschauer × (Preis \ 2) + Prämie, davon 6,54 % Abzug
+Ausgaben = 5.000 + 1,5 × Stadionplätze des Heimvereins</div><div class="rahmen"><table><thead><tr><th>Vereine in der Runde</th><th>64</th><th>32</th><th>16</th><th>8</th><th>4</th><th>2 (Endspiel)</th></tr></thead><tbody><tr><td>Prämie DFB-Pokal</td><td>100.000</td><td>200.000</td><td>400.000</td><td>800.000</td><td>1.600.000</td><td>3.200.000</td></tr><tr><td>Prämie Europa und Welt</td><td>200.000</td><td>400.000</td><td>800.000</td><td>1.600.000</td><td>3.200.000</td><td>6.400.000</td></tr></tbody></table></div><div class="merke"><p><b>Beispiel aus deinem Spiel</b> (1. Runde in Heidenheim, 8.885 Zuschauer, Preis 50): 8.885 × 25 + 100.000 = 322.125, nach Abzug <b>301.060</b>. Ausgaben 5.000 + 1,5 × 10.000 = <b>20.000</b>. Beides stimmt mit deinem Bildschirmfoto.</p></div>
+<h2 id="k10">10. Kraft und Technik</h2>
+<div class="rahmen"><table><thead><tr><th>Ereignis</th><th>Kraft</th><th>Technik</th></tr></thead><tbody><tr><td>Spiel, aufgestellt</td><td>Profi −3 bis −7, Amateur −2 bis −5, Training 0. Ein Wurf je Mannschaftsteil.</td><td></td></tr><tr><td>Spiel, nicht aufgestellt</td><td>+5 (Training 0)</td><td></td></tr><tr><td>Tor</td><td></td><td>+10</td></tr><tr><td>5., 10. oder 15. Gelbe Karte, Gelb/Rot</td><td></td><td>−5</td></tr><tr><td>Rote Karte</td><td></td><td>−5 je Sperrtag, ab S = 11 −8</td></tr><tr><td>Verletzung im Spiel</td><td></td><td>−10 je Ausfalltag, ab S = 9 −12, ab S = 11 −13</td></tr></tbody></table></div>
+<ul>
+<li>Kraft bleibt zwischen 50 und 100. Torhüter haben immer 100.</li>
+<li>Technik ab <b>200</b> und Stärke unter 9: Stärke +1. Technik unter <b>70</b> und Stärke ab 2: Stärke −1. In beiden Fällen stehen Technik und Kraft danach auf 100.</li>
+<li><b>Torhüter</b> am Saisonende: weniger als 45 Gegentore geben Stärke +1. Es bekommt der Torhüter mit mehr Einsätzen. Hat er schon 9, bekommt es der andere, wenn er mindestens 10 Einsätze hat.</li>
+</ul>
+<h2 id="k11">11. Karten und Verletzungen</h2>
+<p>Nach dem Spiel laufen je Manager-Mannschaft 7 Durchgänge. In jedem passiert etwas mit der Wahrscheinlichkeit 1/7 (Technisch), 1/5 (Kämpferisch) oder 1/3 (Hart).</p>
+<div class="rahmen"><table><thead><tr><th>Durchgang</th><th>Art</th><th>Sperre oder Ausfall</th></tr></thead><tbody><tr><td>1 und 2</td><td>Gelbe Karte</td><td>keine, bei der 5., 10. und 15. 1 Spieltag</td></tr><tr><td>3 und 4</td><td>Gelb/Rot</td><td>1 Spieltag</td></tr><tr><td>5 und 6</td><td>Rote Karte</td><td>Technisch 1, Kämpferisch Z(1–2), Hart Z(1–3)</td></tr><tr><td>7</td><td>Verletzung</td><td>wie bei Rot</td></tr></tbody></table></div><div class="rahmen"><table><thead><tr><th>Z(1–15)</th><th>Betroffener Mannschaftsteil</th><th>Anteil</th></tr></thead><tbody><tr><td>1</td><td>Torhüter</td><td>7 %</td></tr><tr><td>2–5</td><td>Sturm</td><td>27 %</td></tr><tr><td>6–10</td><td>Mittelfeld</td><td>33 %</td></tr><tr><td>11–15</td><td>Abwehr</td><td>33 %</td></tr></tbody></table></div><div class="rahmen"><table><thead><tr><th>Im Schnitt je Spiel</th><th class="z">Gelb</th><th class="z">Gelb/Rot und Rot</th><th class="z">Verletzt</th><th class="z">Zusammen</th></tr></thead><tbody><tr><td>Technisch</td><td class="z">0,29</td><td class="z">0,57</td><td class="z">0,14</td><td class="z">1,00</td></tr><tr><td>Kämpferisch</td><td class="z">0,40</td><td class="z">0,80</td><td class="z">0,20</td><td class="z">1,40</td></tr><tr><td>Hart</td><td class="z">0,67</td><td class="z">1,33</td><td class="z">0,33</td><td class="z">2,33</td></tr></tbody></table></div><p>Jeder Betroffene wird aus der Aufstellung genommen, auch bei einfacher Gelber Karte.</p>
+<h2 id="k12">12. Trainingslager</h2>
+<p>Ab dem 4. Spieltag, 1 je Woche, 2 je Saison. Kosten: 20.000 × Summe der Stärken aller Spieler. Bei einer Summe von 59 sind das 1.180.000 Euro. Jeder Feldspieler würfelt in drei Runden Z(1–35):</p>
+<div class="rahmen"><table><thead><tr><th>Ergebnis</th><th>Abwehr</th><th>Mittelfeld</th><th>Sturm</th><th>Technik</th><th>Kraft</th></tr></thead><tbody><tr><td>Schwere Verletzung, 1 Spieltag Ausfall</td><td>1</td><td>1</td><td>1</td><td>−10</td><td>−10</td></tr><tr><td>Leichte Verletzung</td><td>2–4</td><td>2–3</td><td>2–3</td><td>−5</td><td>−5</td></tr><tr><td>Keine Verbesserung</td><td>5–9</td><td>4–6</td><td>4–9</td><td>0</td><td>+5</td></tr><tr><td>Gute Einstellung</td><td>10–23</td><td>7–23</td><td>10–23</td><td>+5</td><td>+10</td></tr><tr><td>Starke Einstellung</td><td>24–35</td><td>24–35</td><td>24–35</td><td>+10</td><td>+15</td></tr><tr><td><b>Technik im Schnitt je Lager</b></td><td>+14,1</td><td>+15,9</td><td>+14,6</td><td></td><td></td></tr></tbody></table></div><p>Auf der Stufe Training ändert sich die Kraft nicht. Torhüter trainieren nicht mit.</p>
+<h2 id="k13">13. Preise, Verkauf, Angebote</h2>
+<div class="formel">Kaufpreis     = Stärke³ × 100.000
+Verkaufswert  = Kaufpreis × (1 + ((Technik − 100) \ 2) / 100)
+Obergrenzen   = 54 Mio (Stärke 7), 75 Mio (Stärke 8), 80 Mio (Stärke 9)</div>
+<ul>
+<li>Läuft der Vertrag noch, gibt es beim normalen Verkauf nur die Hälfte.</li>
+<li>Von jedem Verkauf gehen 6,54 % ab.</li>
+<li><b>Torhüter:</b> Kaufpreis × W / 100. W ist 200 geteilt durch die Gegentore je Spieltag, höchstens 150. Vor dem 10. Einsatz ist W immer 100.</li>
+<li><b>Verkaufte Spieler</b> sind nach 3 Spieltagen wieder auf dem Markt, nach einem angenommenen Angebot nach 5. Torhüter immer nach 3.</li>
+</ul>
+<h3>Angebote anderer Vereine</h3>
+<p>Ab dem 7. Spieltag mit 50 % Wahrscheinlichkeit nach jedem Spieltag, wenn mindestens ein Feldspieler 131 Technik hat. Geboten wird der volle Verkaufswert, auch bei laufendem Vertrag.</p>
+<h3>Abwerben (2 Manager)</h3>
+<p>Der Preis ist in Schritten von 100.000 Euro zwischen −25 % und +25 % des vollen Verkaufswerts wählbar.</p>
+<div class="merke"><p><b>Beispiel aus deinem Spiel:</b> Hummels, Stärke 3, Technik 150. 2.700.000 × 1,25 = <b>3.375.000</b> (Angebot). Beim normalen Verkauf die Hälfte: <b>1.687.500</b>.</p></div>
+<h2 id="k14">14. Verträge</h2>
+<ul>
+<li>1 Jahr sind 30, 2 Jahre 60 Ligaspieltage. Je Ligaspieltag sinkt der Rest um 1, auch ohne Einsatz.</li>
+<li>Bei Rest 0 verlässt der Spieler die Aufstellung, bleibt aber im Kader. Er kostet kein Gehalt mehr.</li>
+<li>Ein Trainer mit Rest 0 bringt keine Punkte mehr und kostet kein Gehalt mehr.</li>
+<li>Verlängern geht nur bei Rest 0 und kostet nichts.</li>
+<li>Gehalt im Jahr: Stärke² × 35.000 (1-Jahres-Vertrag) oder Stärke² × 33.000 (2-Jahres-Vertrag). Abgebucht wird je Heimspiel ein Fünfzehntel.</li>
+</ul>
+<h2 id="k15">15. Werbung</h2>
+<h3>Banden</h3>
+<p>Ab dem 3. Spieltag würfeln 20 Firmen vor jedem Spieltag neu. Eine Firma macht ein Angebot, wenn Z(1 bis 16 − Platz) höchstens 6 ist. Auf Platz 1 sind das 40 %, auf Platz 10 und schlechter alle Firmen. Höchstens 3 Verträge je Saison.</p>
+<div class="rahmen"><table><thead><tr><th>Liga</th><th>Platz 1 bis 4</th><th>Platz 5 bis 16</th></tr></thead><tbody><tr><td>1. Liga</td><td>Z(1–20) ab 13: 5 Mio, 11 und 12: 4 Mio, sonst 3 Mio</td><td>Z(1–20) ab 11: 4 Mio, sonst 3 Mio</td></tr><tr><td>2. Liga</td><td>Z(1–20) ab 13: 4 Mio, sonst 2 Mio</td><td>Z(1–20) ab 18: 3 Mio, sonst 2 Mio</td></tr></tbody></table></div>
+<h3>Trikot</h3>
+<p>Ab dem 3. Spieltag mit 60 % Wahrscheinlichkeit je Spieltag, ein Vertrag je Saison.</p>
+<div class="rahmen"><table><thead><tr><th>Dein Verein ist noch dabei in</th><th>S = 1 bis 3</th><th>ab S = 4</th></tr></thead><tbody><tr><td>DFB-, Europa- und Welt-Pokal</td><td>8.000.000</td><td>16.000.000</td></tr><tr><td>DFB- und Europa-Pokal</td><td>6.000.000</td><td>12.000.000</td></tr><tr><td>sonst</td><td>(17 − Platz) × 1.000.000 \ Liga, mindestens 2.000.000</td><td>ebenso</td></tr></tbody></table></div><p>Auch von der Werbung gehen 6,54 % ab: Von 4.000.000 bleiben 3.738.400 Euro.</p>
+<h2 id="k16">16. Zufällige Ereignisse</h2>
+<ul>
+<li><b>Klein:</b> ab dem 3. Spieltag mit 20 % Wahrscheinlichkeit. Je zur Hälfte Kosten oder Gewinn. Betrag: Z(1–4) × 50.000 × S.</li>
+<li><b>Groß:</b> bei jedem „Weiter“, wenn S mindestens 6 ist, das Stadion mindestens 80.000 Plätze hat und das Kapital über 200.000.000 liegt (über 150.000.000, wenn das Stadion mehr als 219.000 Plätze hat). Immer Kosten: Z(1–4) × 800.000 × S.</li>
+</ul>
+<h2 id="k17">17. Managerscore, Kredit und Lizenz</h2>
+<div class="rahmen"><table><thead><tr><th>Teil</th><th>Punkte</th></tr></thead><tbody><tr><td>Tabelle</td><td>(16 − Platz) × 10 \ Liga. Am 1. Spieltag: 1. Liga 80, 2. Liga 40.</td></tr><tr><td>Pokale, solange du dabei bist</td><td>gespielte Runden × 10 (DFB), × 15 (Europa), × 20 (Welt)</td></tr><tr><td>Stadion</td><td>siehe nächste Tabelle, T = Plätze in Tausend</td></tr><tr><td>Kapital</td><td>(Kapital − Schulden) in Millionen</td></tr><tr><td>Spieler</td><td>Summe von Stärke² × 0,3 über alle Spieler, ohne Trainer</td></tr></tbody></table></div><div class="rahmen"><table><thead><tr><th>Stadion</th><th>Punkte</th></tr></thead><tbody><tr><td>bis 50.000</td><td>T</td></tr><tr><td>50.001 bis 100.000</td><td>(T − 50) × 5 + 50</td></tr><tr><td>100.001 bis 150.000</td><td>(T − 100) × 10 + 300</td></tr><tr><td>150.001 bis 200.000</td><td>(T − 150) × 15 + 800</td></tr><tr><td>ab 200.001</td><td>(T − 200) × 20 + 1.550</td></tr></tbody></table></div><div class="formel">Höchster Kredit = (Managerscore \ 20) × 1.000.000</div>
+<p><b>Lizenz:</b> Vor dem 30. Spieltag dürfen Schulden und Minus auf dem Konto zusammen nicht höher sein als der höchste Kredit.</p>
+<div class="merke"><p><b>Beispiel aus deinem Spiel</b> (nach dem 4. Spieltag): Tabelle 70 + DFB-Pokal 10 + Stadion 20 + Kapital 21 + Spieler 68 = <b>189</b>. Höchster Kredit: 189 \ 20 = 9 Millionen Euro.</p></div>
+<h2 id="k18">18. Steuer</h2>
+<p>Nach dem 30. Spieltag zählt der Gewinn der Saison: alle Einnahmen minus alle Ausgaben, auch Spielerkäufe und Stadionbau. Der Satz gilt für den ganzen Betrag.</p>
+<div class="rahmen"><table><thead><tr><th>Gewinn</th><th class="z">Steuer</th></tr></thead><tbody><tr><td>bis 50.000.000</td><td class="z">30 %</td></tr><tr><td>ab 50.000.001</td><td class="z">35 %</td></tr><tr><td>ab 100.000.001</td><td class="z">40 %</td></tr><tr><td>ab 150.000.001</td><td class="z">50 %</td></tr></tbody></table></div><p>Reicht das Kapital nicht, wird der Rest zu Schulden. Die „bezahlte Umsatzsteuer“ im Bild Steuer-Info ist nur ungefähr: Sie rechnet 6,54 % auf die schon gekürzten Einnahmen.</p>
+<h2 id="k19">19. Stadion</h2>
+<p>Umbau in Schritten zu 1.000 Plätzen, höchstens 220.000. Der Preis richtet sich nach der Größe vor dem Umbau: 1 Mio (unter 30.000), 2 Mio (ab 30.000), 3 Mio (ab 40.000), 5 Mio (ab 50.000), 10 Mio (ab 100.000), 17 Mio (ab 150.000), 25 Mio (ab 200.000). Verkleinern kostet 100.000 Euro je Schritt.</p>
+<h2 id="k20">20. Saisonende</h2>
+<ol>
+<li>Einkommensteuer</li>
+<li>Torhüter-Steigerung</li>
+<li>Meldung je Manager. Der Trainer steigt um 1 (höchstens 9) bei Aufstieg und bei einem Meistertitel mit mindestens einem Pokal.</li>
+<li>Auf- und Abstieg: Platz 1 der 2. Liga tauscht mit Platz 16 der 1. Liga, Platz 2 mit Platz 15.</li>
+<li>Der Managerscore kommt in die Liste deiner besten Ergebnisse (höchstens 9.999).</li>
+<li>Der Verein von Manager 1 bekommt per Los einen anderen Platz in der Vereinsliste und damit einen anderen Spielplan.</li>
+<li>Neue Stärken der Gegner, alles zurück auf Anfang: Punkte, Tore, Karten, Einsätze, Sperren, Technik und Kraft 100, Eintritt 30 Euro.</li>
+</ol>
+<h3>Rekordliste</h3>
+<ul>
+<li>Nur Stufe Profi, und nur, wenn du nicht mehr Saisons gebraucht hast als Platz 10 der Liste.</li>
+<li><b>Rekordmeister:</b> Meister der 1. Liga und Sieger aller drei Pokale in einer Saison.</li>
+<li><b>Nationalspieler:</b> 20 Spieler mit Stärke 9. Das Programm prüft nicht, ob es Nationalspieler sind.</li>
+<li>Sortiert wird nach Saisons, dann nach Managerscore.</li>
+</ul>
+<h2 id="k21">21. Tempo und Ton</h2>
+<div class="rahmen"><table><thead><tr><th>Einstellung</th><th class="z">Pause nach einem Tor</th></tr></thead><tbody><tr><td>Spannung</td><td class="z">1,0 Sekunden</td></tr><tr><td>Normal, Chance</td><td class="z">0,7 Sekunden</td></tr><tr><td>Schnell</td><td class="z">0,4 Sekunden</td></tr><tr><td>Schwupp</td><td class="z">0,06 Sekunden</td></tr></tbody></table></div><p>Die Töne sind einfache Pieptöne wie beim alten PC-Lautsprecher, mit denselben Tonhöhen und Längen wie im Original.</p>
+<h2 id="k22">22. Berichtigte Fehler</h2>
+<p>Diese Fehler steckten im Original. Seit Version 0.3 sind sie berichtigt.</p>
+<ol>
+<li>Spielplan, 19. Spieltag: Der Verein auf Listenplatz 9 hatte gegen Listenplatz 6 zweimal Heimrecht. Jetzt hat jeder einmal Heimrecht.</li>
+<li>Rekordliste: Bei gleicher Saisonzahl und mehr als 2.000 Punkten war die Reihenfolge verdreht. Jetzt zählen zuerst weniger Saisons, dann mehr Punkte. Die Liste ist am Anfang leer.</li>
+<li>Das Bild zum Spielstand verglich die Tore als Text. Ab 10 Toren konnte das falsche Bild erscheinen.</li>
+<li>Negative und sehr große Beträge wurden falsch oder abgeschnitten gezeigt. Jetzt stehen überall Tausenderpunkte.</li>
+<li>Schreibfehler, zum Beispiel „Du hast u wenig Kapital“ oder „MANAGMENT“.</li>
+<li>„Spielstand speichern“ tat in einem neuen Spiel nichts. Jetzt fragt das Spiel nach einem Namen.</li>
+<li>Das Menü reagierte nicht, solange ein Bild offen war. Jetzt schließt sich das Bild von selbst.</li>
+<li>Zu zweit: Manager 2 bekam weniger Fernsehgeld. Jetzt gilt für beide Saison × 100.000.</li>
+<li>Zu zweit: Machte Manager 2 Verlust, zahlte er die Steuer von Manager 1.</li>
+<li>Zu zweit: In den Gehältern von Manager 2 steckte der Trainer von Manager 1.</li>
+<li>Abgelaufene Verträge kosteten teilweise weiter Gehalt.</li>
+<li>Beim Verkauf rückte der letzte Spieler der Liste nach, übernahm aber Kraft und das Zeichen „Nationalspieler“ des verkauften Spielers. Jetzt behält jeder seine eigenen Werte. Der verkaufte Spieler geht mit seiner jetzigen Stärke zurück auf den Markt.</li>
+<li>Die angezeigten Gehälter stimmten nicht mit den abgebuchten überein.</li>
+<li>Der Hinweis zu den Baukosten nannte 50.000 Zuschauer, die Stufe beginnt aber bei 40.000.</li>
+<li>Die Spielhilfe nannte für den Eintrittspreis 14 bis 26, gerechnet wird mit 15 bis 25.</li>
+</ol>
+<p>Die versteckte Geldfunktion im Kredit-Bild ist jetzt ein sichtbarer Knopf: <b>Cheat 100.000.000 €</b>.</p>
+<h2 id="k23">23. Unterschiede zum Original</h2>
+<div class="rahmen"><table><thead><tr><th>Thema</th><th>Original</th><th>Alte Regeln in Version 1.1</th></tr></thead><tbody><tr><td>Kapital ab 1 Milliarde Euro</td><td>Absturz beim Speichern</td><td>wird gespeichert</td></tr><tr><td>Klick unter den letzten Verein einer Liste</td><td>Absturz</td><td>wird ignoriert</td></tr><tr><td>Verlängerung und Elfmeterschießen mit sehr vielen eigenen Toren</td><td>Spiel bleibt hängen</td><td>läuft weiter</td></tr><tr><td>Bilder</td><td>Fotos</td><td>gezeichnete Fußballbilder, eigene Bilder möglich</td></tr><tr><td>Name und Anschrift des Autors</td><td>im Titelbild und unter „About“</td><td>entfernt, dafür „Slayer Cheffe“</td></tr><tr><td>Menü EXTRAS</td><td>gibt es nicht</td><td>Versionen, Anleitungen, Spielstände sichern, Namen zurücksetzen, zurück zur Auswahl Alte / Neue Regeln</td></tr><tr><td>„Ein Dankeschön!!!“</td><td>Fenster mit Text des Autors</td><td>dafür „Technische Beschreibung“</td></tr><tr><td>Mitgelieferte Spielstände</td><td>vier Dateien</td><td>keine</td></tr><tr><td>Tablet und Handy</td><td>gibt es nicht</td><td>größeres Menü, Knopf „Weiter / Zurück“ statt rechter Maustaste</td></tr><tr><td>Mauszeiger</td><td>springt selbst auf Knöpfe</td><td>bleibt, wo er ist</td></tr></tbody></table></div>
+<h2 id="k24">24. Dateien und Spielstände</h2>
+<div class="rahmen"><table><thead><tr><th>Datei im Original</th><th>Inhalt</th></tr></thead><tbody><tr><td>MANNSCH1 bis 9 und Z.DAT</td><td>Vereine der 10 Gruppen: 3 Zeichen Land, 6 Stellen Stadion, Name bis 20 Zeichen</td></tr><tr><td>SPIELER.DAT</td><td>150 Zeilen: Stärke, Zeichen N (Nationalspieler) oder K, Name bis 11 Zeichen</td></tr><tr><td>GEGNER.DAT</td><td>120 Namen für die Torschützen der Gegner</td></tr><tr><td>REKORD.DAT, REKORD2.DAT</td><td>Rekordlisten für beide Varianten, je 10 Zeilen: Name, Saisons, Punkte</td></tr><tr><td>*.SST</td><td>Spielstand als Text mit festen Spalten</td></tr></tbody></table></div>
+<p>Die Daten stecken in <b>spiel/alt/js/daten.js</b>. Spielstände haben dasselbe Format wie im Original und lassen sich in beide Richtungen austauschen. Nur bei Beträgen, die nicht in die Spalten passen, kommt am Ende eine Zeile ZUSATZ dazu.</p>
+<h2 id="k25">25. Wie wurde geprüft?</h2>
+<p>Das Original lief zum Vergleich in einer nachgebildeten Windows-Umgebung. Beide Programme bekamen dieselben Zufallszahlen und dieselben Klicks.</p>
+<div class="rahmen"><table><thead><tr><th>Prüfung</th><th>Ergebnis</th></tr></thead><tbody><tr><td>Original gegen neuen Programmcode</td><td>alle 19.000 Schritte gleich: Ereignisse, Meldungen, Zufallszahlen und Spielstand</td></tr><tr><td>Längster Lauf</td><td>16 Saisons, 1.959 Schritte</td></tr><tr><td>Neues Spiel</td><td>4 von 4 geprüften Fällen gleich</td></tr><tr><td>Webseite im Browser gegen Original</td><td>4.847 Schritte in 5 Läufen gleich</td></tr><tr><td>Bildschirme Punkt für Punkt</td><td>1.731 Bilder und 290 Bilder aus laufenden Spielen gleich, bis auf den ersetzten Namen</td></tr><tr><td>Tablet-Bedienung</td><td>Laden, Aufstellen, ein Spieltag und Speichern mit Berührung in Chrome und im Safari-Prüfbrowser (WebKit)</td></tr><tr><td>Durchlaufener Programmcode</td><td>93,6 % der erreichbaren Anweisungen in den Vergleichsläufen</td></tr></tbody></table></div>
+<p>Nicht verglichen wurde der Ton. Auf einem echten iPad und iPhone wurde nicht getestet.</p>
+</main></body></html>

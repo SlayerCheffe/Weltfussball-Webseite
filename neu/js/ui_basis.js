@@ -4,6 +4,9 @@
 const U=window.U={S:null,ich:0,meine:[0],modus:'lokal',seite:'start',tab:'team',pfad:null,A:{},I:{},blaetter:[],tempo:2,pause:false,netz:null,mk:{pos:'',art:'liste',stv:1,stb:9,alb:45,pr:0,tal:0,such:'',liga:'',sort:'st',n:60},rollen:{},uebergabe:false,opt:{ton:true,tempo:2,chance:true}};
 try{Object.assign(U.opt,JSON.parse(localStorage.getItem('wfn-opt')||'{}'));}catch(e){}
 U.tempo=U.opt.tempo;
+U.anpassen=function(){const d=document.documentElement,a=document.getElementById('app');if(!a)return;const tv=U.tv&&U.tv();const z=tv?1:(+U.opt.zoom||1);d.style.setProperty('--fs',tv?1:(+U.opt.schrift||1));d.classList.toggle('gezoomt',z>1);
+  if(z>1){a.style.width=Math.max(innerWidth/z,340)+'px';a.style.height=Math.max(innerHeight/z,480)+'px';a.style.transform=`scale(${z})`;}else a.style.width=a.style.height=a.style.transform='';};
+window.addEventListener('resize',()=>U.anpassen());
 U.optSpeichern=function(){try{localStorage.setItem('wfn-opt',JSON.stringify(U.opt));}catch(e){}};
 const esc=U.esc=t=>String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
 const $=U.$=id=>document.getElementById(id);
@@ -57,6 +60,7 @@ U.zeichne=function(){const a=$('app');if(!a)return;const alt=$('inhalt');if(alt)
   a.innerHTML=h+U.blaetter.map(b=>`<div class="deck" data-a="${b.fest?'':'deck'}"><div class="blatt" role="dialog"><div class="bk"><span>${b.t}</span>${b.fest?'':'<button data-a="zu" aria-label="Schließen">✕</button>'}</div><div class="bi">${b.f(b)}</div></div></div>`).join('');
   const neu=$('inhalt');if(neu)neu.scrollTop=U.rollen[neu.dataset.r]||0;document.querySelectorAll('.blatt .bi').forEach((e,i)=>{if(U.blaetter[i])e.scrollTop=U.blaetter[i].r||0;});
   if(fi){const e=a.querySelector(`input[data-i="${fi[0]}"]`);if(e){e.focus();try{e.setSelectionRange(fi[1],fi[1]);}catch(x){}}}
+  U.anpassen();
   if(U.nachZeichnen)U.nachZeichnen();};
 U.A.deck=(d,e,ev)=>{if(ev.target===e)U.zu();};
 U.A.tab=d=>{if(U.tab===d.t&&!U.pfad)U.rollen[d.t+'/']=0;U.tab=d.t;U.pfad=null;U.zeichne();};

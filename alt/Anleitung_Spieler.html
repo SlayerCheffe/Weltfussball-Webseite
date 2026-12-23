@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Weltfussball 2017: Alte Regeln: Anleitung für Spieler</title><style>
+@font-face{font-family:"WF Mono";font-weight:700;src:url(schrift/WFMono-Bold.woff2) format("woff2")}
+:root{--blau:#1414c4;--rot:#800000;--grau:#c8c8c8;--hell:#efefef;--linie:#000}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:#fff;color:#111;font:16px/1.55 "Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;overflow-wrap:break-word}
+main{max-width:920px;margin:0 auto;padding:22px 16px 70px}
+.kopf{background:var(--grau);border:2px solid var(--linie);box-shadow:5px 5px 0 #000;padding:18px 20px;margin:4px 6px 28px 0}
+.kopf h1{font:700 30px/1.15 "WF Mono","Courier New",monospace;color:var(--blau);margin:0 0 4px}
+.kopf p{margin:0;color:var(--rot);font-weight:600}
+h2{font:700 22px/1.25 "WF Mono","Courier New",monospace;color:var(--rot);margin:44px 0 10px;padding-top:12px;border-top:2px solid var(--linie);scroll-margin-top:8px}
+h3{font-size:17px;margin:24px 0 6px;color:var(--blau)}
+p{margin:0 0 12px}
+ul,ol{margin:0 0 14px;padding-left:24px}
+li{margin:0 0 5px}
+a{color:var(--blau)}
+.inhalt{columns:2;column-gap:34px;list-style:none;padding:0;margin:0 0 8px}
+.inhalt li{break-inside:avoid;margin:0 0 4px}
+.rahmen{overflow-x:auto;margin:0 0 16px}
+table{border-collapse:collapse;width:100%;font-size:15px;font-variant-numeric:tabular-nums}
+th,td{border:1px solid #555;padding:5px 8px;text-align:left;vertical-align:top}
+th{background:var(--grau)}
+td.z,th.z{text-align:right;white-space:nowrap}
+td.m,th.m{text-align:center}
+.merke{background:var(--hell);border:1px solid #000;box-shadow:3px 3px 0 #000;padding:10px 14px;margin:14px 4px 18px 0}
+.merke p:last-child,.merke ul:last-child{margin-bottom:0}
+.formel{font-family:"WF Mono","Courier New",monospace;font-weight:700;font-size:15px;background:var(--hell);border:1px solid #888;padding:8px 12px;margin:0 0 14px;white-space:pre-wrap}
+code{font-family:"WF Mono","Courier New",monospace;font-size:.95em;background:var(--hell);padding:0 3px}
+figure{margin:12px 0 18px}
+figure img{display:block;width:100%;height:auto;border:1px solid #000}
+figcaption{font-size:14px;color:#333;margin-top:5px}
+.taste{display:inline-block;border:1px solid #000;background:var(--grau);padding:0 7px;font-size:.93em;white-space:nowrap}
+@media (max-width:640px){.inhalt{columns:1}.kopf h1{font-size:22px}h2{font-size:19px}table{font-size:14px}}
+@media print{@page{size:A4;margin:15mm 14mm}body{font-size:10.6pt;line-height:1.42}main{max-width:none;padding:0}.kopf h1{font-size:21pt}h2{font-size:14pt;margin-top:20pt;break-after:avoid}h3{font-size:11.5pt;break-after:avoid}table{font-size:9.6pt}.formel{font-size:9.6pt}tr,figure,.merke,.formel{break-inside:avoid}figure img{max-height:98mm;width:auto;max-width:100%}.rahmen{overflow:visible}a{color:inherit;text-decoration:none}}
+</style></head><body><main>
+<div class="kopf"><h1>Weltfussball 2017</h1><p>Alte Regeln: Anleitung für Spieler<br>Version 1.1, für 1 oder 2 Spieler</p></div>
+<ol class="inhalt"><li><a href="#k1">1. Darum geht es</a></li><li><a href="#k2">2. Spiel starten</a></li><li><a href="#k3">3. Bedienung</a></li><li><a href="#k4">4. Neues Spiel</a></li><li><a href="#k5">5. Die ersten zehn Schritte</a></li><li><a href="#k6">6. Die Aufstellung</a></li><li><a href="#k7">7. Der Spieltag</a></li><li><a href="#k8">8. Stärke, Kraft und Technik</a></li><li><a href="#k9">9. Kaufen und verkaufen</a></li><li><a href="#k10">10. Geld</a></li><li><a href="#k11">11. Karten und Verletzungen</a></li><li><a href="#k12">12. Die Pokale</a></li><li><a href="#k13">13. Saisonende</a></li><li><a href="#k14">14. Zu zweit spielen</a></li><li><a href="#k15">15. Speichern und laden</a></li><li><a href="#k16">16. Alle Menüpunkte</a></li><li><a href="#k17">17. Eigene Bilder und Namen</a></li><li><a href="#k18">18. Tipps</a></li><li><a href="#k19">19. Wenn etwas nicht klappt</a></li></ol>
+<h2 id="k1">1. Darum geht es</h2>
+<p>Du bist Manager eines Fußballvereins. Du kaufst Spieler, stellst die Mannschaft auf, baust das Stadion aus und achtest auf das Geld. Du startest immer in der 2. Bundesliga, egal welchen Verein du dir aussuchst.</p>
+<p>Beim Start wählst du eins von zwei Zielen:</p>
+<ul>
+<li><b>Rekordmeister:</b> in einer Saison Deutscher Meister, DFB-Pokal-Sieger, Europa-Pokal-Sieger und Welt-Pokal-Sieger werden. Je weniger Saisons du dafür brauchst, desto besser.</li>
+<li><b>Nationalspieler:</b> alle 20 Plätze im Kader mit Spielern der Stärke 9 besetzen. Auch hier zählt, wie wenige Saisons du brauchst.</li>
+</ul>
+<p>In die Rekordliste der zehn besten Manager kommst du nur auf der Stufe Profi.</p>
+<h2 id="k2">2. Spiel starten</h2>
+<h3>Windows-Programm</h3>
+<ol>
+<li>ZIP-Datei mit der rechten Maustaste anklicken und „Alle extrahieren“ wählen.</li>
+<li>Im entpackten Ordner <b>Weltfussball.exe</b> doppelt anklicken. Installiert wird nichts.</li>
+<li>Zeigt Windows „Der Computer wurde durch Windows geschützt“, auf „Weitere Informationen“ und dann auf „Trotzdem ausführen“ klicken. Der Hinweis kommt, weil das Programm keine gekaufte Signatur hat.</li>
+</ol>
+<p><span class="taste">F11</span> schaltet auf Vollbild und zurück.</p>
+<h3>Webseite</h3>
+<p>Die Startseite öffnen und <b>Alte Regeln</b> wählen.</p>
+<h2 id="k3">3. Bedienung</h2>
+<div class="rahmen"><table><thead><tr><th>Eingabe</th><th>Wirkung</th></tr></thead><tbody><tr><td>Linke Maustaste</td><td>anklicken, auswählen, aufstellen</td></tr><tr><td><b>Rechte Maustaste</b></td><td>fertig, weiter oder zurück</td></tr><tr><td>Menü oben</td><td>öffnet alle Bereiche des Spiels</td></tr><tr><td>Tablet und Handy</td><td>Gerät quer halten. Tippen ist die linke Maustaste, der gelbe Knopf „Weiter / Zurück“ ist die rechte. Er lässt sich mit dem Finger verschieben; oben rechts gibt es zusätzlich ↩.</td></tr><tr><td>Größer sehen</td><td>Zwei Finger auseinanderziehen oder EXTRAS, Schrift und Zoom. Was nicht auf den Bildschirm passt, erreichst du durch Wischen.</td></tr></tbody></table></div><p>Klickst du im Menü auf einen anderen Bereich, schließt sich das offene Bild von selbst.</p>
+<h2 id="k4">4. Neues Spiel</h2>
+<figure><img src="anleitung/start.jpg" alt="Startbild: „Neustart“ beginnt ein neues Spiel, „Laden“ öffnet einen Spielstand." width="1000" height="618"><figcaption>Startbild: „Neustart“ beginnt ein neues Spiel, „Laden“ öffnet einen Spielstand.</figcaption></figure>
+<p>Nach „Neustart“ fragt das Spiel der Reihe nach:</p>
+<ol>
+<li><b>1 oder 2 Spieler.</b> Zu zweit wird immer die Variante Rekordmeister gespielt.</li>
+<li><b>Stufe:</b> Profi, Amateur oder Training (siehe Tabelle).</li>
+<li><b>Variante:</b> Rekordmeister oder Nationalspieler (nur bei 1 Spieler).</li>
+<li><b>Dein Name,</b> 1 bis 11 Zeichen, mit der Eingabetaste bestätigen.</li>
+<li><b>Dein Verein.</b> Du kannst auch einen Verein aus der 1. Liga nehmen. Er tauscht dann den Platz mit einem Verein der 2. Liga.</li>
+</ol>
+<div class="rahmen"><table><thead><tr><th></th><th>Profi</th><th>Amateur</th><th>Training</th></tr></thead><tbody><tr><td>Startkapital</td><td>60.000.000 €</td><td>100.000.000 €</td><td>100.000.000 €</td></tr><tr><td>Stadion</td><td>20.000 Plätze</td><td>20.000 Plätze</td><td>40.000 Plätze</td></tr><tr><td>Kraftverlust je Spiel</td><td>3 bis 7</td><td>2 bis 5</td><td>keiner</td></tr><tr><td>Eintrag in die Rekordliste</td><td>ja</td><td>nein</td><td>nein</td></tr></tbody></table></div>
+<h2 id="k5">5. Die ersten zehn Schritte</h2>
+<ol>
+<li>Menü <b>TRANSFERMARKT</b>: Torhüter, Verteidiger, Mittelfeldspieler und Stürmer kaufen. Am Anfang hast du keinen einzigen Spieler.</li>
+<li>Bei jedem Kauf einen Vertrag für 1 oder 2 Jahre wählen und bestätigen.</li>
+<li>Im selben Menü einen <b>Trainer</b> kaufen, wenn das Geld reicht.</li>
+<li>Menü <b>TRAINER, Aufstellung</b>: 1 Torhüter und 10 Feldspieler anklicken. Aufgestellte Spieler werden schwarz.</li>
+<li>Oben rechts den Eintrittspreis einstellen, falls du ein Heimspiel hast.</li>
+<li>Rechte Maustaste: zurück.</li>
+<li>Menü <b>FERTIG, Weiter</b>: Der Spieltag läuft.</li>
+<li>Nach dem Spieltag die Tabelle ansehen, dann weiter mit der rechten Maustaste.</li>
+<li>Wieder aufstellen: Verletzte und Gesperrte sind herausgenommen, müde Spieler solltest du ersetzen.</li>
+<li>Menü <b>DATEI, Spielstand speichern unter</b>: Namen eingeben und sichern.</li>
+</ol>
+<h2 id="k6">6. Die Aufstellung</h2>
+<figure><img src="anleitung/aufstellung.jpg" alt="Links dein Kader, rechts die nächste Begegnung, unten der Schnellzugriff auf andere Bereiche." width="1000" height="618"><figcaption>Links dein Kader, rechts die nächste Begegnung, unten der Schnellzugriff auf andere Bereiche.</figcaption></figure><div class="rahmen"><table><thead><tr><th>Bereich</th><th>Was du dort machst</th></tr></thead><tbody><tr><td>Name eines Spielers</td><td>aufstellen oder wieder herausnehmen</td></tr><tr><td>Spalte „Info“ links neben dem Namen</td><td>alle Daten des Spielers: Vertrag, Verkaufswert, Karten, Verletzungen</td></tr><tr><td>Speichern o.Nachfrage</td><td>sichert sofort in den zuletzt benutzten Spielstand</td></tr><tr><td>Eintrittspreis (Betrag)</td><td>jeder Klick erhöht um 10 Euro, danach beginnt es wieder unten</td></tr><tr><td>Ausrichtung</td><td>Normal, Offensiv (Sturm +1, Abwehr −1) oder Defensiv (Abwehr +1, Sturm −1)</td></tr><tr><td>Taktik</td><td>Technisch, Kämpferisch (Abwehr +1) oder Hart (Abwehr +2). Nach dem Start steht dort „Normal“, das ist dasselbe wie Technisch.</td></tr><tr><td>Maximal Tilgen, Maximaler Kredit</td><td>Schulden zurückzahlen oder Geld leihen, soweit es geht</td></tr><tr><td>Cheat 100.000.000 €</td><td>schenkt dir Geld</td></tr><tr><td>Feld „Trainer“</td><td>Daten des Trainers</td></tr><tr><td>Die Wörter „Eintrittspreis“, „Ausrichtung:“, „Taktik:“</td><td>kurze Erklärung im Spiel</td></tr></tbody></table></div>
+<h3>Farben der Spieler</h3>
+<div class="rahmen"><table><thead><tr><th>Farbe</th><th>Bedeutung</th></tr></thead><tbody><tr><td><b>Schwarz</b></td><td>aufgestellt</td></tr><tr><td><b style="color:#c000c0">Magenta</b></td><td>im Kader, nicht aufgestellt</td></tr><tr><td><b style="color:#e00000">Rot</b></td><td>gesperrt oder verletzt</td></tr><tr><td><b style="color:#800000">Dunkelrot</b></td><td>Vertrag abgelaufen: verlängern oder verkaufen</td></tr></tbody></table></div>
+<h3>Wie viele Spieler?</h3>
+<ul>
+<li>Richtig sind 11, davon genau 1 Torhüter.</li>
+<li>Mit 7 bis 10 Spielern darfst du antreten, der Sturm verliert dann 1 Punkt je fehlendem Spieler.</li>
+<li>Mit weniger als 7 oder mehr als 11 Spielern geht es nicht weiter.</li>
+</ul>
+<h3>Welches System?</h3>
+<p>Das System entsteht aus deiner Auswahl: 4 Verteidiger, 4 Mittelfeldspieler und 2 Stürmer ergeben 442. Entscheidend ist die Zahl der Verteidiger:</p>
+<div class="rahmen"><table><thead><tr><th>Verteidiger</th><th>Zählt zur Abwehr</th><th>Zählt zum Sturm</th></tr></thead><tbody><tr><td>5</td><td>Torhüter und alle 5 Verteidiger</td><td>die übrigen 5 Spieler</td></tr><tr><td>4</td><td>Torhüter, 4 Verteidiger und der erste aufgestellte Mittelfeldspieler in der Liste</td><td>die übrigen 5 Spieler</td></tr><tr><td>3</td><td>Torhüter und 3 Verteidiger</td><td>die übrigen 7 Spieler</td></tr></tbody></table></div>
+<p>Mit 3 Verteidigern wird also der Sturm stark und die Abwehr schwach. Der Trainer hilft beiden Teilen.</p>
+<p><b>Systembonus:</b> Spielt der Gegner offensiv (424, 154, 244, 253 oder 343), bekommst du Punkte dazu:</p>
+<div class="rahmen"><table><thead><tr><th>Dein System</th><th>Zu Hause</th><th>Auswärts</th></tr></thead><tbody><tr><td>442, 352, 532, 451</td><td>Abwehr +1 und Sturm +1</td><td>Sturm +1</td></tr><tr><td>433</td><td>Sturm +1</td><td>nichts</td></tr><tr><td>541</td><td>Abwehr +2</td><td>Abwehr +1</td></tr></tbody></table></div>
+<h2 id="k7">7. Der Spieltag</h2>
+<figure><img src="anleitung/spiel18.jpg" alt="Links Zeit, Zuschauer und Geld, in der Mitte die Torschützen." width="1000" height="618"><figcaption>Links Zeit, Zuschauer und Geld, in der Mitte die Torschützen.</figcaption></figure>
+<p>Mit <b>FERTIG, Weiter</b> beginnt der Spieltag. Alle vier Ligen spielen nacheinander, deine Begegnung siehst du groß. Jede Mannschaft hat zehn Angriffe je Spiel.</p>
+<p>Das Bild zeigt, wie es steht: Jubel bei Führung, ruhig bei Unentschieden, ernst bei Rückstand.</p>
+<p>Unter <b>EINSTELLUNGEN, Spielgeschwindigkeit und Chance</b> stellst du das Tempo ein: Spannung (langsam), Normal, Schnell oder Schwupp (sofort). „Chance“ zeigt zusätzlich vergebene Möglichkeiten.</p>
+<p>Ein Sieg bringt 3 Punkte, ein Unentschieden 1. Bei gleichen Punkten zählt die Tordifferenz, dann die Zahl der Tore.</p>
+<figure><img src="anleitung/tabelle.jpg" alt="Die Tabelle nach dem Spieltag. Dein Verein ist dunkelrot." width="1000" height="618"><figcaption>Die Tabelle nach dem Spieltag. Dein Verein ist dunkelrot.</figcaption></figure>
+<h2 id="k8">8. Stärke, Kraft und Technik</h2>
+<div class="rahmen"><table><thead><tr><th>Wert</th><th>Bedeutung</th></tr></thead><tbody><tr><td><b>Stärke</b> 1 bis 9</td><td>Wie gut der Spieler ist. Davon hängen Preis und Gehalt ab.</td></tr><tr><td><b>Kraft</b> 50 bis 100</td><td>Sinkt mit jedem Spiel, steigt um 5, wenn der Spieler pausiert. Unter 80 im Durchschnitt wird der Sturm schwächer, unter 70 auch die Abwehr.</td></tr><tr><td><b>Technik</b>, Start 100</td><td>Steigt um 10 je Tor und durch das Trainingslager. Sinkt durch Karten und Verletzungen.</td></tr></tbody></table></div>
+<ul>
+<li>Erreicht die Technik <b>200</b>, steigt die Stärke um 1. Technik und Kraft stehen dann wieder auf 100.</li>
+<li>Fällt die Technik unter <b>70</b>, sinkt die Stärke um 1.</li>
+<li>Zu Beginn jeder Saison steht die Technik aller Feldspieler wieder auf 100.</li>
+<li>Ein <b>Torhüter</b> steigt am Saisonende um 1, wenn deine Mannschaft weniger als 45 Gegentore hatte.</li>
+</ul>
+<h3>Trainingslager</h3>
+<p>Ab dem 4. Spieltag, höchstens 2 je Saison und 1 je Woche. Es kostet 20.000 Euro mal die Summe der Stärken aller Spieler. Jeder Feldspieler macht drei Übungen. Meist steigen Technik und Kraft, es kann aber auch eine Verletzung geben.</p>
+<h2 id="k9">9. Kaufen und verkaufen</h2>
+<figure><img src="anleitung/markt.jpg" alt="Transfermarkt: blau und schwarz sind frei (schwarz: Nationalspieler), rot ist schon gekauft." width="1000" height="618"><figcaption>Transfermarkt: blau und schwarz sind frei (schwarz: Nationalspieler), rot ist schon gekauft.</figcaption></figure>
+<p>Höchstens 2 Torhüter, 6 Verteidiger, 6 Mittelfeldspieler, 6 Stürmer und 1 Trainer passen in den Kader.</p>
+<div class="rahmen"><table><thead><tr><th>Stärke</th><th class="z">Preis</th><th class="z">Gehalt im Jahr (1-Jahres-Vertrag)</th><th class="z">Gehalt im Jahr (2-Jahres-Vertrag)</th></tr></thead><tbody><tr><td>1</td><td class="z">100.000 €</td><td class="z">35.000 €</td><td class="z">33.000 €</td></tr><tr><td>2</td><td class="z">800.000 €</td><td class="z">140.000 €</td><td class="z">132.000 €</td></tr><tr><td>3</td><td class="z">2.700.000 €</td><td class="z">315.000 €</td><td class="z">297.000 €</td></tr><tr><td>4</td><td class="z">6.400.000 €</td><td class="z">560.000 €</td><td class="z">528.000 €</td></tr><tr><td>5</td><td class="z">12.500.000 €</td><td class="z">875.000 €</td><td class="z">825.000 €</td></tr><tr><td>6</td><td class="z">21.600.000 €</td><td class="z">1.260.000 €</td><td class="z">1.188.000 €</td></tr><tr><td>7</td><td class="z">34.300.000 €</td><td class="z">1.715.000 €</td><td class="z">1.617.000 €</td></tr><tr><td>8</td><td class="z">51.200.000 €</td><td class="z">2.240.000 €</td><td class="z">2.112.000 €</td></tr><tr><td>9</td><td class="z">72.900.000 €</td><td class="z">2.835.000 €</td><td class="z">2.673.000 €</td></tr></tbody></table></div>
+<h3>Verkaufen</h3>
+<ul>
+<li>Menü <b>MANAGMENT, Spieler verkaufen</b>: Solange der Vertrag läuft, bekommst du nur den halben Wert.</li>
+<li>Ab dem 7. Spieltag machen dir Vereine der 1. Liga Angebote für Feldspieler mit mindestens 131 Technik. Sie zahlen den vollen Wert.</li>
+<li>Technik über 100 erhöht den Verkaufswert. Bei Stärke 7, 8 und 9 gibt es Obergrenzen von 54, 75 und 80 Millionen Euro.</li>
+</ul>
+<h3>Verträge</h3>
+<ul>
+<li>Ein Vertrag läuft 30 oder 60 Spieltage.</li>
+<li>Bei Rest 0 kann der Spieler nicht mehr aufgestellt werden. Jetzt lässt sich der Vertrag unter <b>MANAGMENT, Vertrag verlängern</b> kostenlos erneuern. Vorher geht es nicht.</li>
+<li>Auch der Trainer hat einen Vertrag.</li>
+</ul>
+<h2 id="k10">10. Geld</h2>
+<p>Geld kommt fast nur bei <b>Heimspielen</b> herein. Auswärts in der Liga gibt es weder Einnahmen noch Ausgaben.</p>
+<div class="rahmen"><table><thead><tr><th>Einnahmen</th><th>Ausgaben je Heimspiel</th></tr></thead><tbody><tr><td><ul><li>Eintritt mal Zuschauer</li><li>Fernsehgeld: 100.000 Euro mal Saison</li><li>Trikot- und Bandenwerbung</li><li>Verkauf von Spielern</li><li>Pokalspiele, auch auswärts</li></ul></td><td><ul><li>Gehälter: 1/15 des Jahresgehalts aller Spieler und des Trainers</li><li>Stadion: Plätze mal Saison, höchstens 300.000 Euro</li><li>Zinsen auf Schulden</li><li>5.000 Euro fest</li></ul></td></tr></tbody></table></div>
+<p>Von jeder Einnahme gehen sofort 6,54 % Umsatzsteuer ab. Ab dem 3. Spieltag gibt es außerdem zufällige Kosten und Gewinne.</p>
+<h3>Eintrittspreis</h3>
+<div class="rahmen"><table><thead><tr><th>Spiel</th><th>Mögliche Preise</th></tr></thead><tbody><tr><td>2. Liga</td><td>20 oder 30 Euro</td></tr><tr><td>1. Liga</td><td>30 oder 40 Euro</td></tr><tr><td>DFB-Pokal</td><td>30, 40 oder 50 Euro</td></tr><tr><td>Europa- und Welt-Pokal</td><td>40, 50 oder 60 Euro</td></tr></tbody></table></div>
+<p>Zähle in der Liga die Tabellenplätze beider Vereine zusammen. Bei einer Summe von <b>15 bis 25</b> kommen zum höchsten Preis nur 10.000 bis 10.999 Zuschauer (2. Liga) oder 15.000 bis 15.999 (1. Liga). Bei allen anderen Summen schadet der höchste Preis nicht.</p>
+<h3>Werbung</h3>
+<ul>
+<li><b>Banden:</b> Menü <b>MANAGMENT, Banden Werbung</b>, ab dem 3. Spieltag. Höchstens 3 Verträge je Saison, je 2 bis 5 Millionen Euro. Vor jedem Spieltag gibt es neue Angebote.</li>
+<li><b>Trikot:</b> Das Angebot kommt ab dem 3. Spieltag von selbst, ein Vertrag je Saison. Je besser der Tabellenplatz, desto höher der Betrag.</li>
+</ul>
+<h3>Kredit, Steuer und Lizenz</h3>
+<ul>
+<li>Dein höchster Kredit hängt vom Managerscore ab (Menü INFO). Je 20 Punkte sind 1 Million Euro möglich.</li>
+<li>Schulden kosten 10 % Zinsen im Jahr, ein Konto im Minus 15 %.</li>
+<li>Nach dem 30. Spieltag wird die Einkommensteuer abgezogen: 30 bis 50 % vom Gewinn der Saison. Machst du Verlust, zahlst du nichts.</li>
+<li>Am Saisonende prüft der DFB die Lizenz. Sind die Schulden höher als dein möglicher Kredit, musst du sie erst abbauen.</li>
+</ul>
+<h3>Stadion</h3>
+<figure><img src="anleitung/stadion.jpg" alt="Stadion umbauen: rechts die Zahl einstellen, dann in das mittlere Feld klicken." width="1000" height="618"><figcaption>Stadion umbauen: rechts die Zahl einstellen, dann in das mittlere Feld klicken.</figcaption></figure><div class="rahmen"><table><thead><tr><th>Größe jetzt</th><th class="z">Kosten je 1.000 Plätze mehr</th></tr></thead><tbody><tr><td>unter 30.000</td><td class="z">1.000.000 €</td></tr><tr><td>ab 30.000</td><td class="z">2.000.000 €</td></tr><tr><td>ab 40.000</td><td class="z">3.000.000 €</td></tr><tr><td>ab 50.000</td><td class="z">5.000.000 €</td></tr><tr><td>ab 100.000</td><td class="z">10.000.000 €</td></tr><tr><td>ab 150.000</td><td class="z">17.000.000 €</td></tr><tr><td>ab 200.000</td><td class="z">25.000.000 €</td></tr></tbody></table></div><p>Höchstens 220.000 Plätze. Verkleinern kostet 100.000 Euro je 1.000 Plätze.</p>
+<h2 id="k11">11. Karten und Verletzungen</h2>
+<p>Nach jedem Spiel kann es Karten und Verletzungen geben. Die Taktik entscheidet, wie oft und wie lange:</p>
+<div class="rahmen"><table><thead><tr><th>Taktik</th><th>Abwehr</th><th class="z">Betroffene Spieler je Spiel im Schnitt</th><th>Ausfall bei Rot oder Verletzung</th></tr></thead><tbody><tr><td>Technisch</td><td>+0</td><td class="z">1,0</td><td>1 Spieltag</td></tr><tr><td>Kämpferisch</td><td>+1</td><td class="z">1,4</td><td>1 bis 2 Spieltage</td></tr><tr><td>Hart</td><td>+2</td><td class="z">2,3</td><td>1 bis 3 Spieltage</td></tr></tbody></table></div>
+<p>Jede 5. Gelbe Karte und Gelb/Rot sperren für 1 Spieltag. Jeder betroffene Spieler wird aus der Aufstellung genommen, auch bei einer einfachen Gelben Karte. Ist er nicht gesperrt, kannst du ihn sofort wieder aufstellen.</p>
+<p>Taktik und Ausrichtung gelten nur für ein Spiel. Danach stehen sie wieder auf Technisch und Normal.</p>
+<h2 id="k12">12. Die Pokale</h2>
+<div class="rahmen"><table><thead><tr><th>Pokal</th><th>Wer spielt mit</th><th>Runden nach Spieltag</th></tr></thead><tbody><tr><td>DFB-Pokal</td><td>alle 64 Vereine der 1. bis 4. Liga</td><td>4, 9, 14, 19, 24, 27</td></tr><tr><td>Europa-Pokal</td><td>5 deutsche Vereine: Sieger von Europa- und DFB-Pokal, dann die Besten der 1. Liga</td><td>5, 10, 15, 20, 25, 28</td></tr><tr><td>Welt-Pokal</td><td>2 deutsche Vereine: DFB-Pokal-Sieger und Meister, sonst der nächste der 1. Liga</td><td>6, 11, 16, 21, 26, 29</td></tr></tbody></table></div>
+<p>Alle Pokale haben 64 Vereine und 6 Runden. Steht es unentschieden, gibt es Verlängerung und dann Elfmeterschießen. In der ersten Saison spielst du nur im DFB-Pokal.</p>
+<p>Auch auswärts bekommst du im Pokal Geld. Bist du ausgeschieden, laufen die Runden ohne dich weiter. Mit <b>EINSTELLUNGEN, Pokal ein/ausschalten</b> kannst du diese Runden überspringen.</p>
+<h2 id="k13">13. Saisonende</h2>
+<ul>
+<li>Nach 30 Spieltagen steigen Platz 1 und 2 der 2. Liga auf, Platz 15 und 16 der 1. Liga ab. Aus der 2. Liga steigt niemand ab.</li>
+<li>Bei Aufstieg und bei einem Meistertitel mit mindestens einem Pokal wird dein Trainer um 1 stärker (höchstens 9).</li>
+<li>Tore, Karten und Technik beginnen neu, der Eintritt steht wieder auf 30 Euro.</li>
+<li>Kapital, Schulden, Verträge und Stadion bleiben.</li>
+<li>Die Gegner werden mit den Saisons stärker. In der 10. Saison erreichen sie ihr Maximum.</li>
+</ul>
+<h2 id="k14">14. Zu zweit spielen</h2>
+<ul>
+<li>Beide Manager spielen am selben Gerät und stellen nacheinander auf. Danach läuft der Spieltag für beide.</li>
+<li>Unter <b>MANAGMENT, Spieler abwerben</b> könnt ihr euch gegenseitig Spieler abkaufen. Der Preis darf 25 % über oder unter dem Verkaufswert liegen.</li>
+<li>Gespeichert werden kann nur, wenn Manager 1 am Zug ist.</li>
+</ul>
+<h2 id="k15">15. Speichern und laden</h2>
+<ul>
+<li><b>DATEI, Spielstand speichern unter:</b> Namen vergeben und sichern.</li>
+<li><b>DATEI, Spielstand speichern:</b> sichert in den zuletzt benutzten Spielstand. Bei einem neuen Spiel passiert hier erst etwas, wenn du einmal „speichern unter“ benutzt hast.</li>
+<li><b>DATEI, Spielstand laden:</b> öffnet einen Spielstand.</li>
+</ul>
+<div class="rahmen"><table><thead><tr><th>Fassung</th><th>Wo liegen die Spielstände?</th></tr></thead><tbody><tr><td>Windows-Programm</td><td>als Dateien (.SST) im Ordner <b>Spielstaende</b> neben der Weltfussball.exe</td></tr><tr><td>Webseite</td><td>im Speicher des Browsers auf diesem Gerät. Löschst du die Browserdaten, sind sie weg.</td></tr></tbody></table></div>
+<p>Mit <b>EXTRAS, Spielstand als Datei sichern</b> bekommst du eine Datei, die du auf ein anderes Gerät mitnehmen kannst. Dort liest du sie mit <b>EXTRAS, Spielstand-Datei einlesen</b> wieder ein. Auch deine alten Spielstände aus dem Originalspiel funktionieren.</p>
+<h2 id="k16">16. Alle Menüpunkte</h2>
+<div class="rahmen"><table><thead><tr><th>Menü</th><th>Inhalt</th></tr></thead><tbody><tr><td>DATEI</td><td>Über das Spiel, Ziel des Spiels, Speichern, Speichern unter, Laden, Dateien ändern, Beenden</td></tr><tr><td>EINSTELLUNGEN</td><td>Pokal ein/aus, Ton an/aus, Spielgeschwindigkeit und Chance</td></tr><tr><td>MANAGEMENT</td><td>Spieler verkaufen, Vertrag verlängern, Spieler abwerben, Stadion, Kredit, Banden Werbung</td></tr><tr><td>TRANSFERMARKT</td><td>Torhüter, Verteidiger, Mittelfeldspieler, Stürmer, Trainer</td></tr><tr><td>TRAINER</td><td>Aufstellung, nächster Spieltag, drei Pokale, Vorschau, letzter Spieltag, letztes Spiel, Team-Info, Trainingslager</td></tr><tr><td>TABELLE</td><td>1. bis 4. Liga</td></tr><tr><td>INFO</td><td>Managerscore, Manager-Bilanz, Manager-Rangliste, Finanzen, Steuer-Info, Rekord-Meister, Bedienungs-Anleitung</td></tr><tr><td>FERTIG</td><td>Weiter: startet den nächsten Spieltag</td></tr><tr><td>EXTRAS (neu)</td><td>Schrift und Zoom, Versionsübersicht, beide Anleitungen, Spielstände sichern, einlesen und löschen, geänderte Namen zurücksetzen, zurück zur Auswahl Alte / Neue Regeln</td></tr></tbody></table></div>
+<h2 id="k17">17. Eigene Bilder und Namen</h2>
+<h3>Bilder</h3>
+<p>Die Bilder zum Spielverlauf liegen im Ordner <b>spiel/alt</b> in <b>Bild</b> (1 Spieler) und <b>Bild2</b> (2 Spieler). Es gibt je 60 Bilder in drei Stimmungen:</p>
+<div class="rahmen"><table><thead><tr><th>Dateiname</th><th>Wird gezeigt bei</th></tr></thead><tbody><tr><td>lachen1 bis lachen60</td><td>Führung</td></tr><tr><td>normal1 bis normal60</td><td>Unentschieden</td></tr><tr><td>ernst1 bis ernst60</td><td>Rückstand</td></tr></tbody></table></div>
+<p>Für ein eigenes Bild legst du eine Datei mit gleichem Namen und der Endung <b>.jpg</b> dazu, zum Beispiel <b>lachen1.jpg</b>. Sie hat Vorrang vor dem mitgelieferten Bild. Passend sind 664 × 594 Punkte für Bild und 724 × 540 für Bild2.</p>
+<h3>Vereine und Spieler</h3>
+<p>Mit <b>DATEI, Dateien ändern</b> kannst du Vereine und Spieler umbenennen. Das Spiel geht die Liste Zeile für Zeile durch, jede Zeile bestätigst du mit der Eingabetaste. Gespeichert wird erst nach der letzten Zeile. Danach ein neues Spiel beginnen, alte Spielstände behalten die alten Namen.</p>
+<p><b>EXTRAS, Geänderte Namen zurücksetzen</b> stellt die mitgelieferten Namen wieder her.</p>
+<h2 id="k18">18. Tipps</h2>
+<h3>Aus der Originalanleitung</h3>
+<ul>
+<li>Kämpferisch und Hart nur in ganz wichtigen Spielen einsetzen, weil es mehr Karten und Verletzungen gibt.</li>
+<li>Vor dem Spiel das System des Gegners ansehen und danach das eigene wählen.</li>
+<li>In den ersten Jahren lieber den Sturm stärken: besser Sturm 5 und Abwehr 2 als Sturm 4 und Abwehr 3.</li>
+<li>Bei einem Transferangebot abwägen, ob der Spieler noch 200 Technik erreichen kann. Wenn nicht, verkaufen.</li>
+</ul>
+<h3>Was sich aus den Regeln ergibt</h3>
+<ul>
+<li>Dein Sturm sollte mindestens so hoch sein wie die Abwehr des Gegners. Dann führt ein Angriff in 16 % der Fälle zum Tor, einen Punkt darunter nur noch in 5 %.</li>
+<li>Spieler mit Kraft unter 80 pausieren lassen.</li>
+<li>Der 2-Jahres-Vertrag ist beim Gehalt rund 6 % günstiger.</li>
+<li>Alle 3 Bandenverträge nutzen. In der nächsten Saison beginnt die Zählung neu.</li>
+<li>Aufgestellte Spieler jeden Spieltag prüfen: Nach Karten und Verletzungen fehlt im Schnitt mindestens einer.</li>
+</ul>
+<h2 id="k19">19. Wenn etwas nicht klappt</h2>
+<div class="rahmen"><table><thead><tr><th>Problem</th><th>Lösung</th></tr></thead><tbody><tr><td>„Fertig“ geht nicht</td><td>Anzahl prüfen: 11 Spieler, davon genau 1 Torhüter</td></tr><tr><td>Ein Spieler lässt sich nicht aufstellen</td><td>Rot: gesperrt oder verletzt. Dunkelrot: Vertrag abgelaufen.</td></tr><tr><td>„Vertrag verlängern“ tut nichts</td><td>geht erst, wenn der Vertragsrest 0 ist</td></tr><tr><td>Kein Ton im Browser</td><td>einmal in das Spiel klicken und unter EINSTELLUNGEN den Ton prüfen</td></tr><tr><td>Spielstand weg (Webseite)</td><td>gleicher Browser, gleiches Gerät? Wichtige Stände immer als Datei sichern.</td></tr></tbody></table></div>
+</main></body></html>
