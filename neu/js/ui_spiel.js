@@ -27,7 +27,6 @@ function gleiche(L){const S=U.S;return S.rest.filter(r=>r.wb===L.wb&&r.l===L.l);
 function standBis(r,m){const t=[0,0];for(const e of r.ev)if(e[0]<=m)t[e[1]]++;return t;}
 function jetzt(L){return W.minute(L)[0];}
 function ticker(L){const S=U.S;const Z=[];L.ev.forEach((e,i)=>{if(e.y==='C'&&!U.opt.chance)return;Z.push([e.m*100+(e.n||0)*2+1,i,`<div class="${KL[e.y]||''}">${KL[e.y]==='H'?`<span>${U.evText(L,e)}${e.y==='HZ'||e.y==='E'?' '+L.t[0]+':'+L.t[1]:''}</span>`:`<b>${zeit(e)}</b><span>${U.evText(L,e)}</span>`}</div>`]);});
-  if(L.wb==='L'||L.wb==='CL'||L.wb==='EL'){const m=jetzt(L);for(const r of gleiche(L)){const t=[0,0];for(const e of r.ev){t[e[1]]++;if(e[0]<=m)Z.push([e[0]*100,-1,`<div style="font-size:13.5px;color:#444"><b style="color:#444">${e[0]}.</b><span>${kn(r.h)} - ${kn(r.a)} ${t[0]}:${t[1]}</span></div>`]);}}}
   Z.sort((a,b)=>b[0]-a[0]||b[1]-a[1]);return Z.slice(0,70).map(z=>z[2]).join('')||'<div class="H"><span>Gleich geht es los …</span></div>';}
 function konferenz(L){const S=U.S;const m=jetzt(L);const lig=L.wb==='L';const A=S.live.filter(x=>x!==L).map(x=>({h:x.h,a:x.a,t:x.t,neu:x.ev.slice(-2).some(e=>e.y==='T'&&m-e.m<=2)}));const G=gleiche(L).map(r=>({h:r.h,a:r.a,t:standBis(r,m),neu:r.ev.some(e=>e[0]<=m&&m-e[0]<=2)}));
   let h=A.concat(G).map(r=>`<div class="ergz ${r.neu?'neu':''}" style="font-family:Arial;color:#000;font-weight:400"><span>${kn(r.h)}</span><b style="min-width:46px;text-align:center">${r.t[0]}:${r.t[1]}</b><span>${kn(r.a)}</span></div>`).join('');

@@ -77,7 +77,9 @@ function FREEBMP(h) { if (h && h.cv) { h.cv.width = h.cv.height = 1; h.cv = null
 const CLOSEW = () => {};
 
 // ---------- Zeit, Maus ----------
-const warte = ms => T.schnell ? Promise.resolve() : new Promise(r => setTimeout(r, ms));
+// "Schneller" und "Zum Ende" gelten je Spieltag; "Zum Ende" hoert auf, sobald das Spiel auf eine Eingabe wartet
+const EILE = { faktor: 1, sprung: false };
+const warte = ms => T.schnell || EILE.sprung ? Promise.resolve() : new Promise(r => setTimeout(r, ms / EILE.faktor));
 const PAUSE = n => T.pause ? T.pause(n) : warte(n * 55);                 // PAUSE n = n x 55 ms
 const maus = { x: 0, y: 0, k: 0, warter: null };
 function mausDruck(x, y, k) { maus.x = Math.round(x); maus.y = Math.round(y); maus.k = k; if (maus.warter) { const w = maus.warter; maus.warter = null; w(); } }
@@ -86,7 +88,7 @@ const aufKlick = () => maus.k > 0 ? Promise.resolve() : new Promise(r => { maus.
 const PEEKEVENT = aufKlick, GETEVENT = aufKlick;
 // Mausabfrage des Originals: 5 Takte warten, auf eine Taste warten, 6 Takte warten
 async function mausWarten() {
-  if (T.mausWarten) return T.mausWarten(); if (menueWunsch !== null && raus()) return; await PAUSE(5); document.body.classList.add('wartet'); await aufKlick(); document.body.classList.remove('wartet');
+  EILE.sprung = false; if (T.mausWarten) return T.mausWarten(); if (menueWunsch !== null && raus()) return; await PAUSE(5); document.body.classList.add('wartet'); await aufKlick(); document.body.classList.remove('wartet');
   if (menueWunsch !== null && raus()) return; g.v1398 = maus.x; g.v139c = maus.y; g.v1354 = maus.k; await PAUSE(6);
 }
 // Nr. 7: Wurde bei offenem Bild etwas im Menue gewaehlt, verlaesst das Spiel das Bild wie mit der rechten Maustaste
@@ -104,8 +106,14 @@ const DEFMOUSE = n => { $('flaeche').style.cursor = n === 2 ? 'wait' : 'default'
   c.addEventListener('pointermove', e => { if (lang && e.isPrimary && Math.hypot(e.clientX - sx, e.clientY - sy) > 12) ab(); });
   const los = e => { if (e.pointerType !== 'mouse' && lang && e.isPrimary) { ab(); if (!tast && e.type === 'pointerup') { const [x, y] = pos(e); mausDruck(x, y, 1); } } setTimeout(() => { maus.k = 0; }, 30); };
   addEventListener('pointerup', los); addEventListener('pointercancel', los); addEventListener('blur', () => { maus.k = 0; });
-  const zurueck = () => { Ton.wecken(); menueZu(); mausDruck(maus.x || 700, maus.y || 450, 2); setTimeout(() => { maus.k = 0; }, 30); };
-  $('zurueck').addEventListener('click', () => { if (document.body.classList.contains('wartet')) zurueck(); });
+  // "Zurueck" gilt in jedem Fenster ohne Entscheidung; bei Ja/Nein-Fragen passiert nichts
+  const zurueck = () => {
+    Ton.wecken(); menueZu(); const d = $('dialog');
+    if (d.style.display === 'flex') { const k = [...d.querySelectorAll('button')], z = k.find(x => /^(Schließen|Zurück|Abbrechen)$/.test(x.textContent.trim())) || (k.length === 1 ? k[0] : null) || d.querySelector('.infobox'); if (z) z.click(); return; }
+    if (document.body.classList.contains('wartet')) { mausDruck(maus.x || 700, maus.y || 450, 2); setTimeout(() => { maus.k = 0; }, 30); return; }
+    if (menueWarter && document.body.classList.contains('bild')) menueWahl(-1);
+  };
+  $('zurueck').addEventListener('click', zurueck);
   // Verschiebbarer Knopf: ziehen verschiebt ihn (die Stelle wird gemerkt), antippen ist "Weiter / Zurueck"
   const wk = $('weiterknopf'); let ort = { x: 1, y: 1 }, zug = null;
   try { ort = JSON.parse(localStorage.getItem('wf-knopf')) || ort; } catch (e) { /* ohne Speicher */ }
@@ -124,15 +132,26 @@ const DEFMOUSE = n => { $('flaeche').style.cursor = n === 2 ? 'wait' : 'default'
 
 // ---------- Ton (PC-Lautsprecher): Rechteckton, Dauer (d+1) x 55 ms ----------
 const Ton = (() => {
-  let a = null; const wecken = () => { try { a = a || new (window.AudioContext || window.webkitAudioContext)(); if (a.state === 'suspended') a.resume(); } catch (e) { a = null; } };
-  return { wecken, spiele(f, ms) { if (!a || a.state !== 'running') return; const o = a.createOscillator(), v = a.createGain(); o.type = 'square'; o.frequency.value = f; v.gain.value = .05; o.connect(v).connect(a.destination); o.start(); o.stop(a.currentTime + ms / 1000); } };
+  let a = null;
+  const wecken = () => {
+    try {
+      if (navigator.audioSession) navigator.audioSession.type = 'playback';   // iPhone: auch bei Stummschalter hoerbar
+      if (a && a.state === 'closed') a = null;
+      a = a || new (window.AudioContext || window.webkitAudioContext)(); if (a.state !== 'running') a.resume();
+    } catch (e) { a = null; }
+  };
+  // iPhone erlaubt Ton erst bei "touchend"/"click"; nach dem Wechsel in eine andere App neu aufbauen
+  for (const art of ['touchend', 'pointerup', 'click', 'keydown']) document.addEventListener(art, wecken, true);
+  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && a && a.state !== 'running') { try { a.close(); } catch (e) { /* egal */ } a = null; } });
+  return { wecken, spiele(f, ms) { if (!a || a.state !== 'running') { if (a) wecken(); return; } const o = a.createOscillator(), v = a.createGain(); o.type = 'square'; o.frequency.value = f; v.gain.value = .05; o.connect(v).connect(a.destination); o.start(); o.stop(a.currentTime + ms / 1000); } };
 })();
-async function SOUND(f, d) { if (T.schnell) return; const ms = (d + 1) * 55; Ton.spiele(f, ms); await warte(ms); }
+async function SOUND(f, d) { if (T.schnell || EILE.sprung) return; const ms = (d + 1) * 55; Ton.spiele(f, ms / EILE.faktor); await warte(ms); }
 
 // ---------- Meldungen (ALERT) ----------
 const SYMBOLE = { 1: '<svg viewBox="0 0 32 32"><path d="M16 2 31 29H1Z" fill="#ffcc00" stroke="#000" stroke-width="1.6" stroke-linejoin="round"/><path d="M14.4 11h3.2l-.7 9h-1.8z"/><circle cx="16" cy="24.2" r="1.9"/></svg>', 2: '<svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="14" fill="#1c62c8" stroke="#0b2f66" stroke-width="1.5"/><text x="16" y="24" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="22" fill="#fff">?</text></svg>', 3: '<svg viewBox="0 0 32 32"><path d="M10 1h12l9 9v12l-9 9H10l-9-9V10z" fill="#d00000" stroke="#600" stroke-width="1.2"/><path d="M9 9l14 14M23 9 9 23" stroke="#fff" stroke-width="4"/></svg>' };
 function fenster(inhalt) { return new Promise(ok => { const d = $('dialog'); d.innerHTML = ''; const zu = w => { document.removeEventListener('keydown', taste, true); d.style.display = 'none'; d.innerHTML = ''; ok(w); }; let taste = () => {}; const b = inhalt(d, zu, t => { taste = t; }); d.appendChild(b); d.style.display = 'flex'; document.addEventListener('keydown', taste, true); const f = d.querySelector('[data-fokus]'); if (f) f.focus(); }); }
 async function ALERT(typ, msg, def, knoepfe) {
+  EILE.sprung = false;
   if (T.alert) return T.alert(typ, msg, def, knoepfe);
   const kn = knoepfe.split('|');
   return fenster((d, zu, taste) => {
@@ -174,7 +193,7 @@ async function FILESELECT(maske, verz, name) {
     const feld = b.querySelector('input'), li = b.querySelector('.liste'), hin = b.querySelector('.hinweis'); feld.value = speichern ? (name || 'SPIEL1').replace(/\.SST$/i, '') : '';
     const fertig = () => { let n = feld.value.trim().toUpperCase().replace(/[\\/:*?"<>|,]/g, ''); if (!n) { hin.textContent = 'Bitte einen Namen wählen oder eintippen.'; return; } if (!n.endsWith(end)) n += end; if (n.length < end.length + 2) { hin.textContent = 'Der Name braucht mindestens 2 Zeichen.'; return; } if (!speichern && dateiLesen(n) === null) { hin.textContent = `${n} gibt es nicht.`; return; } zu(n); };
     if (!speichern && !dateiListe(end).length) hin.textContent = 'Es gibt noch keinen Spielstand.';
-    for (const e of dateiListe(end)) { const z = document.createElement('div'); z.className = 'eintrag'; z.innerHTML = '<span></span><small></small>'; z.children[0].textContent = e.name; z.children[1].textContent = datum(e.zeit); z.onclick = () => { li.querySelectorAll('.an').forEach(q => q.classList.remove('an')); z.classList.add('an'); feld.value = speichern ? e.name.replace(/\.SST$/i, '') : e.name; hin.textContent = speichern ? `${e.name} wird überschrieben.` : ''; }; z.ondblclick = fertig; li.appendChild(z); }
+    for (const e of dateiListe(end)) { const z = document.createElement('div'); z.className = 'eintrag'; z.innerHTML = '<span></span><small></small>'; z.children[0].textContent = e.name; z.children[1].textContent = typeof standInfo === 'function' ? standInfo(e) : datum(e.zeit); z.onclick = () => { li.querySelectorAll('.an').forEach(q => q.classList.remove('an')); z.classList.add('an'); feld.value = speichern ? e.name.replace(/\.SST$/i, '') : e.name; hin.textContent = speichern ? `${e.name} wird überschrieben.` : ''; }; z.ondblclick = fertig; li.appendChild(z); }
     b.querySelector('[data-w=ok]').onclick = fertig; b.querySelector('[data-w=ab]').onclick = () => zu('');
     if (matchMedia('(pointer:fine)').matches) feld.dataset.fokus = '1';
     taste(e => { if (e.key === 'Enter') { e.preventDefault(); fertig(); } else if (e.key === 'Escape') zu(''); }); return b;
@@ -204,6 +223,8 @@ async function hauptschleife() {
   if (ersterAufruf) { ersterAufruf = false; menueBauen(); menueZeigen(); g.MenueEreignis = 21; await MENUE_AUSWAHL(); return; }    // erstes Neuzeichnen: Startbild oder Tabelle
   let nr = menueWunsch; menueWunsch = null; menueFrei = false;
   if (nr === null) { const p = new Promise(r => { menueWarter = r; }); menueZeigen(); document.body.classList.add('bereit'); nr = await p; document.body.classList.remove('bereit'); }
+  if (nr === -1) { document.body.classList.remove('bild'); g.MenueEreignis = 21; await MENUE_AUSWAHL(); return; }   // Zurueck: Grundbild neu zeichnen
+  document.body.classList.add('bild');
   menueFrei = WF_KORR.has(7) && VERLASSBAR.has(nr); menueZeigen(); g.MenueEreignis = 20; g.MenuePunkt = nr; await MENUE_AUSWAHL(); menueFrei = false;
 }
 document.addEventListener('pointerdown', e => { if (menueOffen && !e.target.closest('#menue')) menueZu(); });
@@ -212,7 +233,7 @@ function QUIT() { if (window.WF_ORDNER && window.WF_ORDNER.beenden) window.WF_OR
 
 // ---------- Groesse ----------
 // PC und hochkant: Buehne ganz sichtbar. Tablet und Handy quer: volle Breite, wenn noetig scrollen. Dazu der gewaehlte Zoom.
-const ANSICHT = { schrift: 1, zoom: 1 };
+const ANSICHT = { schrift: 1, zoom: 1, einhand: 0 };
 try { Object.assign(ANSICHT, JSON.parse(localStorage.getItem('wf-ansicht') || '{}')); } catch (e) { /* ohne Speicher */ }
 function ansichtSetzen() { document.documentElement.style.setProperty('--fs', ANSICHT.schrift); try { localStorage.setItem('wf-ansicht', JSON.stringify(ANSICHT)); } catch (e) { /* ohne Speicher */ } einpassen(); }
 function einpassen() {

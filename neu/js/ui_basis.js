@@ -55,7 +55,7 @@ U.rahmen=function(){const S=U.S,m=U.m(),c=U.c();let titel='',inh='';const P=U.pf
 U.zeichne=function(){const a=$('app');if(!a)return;const alt=$('inhalt');if(alt)U.rollen[alt.dataset.r]=alt.scrollTop;const bl=document.querySelectorAll('.blatt .bi');bl.forEach((e,i)=>{if(U.blaetter[i])U.blaetter[i].r=e.scrollTop;});
   const fe=document.activeElement;const fi=fe&&fe.tagName==='INPUT'&&fe.dataset.i?[fe.dataset.i,fe.selectionStart]:null;
   let h,breit=false;const S=U.S;
-  if(U.seite!=='spiel'||!S)h=U.startSeite();else if(U.tv&&U.tv())h=U.tvSeite();else if(U.uebergabe)h=U.uebergabeSeite();else if(S.ph==='spiel')h=U.spielSeite();else{h=U.rahmen();breit=true;}
+  if(U.seite!=='spiel'||!S)h=U.startSeite();else if(U.tv&&U.tv())h=U.tvSeite();else if(U.uebergabe)h=U.uebergabeSeite();else if(S.ph==='spiel')h=U.spielSeite();else{h=U.rahmen();}
   a.className=breit?'breit':'';
   a.innerHTML=h+U.blaetter.map(b=>`<div class="deck" data-a="${b.fest?'':'deck'}"><div class="blatt" role="dialog"><div class="bk"><span>${b.t}</span>${b.fest?'':'<button data-a="zu" aria-label="Schließen">✕</button>'}</div><div class="bi">${b.f(b)}</div></div></div>`).join('');
   const neu=$('inhalt');if(neu)neu.scrollTop=U.rollen[neu.dataset.r]||0;document.querySelectorAll('.blatt .bi').forEach((e,i)=>{if(U.blaetter[i])e.scrollTop=U.blaetter[i].r||0;});
@@ -87,9 +87,11 @@ U.nachBefehl=function(q,r,vor,vt,vs){const S=U.S;const mein=U.meine.includes(q.m
   if(q.b==='min')return U.tv&&U.tv()?U.tvSpiel():U.spielZeichnen(vor);
   if(!mein&&vor===S.ph&&vt===S.t&&vs===S.s&&STILL.includes(q.b))return;U.zeichne();if(U.feiern&&S.feier)U.feiern();};
 const STILL=['auf','beste','frisch','takt','preis','training','einzel','merk','scout','bande','trikot','gel','jugend'];
-U.A.los=function(){const S=U.S;if(S.ph==='nach'||S.ph==='ende'){const i=U.meine.find(i=>S.mgr[i].raus&&S.mgr[i].neu);if(i!==undefined&&(S.ph==='nach'||i===U.ich)){U.ich=i;U.tab=S.ph;U.pfad=null;U.blaetter=[];U.rollen={};U.toast('Such dir zuerst einen neuen Verein aus.',true);U.zeichne();return;}}if(S.ph==='nach'){for(const i of U.meine)U.tu('fertig',{m:i});return;}
+U.A.los=function(){const S=U.S;if(S.ph==='nach'||S.ph==='ende'){const i=U.meine.find(i=>S.mgr[i].raus&&S.mgr[i].neu);if(i!==undefined&&(S.ph==='nach'||i===U.ich)){U.ich=i;U.tab=S.ph;U.pfad=null;U.blaetter=[];U.rollen={};U.toast('Such dir zuerst einen neuen Verein aus.',true);U.zeichne();return;}}if(S.ph==='nach'){for(const i of U.meine)U.tu('fertig',{m:i});U.bisSpiel();return;}
   if(S.ph==='plan'){const e=W.eigenesSpiel(S,U.ich);if(e){const a=U.m().auf.filter(i=>S.sp[i]&&W.fit(S.sp[i])).length;if(a<11){U.frage('Nur '+a+' Spieler sind aufgestellt. Soll der Co-Trainer die Mannschaft auffüllen?','Ja, auffüllen',()=>{U.tu('beste');});return;}}}
-  U.tu('fertig');};
+  U.tu('fertig');U.bisSpiel();};
+// Wochen ohne eigenes Spiel (Sommer, Winter) laufen von selbst, bis angepfiffen wird oder etwas zu entscheiden ist
+U.bisSpiel=function(){if(U.modus!=='lokal'||U.meine.length!==1)return;for(let n=0;n<8;n++){const S=U.S,m=U.m();if(S.ph!=='plan'||W.eigenesSpiel(S,U.ich)||m.raus||m.ang.length||U.blaetter.length)return;if(m.auf.filter(i=>S.sp[i]).length<11)return;U.tu('fertig');}};
 U.A.doch=()=>U.tu('fertig',{an:false});
 U.A.b=(d)=>{const o={};for(const k in d)if(k!=='a'&&k!=='b')o[k]=isNaN(d[k])||d[k]===''?d[k]:+d[k];U.tu(d.b,o);};       // einfacher Befehl aus data-Werten
 U.uebergabeSeite=function(){const S=U.S,m=U.m(),c=U.c();return `<div class="start"><div class="mitte zent" style="padding-top:12vh">${U.wappen(c,90)}<h1 style="margin:14px 0 4px">${esc(m.n)} ist dran</h1><p style="font-size:18px">${esc(c.n)}<br>${esc(W.terminName(S))}</p><button class="gr breit" data-a="uebernommen">Los geht’s</button></div></div>`;};

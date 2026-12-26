@@ -35,7 +35,7 @@ W.neuesSpiel=function(o){
   o.mgr.forEach((m,i)=>{const c=S.cl[m.c];
     if(m.liga&&m.liga!==c.l){const alt=S.cl.filter(x=>x.l===m.liga&&!o.mgr.some(y=>y.c===x.i));const t=gew(S,alt,x=>120-x.ru);const l=t.l;t.l=c.l;c.l=l;}
     S.mgr.push(W.neuManager(S,m.n,m.c,m.start));});
-  o.mgr.forEach((m,i)=>{if(m.start==='leer')kaderAufloesen(S,S.mgr[i]);});
+  o.mgr.forEach((m,i)=>{if(m.start==='leer'){kaderAufloesen(S,S.mgr[i]);S.mgr[i].wahl=1;}});
   // Teilnehmer der ersten Saison
   const id=k=>S.cl.findIndex(c=>c.kn===k&&c.ld==='DE');
   S.qu={CL:['Bayern','Dortmund','Leipzig','Stuttgart'].map(id),EL:['Leverkusen','Hoffenheim','Freiburg'].map(id)};

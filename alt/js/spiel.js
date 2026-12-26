@@ -92,10 +92,6 @@ async function HAUPTPROGRAMM() {
     if (g.Wahl !== 2) { pc = 0x0299; continue; }
     await P10_5C70();
     await M_Laden();
-    g.Taktik$[1] = "Normal";
-    g.Taktik$[2] = "Normal";
-    g.SpielweiseT$[1] = "Normal";
-    g.SpielweiseT$[2] = "Normal";
   case 0x0299:
     if (g.Variante !== 1) { pc = 0x02A8; continue; }
     await P10_5ADC();
@@ -199,26 +195,24 @@ async function MENUE_AUSWAHL() {
     pc = 0x0A81; continue;
   case 0x052D:
     if (g.MenuePunkt !== 3) { pc = 0x05B1; continue; }
-    if (!((g.AktSpieler === 2) && (g.Spielerzahl > 1))) { pc = 0x0595; continue; }
+    pc = 0x0595; continue;
     SETMOUSE(720, 480);
     g.v0444 = (await ALERT(2, "  |    Absichern geht nur,| |     wenn der 1.Spieler am Zug ist....", 1, MKI$(19279)));
     g.v1308 = g.v0444;
     pc = 0x05AE; continue;
   case 0x0595:
-    if (g.AktSpieler !== 1) { pc = 0x05AE; continue; }
     g.Wahl = 1;
     await M_Speichern();
   case 0x05AE:
     pc = 0x0A81; continue;
   case 0x05B1:
     if (g.MenuePunkt !== 4) { pc = 0x0634; continue; }
-    if (!((g.AktSpieler === 2) && (g.Spielerzahl > 1))) { pc = 0x0619; continue; }
+    pc = 0x0619; continue;
     SETMOUSE(720, 480);
     g.v0444 = (await ALERT(2, "  |    Absichern geht nur,| |     wenn der 1.Spieler am Zug ist....", 1, MKI$(19279)));
     g.v1308 = g.v0444;
     pc = 0x0632; continue;
   case 0x0619:
-    if (g.AktSpieler !== 1) { pc = 0x069A; continue; }
     g.Wahl = 2;
     await M_Speichern();
   case 0x0632:
@@ -752,11 +746,11 @@ async function NEUES_SPIEL() {
     await PAUSE(2);
     g.Spielstufe = (await ALERT(2, "  Profi   Amateur |  oder die Trainingsstufe ", 0, "Profi|Amateur|Training"));
     if (g.Spielerzahl !== 1) { pc = 0x122A; continue; }
-    g.Variante = (await ALERT(2, "   Suchen Sie sich eine Variante heraus!  |  |   Rekordmeister werden | |    oder die Nationalspieler zu 9ern ausbilden?| |", 0, " Rekordmeister|  Nationalspieler"));
+    g.Variante = (await ALERT(2, "   Suchen Sie sich eine Variante heraus!  |  |   Rekordmeister werden | |    oder die Nationalspieler zu 9ern ausbilden?| |", 0, " Rekordmeister|  Nationalspieler|  Realistisch"));
     pc = 0x1238; continue;
   case 0x122A:
     if (g.Spielerzahl !== 2) { pc = 0x1238; continue; }
-    g.Variante = 1;
+    g.Variante = (await ALERT(2, "   Welche Variante spielt ihr beide ?", 0, " Klassisch|  Realistisch")) === 2 ? 3 : 1;
   case 0x1238:
     SETMOUSE(320, 270);
     COLOR(g.FarbeBlau);
@@ -4387,13 +4381,12 @@ async function M_Aufstellung_Verkauf_Vertrag() {
     pc = 0x1FA7; continue;
   case 0x0DE2:
     if (!((g.v1354 === 1) && ((((g.v1398 < 1120) && (g.v1398 >= 801)) && (g.v139c >= 3)) && (g.v139c < 31)))) { pc = 0x0EDC; continue; }
-    if (!((g.AktSpieler === 2) && (g.Spielerzahl > 1))) { pc = 0x0EC0; continue; }
+    pc = 0x0EC0; continue;
     SETMOUSE(720, 480);
     g.v0444 = (await ALERT(2, "  |    Absichern geht nur,| |     wenn der 1.Spieler am Zug ist....", 1, MKI$(19279)));
     g.v1308 = g.v0444;
     pc = 0x0ED9; continue;
   case 0x0EC0:
-    if (g.AktSpieler !== 1) { pc = 0x0ED9; continue; }
     g.Wahl = 1;
     await M_Speichern();
   case 0x0ED9:
@@ -6649,6 +6642,7 @@ async function P5_1630() {
     if (L1c < 80000001) { pc = 0x20BC; continue; }
     L1c = 80000000;
   case 0x20BC:
+    L1c = await realAngebot(1, g.A1dc0$[g.AktSpieler][g.v141c - 3], g.Verteidiger[g.AktSpieler][g.v141c - 3][1], L1c);
     PRINT_AT(14, 11);
     PRINT(CHR$(32), 1);
     PRINT_AT(14, 11);
@@ -6697,6 +6691,7 @@ async function P5_1630() {
     if (L1c < 80000001) { pc = 0x23CA; continue; }
     L1c = 80000000;
   case 0x23CA:
+    L1c = await realAngebot(2, g.A1dd0$[g.AktSpieler][g.v141c - 10], g.Mittelfeld[g.AktSpieler][g.v141c - 10][1], L1c);
     PRINT_AT(14, 11);
     PRINT(CHR$(32), 1);
     PRINT_AT(14, 11);
@@ -6745,6 +6740,7 @@ async function P5_1630() {
     if (L1c < 80000001) { pc = 0x26D8; continue; }
     L1c = 80000000;
   case 0x26D8:
+    L1c = await realAngebot(3, g.A1de0$[g.AktSpieler][g.v141c - 17], g.Stuermer[g.AktSpieler][g.v141c - 17][1], L1c);
     PRINT_AT(14, 11);
     PRINT(CHR$(32), 1);
     PRINT_AT(14, 11);
@@ -6766,7 +6762,7 @@ async function P5_1630() {
     if (!((g.v1354 === 1) && ((((g.v1398 < 500) && (g.v1398 >= 171)) && (g.v139c >= 436)) && (g.v139c < 500)))) { pc = 0x287C; continue; }
     g.v14dc = 1;
     g.v1424 = L1c;
-    await P10_41B4();
+    realAnnehmen(); await P10_41B4(); realAngenommen();
     g.v161b = 2;
     pc = 0x298E; continue;
   case 0x287C:
@@ -15127,7 +15123,7 @@ async function P9_0000() { g.v15ac = 0;
     if (g.v136c !== 1) { pc = 0x02B5; continue; }
     TEXT(588, 680, "Vertrag verlängern");
   case 0x02B5:
-    if (g.v1370 === 0) { pc = 0x02C3; continue; }
+    if (g.v1370 === 0 && g.v1408 === 0) { pc = 0x02C3; continue; }
     pc = 0x034D; continue;
   case 0x02C3:
     PRINT_AT(23, 10);
@@ -15209,10 +15205,12 @@ async function P9_0000() { g.v15ac = 0;
     if (!((g.v1370 === 0) && (g.Torhueter[g.AktSpieler][g.v141c][3] >= 1))) { pc = 0x0856; continue; }
     g.v1424 = idiv(g.v1424, 2);
   case 0x0856:
+    g.v1424 = alterPreis(g.v1424, g.A1db0$[g.AktSpieler][g.v141c]);
     PRINT_AT(50, 9);
     PRINT(": ", 0);
     PRINT_USING("###,###,###", g.v1424);
     PRINT("", 1);
+    realInfo(0, g.A1db0$[g.AktSpieler][g.v141c], g.Torhueter[g.AktSpieler][g.v141c][1], g.v1424);
     PRINT_AT(50, 12);
     PRINT(": ", 0);
     PRINT_USING("###,###,###", g.Torhueter[g.AktSpieler][g.v141c][1]);
@@ -15312,10 +15310,12 @@ async function P9_0000() { g.v15ac = 0;
     if (!((g.v1370 === 0) && (g.Verteidiger[g.AktSpieler][g.v141c - 3][3] >= 1))) { pc = 0x102D; continue; }
     g.v1424 = idiv(g.v1424, 2);
   case 0x102D:
+    g.v1424 = alterPreis(g.v1424, g.A1dc0$[g.AktSpieler][g.v141c - 3]);
     PRINT_AT(50, 9);
     PRINT(": ", 0);
     PRINT_USING("###,###,###", g.v1424);
     PRINT("", 1);
+    realInfo(1, g.A1dc0$[g.AktSpieler][g.v141c - 3], g.Verteidiger[g.AktSpieler][g.v141c - 3][1], g.v1424);
     PRINT_AT(50, 12);
     PRINT(": ", 0);
     PRINT_USING("###,###,###", g.Verteidiger[g.AktSpieler][g.v141c - 3][1]);
@@ -15414,10 +15414,12 @@ async function P9_0000() { g.v15ac = 0;
     if (!((g.v1370 === 0) && (g.Mittelfeld[g.AktSpieler][g.v141c - 10][3] >= 1))) { pc = 0x1884; continue; }
     g.v1424 = idiv(g.v1424, 2);
   case 0x1884:
+    g.v1424 = alterPreis(g.v1424, g.A1dd0$[g.AktSpieler][g.v141c - 10]);
     PRINT_AT(50, 9);
     PRINT(": ", 0);
     PRINT_USING("###,###,###", g.v1424);
     PRINT("", 1);
+    realInfo(2, g.A1dd0$[g.AktSpieler][g.v141c - 10], g.Mittelfeld[g.AktSpieler][g.v141c - 10][1], g.v1424);
     PRINT_AT(50, 12);
     PRINT(": ", 0);
     PRINT_USING("###,###,###", g.Mittelfeld[g.AktSpieler][g.v141c - 10][1]);
@@ -15516,10 +15518,12 @@ async function P9_0000() { g.v15ac = 0;
     if (!((g.v1370 === 0) && (g.Stuermer[g.AktSpieler][g.v141c - 17][3] >= 1))) { pc = 0x20DB; continue; }
     g.v1424 = idiv(g.v1424, 2);
   case 0x20DB:
+    g.v1424 = alterPreis(g.v1424, g.A1de0$[g.AktSpieler][g.v141c - 17]);
     PRINT_AT(50, 9);
     PRINT(": ", 0);
     PRINT_USING("###,###,###", g.v1424);
     PRINT("", 1);
+    realInfo(3, g.A1de0$[g.AktSpieler][g.v141c - 17], g.Stuermer[g.AktSpieler][g.v141c - 17][1], g.v1424);
     PRINT_AT(50, 12);
     PRINT(": ", 0);
     PRINT_USING("###,###,###", g.Stuermer[g.AktSpieler][g.v141c - 17][1]);
@@ -18718,12 +18722,12 @@ async function M_About() {
   await SCHRIFT(0, 700, 0, 72, 0, 1);
   PBOX(240, 60, 1210, 660);
   COLOR(g.FarbeBlau);
-  TEXT(400, 100, "Weltfussball 2017");
+  TEXT(400, 100, "Weltfussball 2027");
   COLOR(g.FarbeGruen);
-  TEXT(530, 180, "Kostenlose");
+  TEXT(305, 180, "Moderne Interpretation");
   await SCHRIFT(0, 700, 0, 48, 0, 1);
   COLOR(g.FarbeDunkelrot);
-  TEXT(420, 280, "Schluss-Version (c)2017");
+  TEXT(555, 272, "des Klassikers"); TEXT(450, 430, "(c) 2026 Slayer Cheffe");
   TEXT(540, 340, "Slayer Cheffe");
   
   

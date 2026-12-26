@@ -19,8 +19,31 @@ B.frisch=(S,m,q)=>{torw(S,m,q);const L=W.kader(S,m.c);const f=p=>W.eff(p)-(p.k<8
 B.stamm=(S,m,q)=>{if(q.v==='merk'){if(m.auf.length<11)return nein('Stell zuerst elf Spieler auf.');m.stamm=m.auf.slice();return ja('Stammelf gemerkt.');}const a=(m.stamm||[]).filter(i=>S.sp[i]&&S.sp[i].c===m.c&&W.fit(S.sp[i]));if(a.length<7)return nein('Es ist keine Stammelf gemerkt.');m.auf=a;W.aufPruefen(S,q.m);const n=m.auf.filter(i=>!a.includes(i)).length;return ja(n?'Stammelf aufgestellt, '+n+(n===1?' Spieler':' Spieler')+' ersetzt.':'Stammelf aufgestellt.');};
 B.takt=(S,m,q)=>{if(q.ein)m.ein=q.ein;if(q.aus!==undefined)m.aus=q.aus;if(q.spw)m.spw=q.spw;if(q.pra!==undefined)m.pra=q.pra;if(q.kap!==undefined)m.kap=q.kap;if(q.elf!==undefined)m.elf=q.elf;if(q.auto!==undefined)m.auto=!!q.auto;return ja();};
 B.preis=(S,m,q)=>{const a=q.a||'L';m.pr[a]=kl(Math.round(q.p),1,150);return ja();};
+// ---------- Kaderwahl: am Anfang der ersten Saison sind alle Spieler frei ----------
+W.inWahl=(S,c)=>{const i=W.mgrVon(S,c);return i>=0&&!!S.mgr[i].wahl&&S.s===1&&W.KAL[S.t].a==='So';};
+const interesse0=W.interesse,abloese0=W.abloese;
+W.interesse=(S,p,c)=>interesse0(S,p,c)||(W.inWahl(S,c)?1:0);
+W.abloese=(S,p,c)=>c!==undefined&&W.inWahl(S,c)&&p.c>=0?Math.min(abloese0(S,p,c),W.marktwert(p)):abloese0(S,p,c);
+// ---------- Co-Trainer: Kader auffuellen und im Einfach-Modus den Rest erledigen ----------
+const SOLL={T:2,A:6,M:6,S:4};
+B.fuellen=(S,m,q,c)=>{if(!plan(S))return nein('Gerade nicht möglich.');let n=0;
+  for(let lauf=0;lauf<18;lauf++){const L=W.kader(S,m.c);const offen=Object.keys(SOLL).map(k=>[k,SOLL[k]-L.filter(p=>p.p===k).length]).filter(x=>x[1]>0);if(!offen.length)break;offen.sort((a,b)=>b[1]/SOLL[b[0]]-a[1]/SOLL[a[0]]);
+    const rest=offen.reduce((a,x)=>a+x[1],0);const je=Math.max(0,c.g-m.sta*0.12)/rest;const pos=offen[0][0];let best=null,bw=-1,bp=0;
+    for(const p of S.sp){if(!p||p.p!==pos||p.c===m.c||p.nc||p.lv!==undefined||p.ke||(p.c>=0&&W.mgrVon(S,p.c)>=0)||!W.interesse(S,p,m.c))continue;const F=W.abloese(S,p,m.c);const pr=F===0?W.handgeld(p):F;if(pr>je)continue;const w=W.genau(p)*1000-p.a*8-pr/je*5;if(w>bw){bw=w;best=p;bp=F;}}
+    if(!best)break;const g=W.vertrag(S,best,m.c,2);const hand=bp===0?W.handgeld(best):0;W.transfer(S,best,m.c,bp,{j:2,g:g,hand:hand});n++;}
+  return n?ja(n+' Spieler verpflichtet.'):nein('Der Kader ist schon groß genug oder das Geld reicht nicht.');};
+B.einfach=(S,m,q)=>{m.einfach=!!q.an;return ja();};
+function cotrainer(S,mi){const m=S.mgr[mi],c=S.cl[m.c];const tu=(b,o)=>B[b](S,m,Object.assign({m:mi},o||{}),S.cl[m.c]);
+  const best=L=>L.reduce((a,x,i)=>a<0||x.b>L[a].b?i:a,-1);
+  if(!m.trikot&&m.trA&&m.trA.length)tu('trikot',{n:best(m.trA)});
+  while(m.bande.length<3&&m.baA&&m.baA.length)tu('bande',{n:best(m.baA)});
+  if(!c.tr){const n=S.tr.map((t,i)=>i).filter(i=>S.tr[i]&&W.NIV[S.tr[i].s]*0.85<=c.ru+22&&S.tr[i].g<Math.max(1e5,c.g*0.2)).sort((a,b)=>S.tr[b].s-S.tr[a].s)[0];if(n!==undefined)tu('trainer',{n:n});}
+  else if(c.tr.j<=1&&(S.ph==='ende'||W.KAL[S.t].a==='L'&&W.KAL[S.t].n>=30))tu('trverl',{j:2});
+  m.tr=2;
+  if(S.ph==='ende'||W.KAL[S.t].a==='L'&&W.KAL[S.t].n>=28){const L=W.kader(S,m.c).slice().sort((a,b)=>W.roh(b)-W.roh(a)).slice(0,18);for(const p of L)if(p.j===1&&!p.ke&&!p.nc&&p.lv===undefined)tu('verl',{i:p.i,j:2});}
+  if(S.ph==='plan'){tu('frisch');W.aufPruefen(S,mi);}}
 // ---------- Weiter / Fertig ----------
-B.fertig=(S,m,q)=>{if(S.ph==='plan'){if(q.an===false){m.f=false;return ja();}const sp=W.eigenesSpiel(S,q.m);if(sp){const g=m.auf.filter(i=>S.sp[i]&&S.sp[i].c===m.c&&W.fit(S.sp[i]));if(g.length<7||!g.some(i=>S.sp[i].p==='T'))W.aufPruefen(S,q.m);const a=m.auf.filter(i=>{const p=S.sp[i];return p&&p.c===m.c&&W.fit(p);});if(a.length<7)return nein('Du brauchst mindestens 7 Spieler.');if(a.filter(i=>S.sp[i].p==='T').length!==1)return nein('Du brauchst genau einen Torwart.');}
+B.fertig=(S,m,q)=>{if(m.einfach&&q.an!==false&&(S.ph==='plan'||S.ph==='ende'))cotrainer(S,q.m);if(S.ph==='plan'){if(q.an===false){m.f=false;return ja();}const sp=W.eigenesSpiel(S,q.m);if(sp){const g=m.auf.filter(i=>S.sp[i]&&S.sp[i].c===m.c&&W.fit(S.sp[i]));if(g.length<7||!g.some(i=>S.sp[i].p==='T'))W.aufPruefen(S,q.m);const a=m.auf.filter(i=>{const p=S.sp[i];return p&&p.c===m.c&&W.fit(p);});if(a.length<7)return nein('Du brauchst mindestens 7 Spieler.');if(a.filter(i=>S.sp[i].p==='T').length!==1)return nein('Du brauchst genau einen Torwart.');}
     m.f=true;if(S.mgr.every(x=>x.f)){const k=W.KAL[S.t].a;if(S.mgr.some((x,i)=>W.eigenesSpiel(S,i))||W.paarungen(S).length){W.tagStart(S);}else W.vorran(S);}return ja();}
   if(S.ph==='nach'){m.f=true;if(S.mgr.every(x=>x.f)){for(const x of S.mgr)if(x.raus&&x.neu)return nein('Such dir zuerst einen neuen Verein aus.');W.vorran(S);}return ja();}
   if(S.ph==='ende'){if(m.raus&&m.neu)return nein('Such dir zuerst einen neuen Verein aus.');m.f=true;if(S.mgr.every(x=>x.f))W.neueSaison(S);return ja();}

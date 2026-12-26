@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Weltfussball</title>
+<title>Weltfussball 2027</title>
 <meta name="description" content="Fußball-Manager für iPhone, iPad, PC und Fernseher">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Weltfussball">
+<meta name="apple-mobile-web-app-title" content="Weltfussball 2027">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="theme-color" content="#6060E0">
 <link rel="manifest" href="manifest.json">
@@ -32,12 +32,12 @@ dialog{border:3px solid #000;border-radius:12px;padding:0;max-width:720px;width:
 </style>
 </head>
 <body>
-<div class="kopf"><svg width="70" height="70" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="46" fill="#fff" stroke="#000" stroke-width="5"/><path d="M50 30 L69 44 L62 66 L38 66 L31 44Z" fill="#000"/><path d="M50 30V6M69 44L92 37M62 66L76 87M38 66L24 87M31 44L8 37" stroke="#000" stroke-width="5"/></svg><h1>Weltfussball</h1></div>
+<div class="kopf"><svg width="70" height="70" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="46" fill="#fff" stroke="#000" stroke-width="5"/><path d="M50 30 L69 44 L62 66 L38 66 L31 44Z" fill="#000"/><path d="M50 30V6M69 44L92 37M62 66L76 87M38 66L24 87M31 44L8 37" stroke="#000" stroke-width="5"/></svg><h1>Weltfussball 2027</h1></div>
 <main>
 <div id="hin"></div>
 <div class="wahl">
 <a class="regel neu" id="rn" href="neu/index.html"><b>Neue Regeln</b>Der erweiterte Manager für iPhone, iPad, PC und Fernseher.<ul><li>Alter, Talente, Jugend, Leihe, großer Transfermarkt</li><li>Vier Ligen, DFB-Pokal, Champions League</li><li>Spieltag live, zu zweit an zwei Geräten</li></ul><span class="go">Neue Regeln spielen</span></a>
-<a class="regel alt" id="ra" href="alt/index.html"><b>Alte Regeln</b>So wie das Spiel von 2017, mit Korrekturen.<ul><li>Gleiche Bildschirme und gleiche Berechnung</li><li>Manager wechseln sich am Gerät ab</li><li>Am Handy und iPad am besten im Querformat</li></ul><span class="go">Alte Regeln spielen</span></a>
+<a class="regel alt" id="ra" href="alt/index.html"><b>Alte Regeln</b>So wie das Original, mit Korrekturen.<ul><li>Gleiche Bildschirme und gleiche Berechnung</li><li>Manager wechseln sich am Gerät ab</li><li>Am Handy und iPad am besten im Querformat</li></ul><span class="go">Alte Regeln spielen</span></a>
 </div>
 <div class="reihe"><button id="bh" type="button">Hilfe</button><button id="ba" type="button">Anleitungen</button><button id="bv" type="button">Versionen</button></div>
 <p class="nt"><span id="ver"></span> von Slayer Cheffe. Privates Fanprojekt ohne Gewinnabsicht, nicht verbunden mit Vereinen, Verbänden oder Spielern.</p>
@@ -46,7 +46,7 @@ dialog{border:3px solid #000;border-radius:12px;padding:0;max-width:720px;width:
 <script src="versionen.js"></script>
 <script>
 (function(){'use strict';
-const $=i=>document.getElementById(i),V=window.WF_VERSIONEN||[];const esc=t=>String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;');
+const $=i=>document.getElementById(i),V=window.WF_VERSIONEN_ALLE.map(v=>({v:v.v,d:v.d,t:v.t,p:[].concat(v.g,v.alt.map(x=>'Alte Regeln: '+x),v.neu.map(x=>'Neue Regeln: '+x))}));const esc=t=>String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;');
 $('ver').textContent=V[0]?'Version '+V[0].v:'';
 const lies=k=>{try{return localStorage.getItem(k);}catch(e){return null;}},merk=(k,v)=>{try{localStorage.setItem(k,v);}catch(e){}};
 const r=/raum=([A-Za-z0-9]{6})/.exec(location.hash);if(r)location.replace('neu/index.html#raum='+r[1]);

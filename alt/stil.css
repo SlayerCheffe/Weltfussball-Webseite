@@ -19,11 +19,11 @@ html, body { margin: 0; height: 100%; background: #000; overflow: hidden; oversc
 #rolle { position: fixed; inset: 0; display: flex; overflow: auto; -webkit-overflow-scrolling: touch; overscroll-behavior: contain; padding: 0 env(safe-area-inset-right, 0px) 0 env(safe-area-inset-left, 0px); touch-action: pan-x pan-y pinch-zoom; }
 #rahmen { position: relative; flex: none; overflow: hidden; margin: auto; }
 #zurueck { display: none; position: absolute; right: 3px; top: 3px; width: 88px; height: 63px; z-index: 31; font: bold 40px/1 Arial, sans-serif; background: #ffe36e; border: 2px solid #333; border-radius: 10px; color: #111; padding: 0; touch-action: manipulation; opacity: .4; }
-body.beruehrung #zurueck { display: block; } body.beruehrung.wartet #zurueck { opacity: 1; }
+body.beruehrung #zurueck { display: block; } body.beruehrung.wartet #zurueck, body.beruehrung.bereit.bild #zurueck { opacity: 1; }
 .mpunkt:nth-last-child(-n+2) .mliste { left: auto; right: 0; }
 #weiterknopf { display: none; position: fixed; left: 0; top: 0; transform-origin: 0 0; z-index: 70; font: bold 18px Arial, sans-serif; padding: 6px 16px; min-height: 58px; background: rgba(255,227,110,.82); border: 2px solid #333; border-radius: 14px; box-shadow: 0 2px 10px rgba(0,0,0,.45); color: #111; touch-action: none; }
 #weiterknopf small { display: block; font: 11px Arial, sans-serif; }
-body.beruehrung.wartet #weiterknopf { display: block; }
+body.beruehrung.wartet #weiterknopf, body.beruehrung.bereit.bild #weiterknopf { display: block; }
 /* Fingerbedienung: Menue gross genug zum Antippen (nur Tablet und Handy) */
 body.beruehrung #buehne { height: 911px; }
 body.beruehrung #menue { height: 48px; line-height: 48px; font-size: 18px; }
@@ -60,3 +60,81 @@ body.beruehrung .eintrag { padding: 11px 10px; font-size: calc(19px * var(--fs, 
 .blatt iframe { touch-action: pan-y; flex: 1; border: 0; width: 100%; background: #fff; } .blatt .fuss { padding: 10px; text-align: center; background: #ddd; } .blatt button { font: bold calc(18px * var(--fs, 1)) Arial, sans-serif; padding: 6px 26px; }
 
 .meldung.ansicht { width: 620px; } .meldung.ansicht p { grid-column: 1 / 3; margin: 0; font-weight: normal; } .meldung.ansicht .wahlreihe { grid-column: 1 / 3; display: flex; gap: 10px; } .meldung.ansicht .wahlreihe button { flex: 1; } .meldung.ansicht .wahlreihe button.an { background: #000080; color: #fff; }
+/* Variante Realistisch: Transferliste, Gegnerkader, Saisonmeldungen (Vollbild) */
+.vollfenster { position: fixed; inset: 0; z-index: 60; background: rgba(0,0,0,.45); display: flex; justify-content: center; align-items: stretch; padding: max(8px, env(safe-area-inset-top)) 8px max(8px, env(safe-area-inset-bottom)); box-sizing: border-box; }
+.meldung.markt { display: flex; flex-direction: column; gap: 8px; width: min(680px, 100%); min-width: 0; padding: 0 0 10px; font-size: calc(17px * var(--fs, 1)); box-sizing: border-box; }
+.meldung.markt .kopf { margin: 0; display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; padding: 8px 12px; }
+.markt .reiter { display: flex; gap: 4px; padding: 0 8px; } .markt .reiter button { flex: 1; min-width: 0; padding: 8px 2px; font-size: calc(15px * var(--fs, 1)); } .markt .reiter button.an { background: #000080; color: #fff; }
+.markt .hinweis { padding: 0 12px; font-weight: normal; min-height: 0; }
+.markt .liste { flex: 1; min-height: 0; overflow-y: auto; background: #fff; margin: 0 8px; border: 2px inset #ccc; touch-action: pan-y; font-weight: normal; }
+.markt .liste p { margin: 8px 12px; line-height: 1.35; }
+.markt .zeile { display: grid; grid-template-columns: 1fr 3em 3.6em 10.5em; gap: 4px; padding: 9px 8px; border-bottom: 1px solid #ddd; cursor: pointer; white-space: nowrap; }
+.markt .zeile span { overflow: hidden; text-overflow: ellipsis; } .markt .zeile span:nth-child(2), .markt .zeile span:nth-child(3) { text-align: center; } .markt .zeile span:nth-child(4) { text-align: right; }
+.markt .zeile.titel { font-weight: bold; background: #eee; cursor: default; position: sticky; top: 0; } .markt .zeile.aus { color: #888; cursor: default; }
+.markt .auswahl { display: flex; gap: 6px; padding: 6px; } .markt .auswahl select { flex: 1; min-width: 0; font-size: calc(17px * var(--fs, 1)); padding: 6px; }
+.markt .knoepfe { display: flex; justify-content: center; }
+@media (max-width: 480px) { .markt .zeile { grid-template-columns: 1fr 2.2em 2.2em 8.6em; font-size: calc(15px * var(--fs, 1)); padding: 11px 6px; } }
+/* Handy quer: flache Darstellung, damit viele Zeilen sichtbar sind */
+@media (max-height: 520px) {
+  .vollfenster { padding-top: 4px; padding-bottom: 4px; }
+  .meldung.markt { font-size: 14px; }
+  .meldung.markt .kopf { padding: 3px 10px; font-size: 14px; }
+  .meldung.markt .reiter button { min-height: 0; padding: 4px 2px; font-size: 14px; }
+  .meldung.markt .reiter { margin: 4px 6px; }
+  .meldung.markt .hinweis { padding: 0 8px; margin: 0; }
+  .meldung.markt .zeile { padding-top: 5px; padding-bottom: 5px; min-height: 0; }
+  .meldung.markt .auswahl select { min-height: 0; padding: 3px; }
+  .meldung.markt .knoepfe { margin: 4px 0; padding: 0; }
+  .meldung.markt .knoepfe button { min-height: 0; padding: 4px 18px; font-size: 14px; }
+}
+/* Spieltag: Schneller / Zum Ende */
+#eile { display: none; position: fixed; right: max(8px, env(safe-area-inset-right)); bottom: max(8px, env(safe-area-inset-bottom)); z-index: 72; gap: 8px; }
+body.spieltag:not(.wartet) #eile { display: flex; }
+#eile button { font: bold 16px Arial, sans-serif; min-height: 46px; padding: 6px 14px; background: rgba(255,227,110,.92); border: 2px solid #333; border-radius: 12px; color: #111; box-shadow: 0 2px 10px rgba(0,0,0,.45); touch-action: manipulation; }
+/* Grosse Aufstellung */
+#grossknopf { display: none; position: fixed; left: max(8px, env(safe-area-inset-left)); bottom: max(8px, env(safe-area-inset-bottom)); z-index: 55; font: bold 17px Arial, sans-serif; min-height: 50px; padding: 6px 16px; background: #ffe36e; border: 2px solid #333; border-radius: 12px; color: #111; box-shadow: 0 2px 10px rgba(0,0,0,.45); }
+.vollfenster.gross { z-index: 35; padding-left: 4px; padding-right: 4px; }
+.meldung.markt.aufst { display: flex; flex-direction: column; width: 100%; max-width: 640px; min-height: 0; max-height: 100%; }
+.meldung.aufst .kopf { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.meldung.aufst .kopf button { font: bold 17px Arial, sans-serif; padding: 6px 18px; min-height: 40px; }
+.aufst .staerken { display: flex; gap: 6px; padding: 4px 8px; font-size: 13px; }
+.aufst .staerken div { flex: 1; min-width: 0; } .aufst .staerken b, .aufst .staerken span { display: block; }
+.aufst .optionen { display: flex; gap: 6px; padding: 0 8px 4px; }
+.aufst .optionen button { flex: 1; min-height: 38px; font: bold 14px Arial, sans-serif; }
+.meldung.aufst .liste { flex: 1; min-height: 0; overflow-y: auto; padding: 0 6px 6px; }
+.aufst .liste h3 { margin: 8px 2px 4px; font-size: 15px; }
+.aufst .spieler { display: flex; align-items: center; gap: 8px; width: 100%; min-height: 52px; margin: 0 0 5px; padding: 4px 10px; font: 18px Arial, sans-serif; text-align: left; background: #fff; border: 2px solid #888; border-radius: 10px; color: #111; touch-action: manipulation; }
+.aufst .spieler .name { flex: 1; min-width: 0; font-weight: bold; }
+.aufst .spieler i { width: 22px; font-style: normal; font-size: 20px; }
+.aufst .spieler small { font-size: 13px; color: #555; }
+.aufst .spieler b { font-size: 22px; min-width: 24px; text-align: right; }
+.aufst .spieler.an { background: #cfeec6; border-color: #2c7a1e; }
+.aufst .spieler.gesperrt { background: #f6d0d0; color: #900; }
+.aufst .spieler.ohne { background: #f3e0c8; color: #700; }
+@media (orientation: landscape) { .aufst .liste { columns: 2; } .aufst .liste h3 { break-after: avoid; } .aufst .spieler { break-inside: avoid; min-height: 44px; } }
+/* Ein-Hand-Modus: Bild oben, darunter alles untereinander */
+body.einhand #dreh { display: none; }
+body.einhand #rolle { align-items: flex-start; }
+body.einhand #rahmen { margin-top: env(safe-area-inset-top); }
+#einhandtafel { display: none; position: fixed; left: 0; right: 0; bottom: 0; z-index: 50; overflow-y: auto; background: #dfe6f0; padding: 8px 8px max(16px, env(safe-area-inset-bottom)); box-sizing: border-box; }
+#einhandtafel button { display: block; width: 100%; min-height: 48px; margin: 0 0 6px; font: 18px Arial, sans-serif; background: #fff; border: 1px solid #777; border-radius: 10px; color: #111; touch-action: manipulation; }
+#einhandtafel button.titel { background: #000080; color: #fff; font-weight: bold; text-align: left; padding-left: 14px; }
+#einhandtafel .schnell { display: flex; gap: 6px; } #einhandtafel .schnell button { font-weight: bold; min-height: 56px; }
+#einhandtafel .schnell button.vor { background: #ffe36e; }
+.meldung.aufst .optionen button { min-width: 0; padding: 4px 6px; font-size: 14px; line-height: 1.2; }
+.meldung.aufst .liste { padding-bottom: 84px; }
+/* Transferliste hochkant: alle fuenf Reiter und die Spaltentitel muessen passen */
+@media (orientation: portrait) {
+  .meldung.markt .reiter { gap: 3px; margin-left: 4px; margin-right: 4px; }
+  .meldung.markt .reiter button { flex: 1 1 0; min-width: 0; padding: 8px 0; font-size: 13px; }
+  .meldung.markt .zeile.titel span { font-size: 11px; text-overflow: clip; overflow: visible; }
+}
+/* Zu zweit: beide Aufstellungen untereinander */
+.meldung.aufst.zwb { max-width: 1100px; overflow-y: auto; }
+.zwqr { display: flex; gap: 16px; align-items: center; justify-content: center; padding: 6px; } .zwqr svg { width: 150px; height: 150px; background: #fff; }
+.zwm { margin: 4px 8px; padding: 6px 10px; background: #fff; border: 3px solid #888; border-radius: 10px; font-size: 15px; }
+.zwm.fertig { border-color: #2c7a1e; background: #e4f6df; }
+.zwk { display: flex; flex-wrap: wrap; gap: 4px 14px; align-items: baseline; } .zwk b { font-size: 19px; } .zwk em { margin-left: auto; font-style: normal; font-weight: bold; }
+.zwl i { display: inline-block; min-width: 92px; font-style: normal; color: #555; } .zwl span { display: inline-block; margin: 2px 4px 2px 0; padding: 1px 8px; background: #cfeec6; border-radius: 6px; font-weight: bold; }
+.zwb .knoepfe button { margin: 4px; min-height: 36px; font-size: 14px; }
+#zwknopf { display: none; position: fixed; right: max(8px, env(safe-area-inset-right)); bottom: max(8px, env(safe-area-inset-bottom)); z-index: 55; font: bold 16px Arial, sans-serif; min-height: 48px; padding: 6px 14px; background: #ffe36e; border: 2px solid #333; border-radius: 12px; color: #111; }

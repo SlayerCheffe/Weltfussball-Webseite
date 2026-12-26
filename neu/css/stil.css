@@ -202,3 +202,35 @@ html.gezoomt,html.gezoomt body{overflow:auto;overscroll-behavior:auto}
 html.gezoomt #app{position:absolute;left:0;top:0;right:auto;bottom:auto;transform-origin:0 0}
 /* Querformat am Handy: rote Zahl neben das Wort statt darueber */
 @media (max-height:480px) and (min-width:560px){.leiste .punkt{position:static;margin-left:3px;flex:none}}
+/* 1.2: Reiter oben, Aufstellung in Spalten */
+.oben{display:flex;background:var(--blau);padding:calc(5px + var(--sat)) var(--sar) 0 var(--sal);gap:2px;flex:none}
+.oben button{flex:1 1 auto;border:0;background:rgba(255,255,255,.18);color:#fff;font-weight:700;font-size:clamp(9.5px,2.75vw,15px);padding:9px 3px;border-radius:8px 8px 0 0;position:relative;min-height:40px;white-space:nowrap;overflow:hidden}
+.oben button.an{background:var(--grau);color:#000}
+.oben .zur{flex:none;background:none;width:34px;padding:0}
+.oben .punkt{top:0;left:auto;right:1px}
+.unterkopf{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:3px 12px;background:var(--hgrau);border-bottom:1px solid #777;font-weight:700;color:var(--rot);flex:none;padding-left:calc(12px + var(--sal));padding-right:calc(12px + var(--sar))}
+.unterkopf .geld{background:none;border:0;font-weight:700;color:var(--dblau);padding:4px 0}.unterkopf .geld.minus{color:var(--rot2)}
+.haupt{background:var(--grau)}
+.auf3{display:grid;grid-template-columns:1fr;gap:6px;padding:0 var(--sar) 0 var(--sal)}
+.auf3 .rechts{padding:8px 10px}
+.auf3 .balken{position:static}
+.sp{display:flex;align-items:center;gap:6px;min-height:38px;padding:2px 6px;border-bottom:1px solid #8b8b8b;color:var(--dblau);cursor:pointer}
+.sp.an{background:#fff;color:#000;font-weight:700}.sp.weg{color:var(--rot2)}
+.sp i{font-style:normal;font-size:12px;width:22px;flex:none;color:#555}
+.sp span{flex:1;min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.sp b{width:18px;text-align:right}.sp em{font-style:normal;width:28px;text-align:right}
+.sp .info{margin:0;padding:4px 2px}
+.aktion{display:flex;gap:8px;margin-bottom:8px}.aktion button{flex:1}
+.auf3 .gr{min-height:56px;font-size:20px}
+@media (orientation:portrait) and (max-width:700px){.auf3 .rechts .aktion,.auf3 .rechts .gr{margin-bottom:8px}
+ .auf3 .rechts{display:flex;flex-direction:column}.auf3 .rechts .karte{order:3}
+ .auf3 .rechts{position:sticky;bottom:0;background:var(--grau);border-top:2px solid #000;z-index:3}.auf3 .rechts .karte{display:none}}
+@media (min-width:640px) and (orientation:landscape),(min-width:701px){.auf3{grid-template-columns:1fr 1fr minmax(170px,.75fr);align-items:start}
+ .auf3 .rechts{position:sticky;top:0}}
+@media (max-height:520px){.oben button{min-height:34px;padding:6px 1px}.sp{min-height:30px;font-size:14px}.auf3 .rechts .karte p{margin:2px 0}.auf3 .rechts{padding:4px 6px}.auf3 .rechts .karte{padding:6px;margin-bottom:6px}.auf3 .rechts .karte svg{display:none}.auf3 .gr{min-height:44px}.unterkopf{padding-top:1px;padding-bottom:1px}}
+.sknopf.s12 button small{display:block;font-size:11px;font-weight:400}
+.sknopf.s12{grid-template-columns:repeat(3,1fr)}
+@media (max-height:480px) and (min-width:560px){.sknopf.s12{grid-template-columns:repeat(6,1fr)}}
+/* Knoepfe immer oben in der rechten Spalte, Gegner darunter */
+.auf3 .rechts{display:flex;flex-direction:column}
+.auf3 .rechts .karte{order:3;margin-top:8px}
