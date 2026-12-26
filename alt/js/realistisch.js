@@ -285,14 +285,60 @@ async function rMarktFenster(reiter) {
     const a = await rBlatt(); if (!a) return;
     if (a.art === 'kauf') {
       const { q, p } = a, preis = rPreis(p.s, p.a), jahre = await rKaufen(q, p, preis);
-      if (jahre) { rBezahlen(preis); rAufnehmen(g.AktSpieler, q, p, jahre); REAL.liste[q].splice(REAL.liste[q].indexOf(p), 1); }
+      if (jahre) await rHolen(q, p, preis, jahre);
     } else if (a.art === 'angebot') await rAngebot(a.c, a.j);
   }
 }
 
+// Transferliste im Aussehen des Originals: 30 Spieler je Seite, dazu Alter und Knoepfe zum Blaettern
+let rSeite = 0;
+async function rMarkt(q) {
+  rSeite = 0;
+  for (;;) {
+    if (einhand()) { await rMarktFenster(q); return; }
+    const w = await rMarktBild(q); if (w === 'gegner') { await rMarktFenster(4); if (menueWunsch !== null) return; } else if (w !== 'neu') return;
+  }
+}
+async function rMarktBild(q) {
+  const m = g.AktSpieler, max = R_FELD[q][5];
+  for (;;) {
+    const L = REAL.liste[q].slice().sort((a, b) => b.s - a.s || a.a - b.a), seiten = Math.max(1, Math.ceil(L.length / 30)); rSeite = Math.max(0, Math.min(seiten - 1, rSeite));
+    const S = L.slice(rSeite * 30, rSeite * 30 + 30);
+    await P10_7604(); DEFFILL(8); COLOR(0);
+    PBOX(340, 8, 1050, 80); PBOX(1085, 8, 1340, 80); PBOX(450, 660, 1030, 780); PBOX(105, 100, 715, 635); PBOX(740, 100, 1340, 635);
+    if (rSeite > 0) PBOX(105, 660, 430, 780); if (rSeite < seiten - 1) PBOX(1050, 660, 1340, 780);
+    await SCHRIFT(0, 700, 0, 56, 0, 1); COLOR(g.FarbeDunkelrot); const [x, titel] = [[465, 'T O R H Ü T E R'], [380, 'V E R T E I D I G E R'], [415, 'M I T T E L F E L D'], [490, 'S T Ü R M E R']][q]; TEXT(x, 15, titel);
+    await SCHRIFT(0, 700, 0, 32, 0, 1); COLOR(0); TEXT(1160, 28, 'Gegner');
+    TEXT(570, 670, 'K A P I T A L'); TEXT(585, 706, rEuro(g.Kapital[m]).padStart(16)); await SCHRIFT(0, 700, 0, 22, 0, 1); TEXT(565, 748, `Seite ${rSeite + 1} von ${seiten}   Kader ${g[R_FELD[q][0]][m]} von ${max}`);
+    await SCHRIFT(0, 700, 0, 32, 0, 1);
+    if (rSeite > 0) { TEXT(160, 705, '<< Zurück'); } if (rSeite < seiten - 1) TEXT(1095, 705, 'Weiter >>');
+    for (const x0 of [120, 755]) { TEXT(x0, 110, 'Name'); await SCHRIFT(0, 700, 0, 22, 0, 1); TEXT(x0 + 175, 116, 'Alter'); TEXT(x0 + 240, 116, 'Stärke'); await SCHRIFT(0, 700, 0, 32, 0, 1); TEXT(x0 + 430, 110, 'Preis'); }
+    S.forEach((p, i) => {
+      const x0 = i < 15 ? 120 : 755, y = 162 + 31 * (i % 15); COLOR(p.sp ? g.FarbeRot : p.nat === CHR$(78) ? 0 : g.FarbeBlau);
+      TEXT(x0, y, p.n.slice(0, 11)); TEXT(x0 + 193, y, String(p.a)); TEXT(x0 + 260, y, String(p.s)); TEXT(x0 + 300, y, rEuro(rPreis(p.s, p.a)).padStart(16));
+    });
+    COLOR(0); await PAUSE(3); DEFMOUSE(0); HANDY.realMarkt = true; HANDY.felder = [[1085, 8, 1340, 80], [105, 660, 430, 780], [1050, 660, 1340, 780], [105, 160, 1340, 630]]; g.v1354 = 0; await P10_766E(); maus.k = 0; HANDY.realMarkt = false; HANDY.felder = null;
+    const k = g.v1354, X = g.v1398, Y = g.v139c; if (k === 3) return 'neu'; if (k === 2) return ''; if (k !== 1) continue;
+    if (Y >= 8 && Y <= 80 && X >= 1085 && X <= 1340) return 'gegner';
+    if (Y >= 660 && Y <= 780) { if (X >= 105 && X <= 430) rSeite--; else if (X >= 1050 && X <= 1340) rSeite++; continue; }
+    if (Y < 161 || Y >= 627) continue; const i = Math.floor((Y - 161) / 31) + (X >= 105 && X <= 715 ? 0 : X >= 740 && X <= 1340 ? 15 : 99), p = S[i]; if (!p) continue;
+    if (p.sp) { await rMeldung(` ${p.n} hat gerade erst gewechselt| und ist noch nicht zu haben.`); continue; }
+    const preis = rPreis(p.s, p.a); if (!rDarf(q, preis)) { await rKaufen(q, p, preis); continue; }
+    const jahre = einhand() ? await rVertrag(p, preis) : await rVertragBild(q, p, preis); if (jahre) await rHolen(q, p, preis, jahre);
+  }
+}
+const rDarf = (q, preis) => g[R_FELD[q][0]][g.AktSpieler] < R_FELD[q][5] && preis <= g.Kapital[g.AktSpieler];
+async function rHolen(q, p, preis, jahre) { rBezahlen(preis); rAufnehmen(g.AktSpieler, q, p, jahre); REAL.liste[q].splice(REAL.liste[q].indexOf(p), 1); }
+async function rVertragBild(q, p, preis) {      // Vertragsfenster des Originals, dazu das Alter
+  await P10_763E(); COLOR(g.FarbeDunkelrot);
+  const z = (y, a, b) => { PRINT_AT(19, y); PRINT(a.padEnd(18) + ': ' + b, 1); };
+  z(3, ['Torhüter', 'Verteidiger', 'Mittelfeld', 'Stürmer'][q], p.n); z(5, 'Alter', p.a + ' Jahre'); z(7, 'Stärke', String(p.s)); z(9, 'Preis', rEuro(preis));
+  g.v153c = p.s * p.s * 35000; g.v1540 = p.s * p.s * 33000; g.v1538 = 0; await vertragOriginal(); const w = g.v1538; g.v1538 = 0; g.v1354 = 0; return w;
+}
+
 // ---------- Anbindung an das Spiel ----------
 const rOrig = { M_Transfermarkt, STARTSTAERKEN, ZUSCHAUER_EINNAHMEN, SAISONENDE, P8_0000, P8_0AEC, P8_1170, M_ZielDesSpiels, aufDenMarkt };
-M_Transfermarkt = async function () { if (istReal() && g.Wahl >= 1 && g.Wahl <= 4) { await rMarktFenster(g.Wahl - 1); SETMOUSE(500, 60); return; } return rOrig.M_Transfermarkt(); };
+M_Transfermarkt = async function () { if (istReal() && g.Wahl >= 1 && g.Wahl <= 4) { await rMarkt(g.Wahl - 1); SETMOUSE(500, 60); return; } return rOrig.M_Transfermarkt(); };
 STARTSTAERKEN = async function () {
   await rOrig.STARTSTAERKEN(); if (g.Variante !== 3) { REAL = null; return; }
   if (g.Saison[1] === 1) { REAL = { rz: RANDOM(2147483647), alter: {}, rente: {}, frei: [], liste: [], ziel: [], v: {} }; rGruenden(); rBasis(); }

@@ -95,6 +95,7 @@ async function mausWarten() {
 function raus() { if (++rausZahl > 40) { menueWunsch = null; return false; } g.v1398 = 0; g.v139c = 0; g.v1354 = 2; return true; }
 const SETMOUSE = () => {};                        // Eine Webseite darf den Mauszeiger nicht verschieben
 const DEFMOUSE = n => { $('flaeche').style.cursor = n === 2 ? 'wait' : 'default'; };
+let knopfSetzen = () => {};
 (() => {
   const c = $('flaeche'); let lang = null, tast = false;
   const pos = e => { const r = c.getBoundingClientRect(); return [(e.clientX - r.left) * BR / r.width, (e.clientY - r.top) * HO / r.height]; };
@@ -117,15 +118,22 @@ const DEFMOUSE = n => { $('flaeche').style.cursor = n === 2 ? 'wait' : 'default'
   // Verschiebbarer Knopf: ziehen verschiebt ihn (die Stelle wird gemerkt), antippen ist "Weiter / Zurueck"
   const wk = $('weiterknopf'); let ort = { x: 1, y: 1 }, zug = null;
   try { ort = JSON.parse(localStorage.getItem('wf-knopf')) || ort; } catch (e) { /* ohne Speicher */ }
-  const sicht = () => { const v = window.visualViewport; return v ? { s: v.scale, b: v.width, h: v.height, x: v.offsetLeft, y: v.offsetTop } : { s: 1, b: innerWidth, h: innerHeight, x: 0, y: 0 }; };
-  const rand = v => ({ x: v.x + 8 / v.s, y: v.y + 8 / v.s, b: Math.max(1, v.b - (wk.offsetWidth + 16) / v.s), h: Math.max(1, v.h - (wk.offsetHeight + 16) / v.s) });
-  const setzen = () => { if (!wk.offsetWidth) return; const v = sicht(), r = rand(v); wk.style.left = r.x + ort.x * r.b + 'px'; wk.style.top = r.y + ort.y * r.h + 'px'; wk.style.transform = `scale(${1 / v.s})`; };
+  const rand = () => ({ b: Math.max(1, innerWidth - wk.offsetWidth - 16), h: Math.max(1, innerHeight - wk.offsetHeight - 16) });
+  // andere sichtbare Knoepfe duerfen nicht verdeckt werden: dann rueckt dieser Knopf darueber oder darunter
+  const setzen = () => {
+    if (!wk.offsetWidth) return; const r = rand(), b = wk.offsetWidth, h = wk.offsetHeight; let x = 8 + ort.x * r.b, y = 8 + ort.y * r.h;
+    const L = [...document.querySelectorAll('#grossknopf, #eile button, #zwknopf, #zurueck, .online button')].filter(e => e.offsetWidth && getComputedStyle(e).visibility !== 'hidden').map(e => e.getBoundingClientRect());
+    if (typeof HANDY === 'object' && HANDY.felder && ZOOM.bild === 1) { const c = $('flaeche').getBoundingClientRect(), k = c.width / BR; for (const [a, o, z, u] of HANDY.felder) L.push({ left: c.left + a * k, top: c.top + o * k, right: c.left + z * k, bottom: Math.min(c.bottom, c.top + u * k) }); }
+    const stoesst = (x, y) => L.find(k => x < k.right + 6 && x + b > k.left - 6 && y < k.bottom + 6 && y + h > k.top - 6);
+    if (stoesst(x, y)) { let best = null; for (let yy = 8; yy <= 8 + r.h; yy += 6) for (const xx of [x, 8, 8 + r.b]) if (!stoesst(xx, yy)) { const d = Math.hypot(xx - x, yy - y); if (!best || d < best[0]) best = [d, xx, yy]; } if (best) { x = best[1]; y = best[2]; } }
+    wk.style.left = x + 'px'; wk.style.top = y + 'px'; wk.style.transform = '';
+  };
+  knopfSetzen = setzen;
   wk.addEventListener('pointerdown', e => { e.preventDefault(); e.stopPropagation(); const k = wk.getBoundingClientRect(); zug = { x: e.clientX, y: e.clientY, dx: e.clientX - k.left, dy: e.clientY - k.top, weg: false }; try { wk.setPointerCapture(e.pointerId); } catch (x) { /* egal */ } });
-  wk.addEventListener('pointermove', e => { if (!zug) return; if (!zug.weg && Math.hypot(e.clientX - zug.x, e.clientY - zug.y) < 10) return; zug.weg = true; const r = rand(sicht()); const q = w => Math.min(1, Math.max(0, w)); ort = { x: q((e.clientX - zug.dx - r.x) / r.b), y: q((e.clientY - zug.dy - r.y) / r.h) }; setzen(); });
+  wk.addEventListener('pointermove', e => { if (!zug) return; if (!zug.weg && Math.hypot(e.clientX - zug.x, e.clientY - zug.y) < 10) return; zug.weg = true; const r = rand(); const q = w => Math.min(1, Math.max(0, w)); ort = { x: q((e.clientX - zug.dx - 8) / r.b), y: q((e.clientY - zug.dy - 8) / r.h) }; setzen(); });
   wk.addEventListener('pointerup', e => { if (!zug) return; const weg = zug.weg; zug = null; if (weg) { try { localStorage.setItem('wf-knopf', JSON.stringify(ort)); } catch (x) { /* ohne Speicher */ } } else zurueck(); });
   wk.addEventListener('pointercancel', () => { zug = null; });
   new MutationObserver(setzen).observe(document.body, { attributes: true, attributeFilter: ['class'] });
-  addEventListener('resize', () => setTimeout(setzen, 50)); if (window.visualViewport) { visualViewport.addEventListener('resize', setzen); visualViewport.addEventListener('scroll', setzen); }
   // Bei Vollbild oder Zoom kann ein Fenster ausserhalb liegen: in den sichtbaren Bereich holen
   new MutationObserver(() => { const f = $('dialog').firstElementChild; if (f) requestAnimationFrame(() => f.scrollIntoView({ block: 'center', inline: 'center' })); }).observe($('dialog'), { childList: true });
 })();
@@ -237,11 +245,10 @@ const ANSICHT = { schrift: 1, zoom: 1, einhand: 0 };
 try { Object.assign(ANSICHT, JSON.parse(localStorage.getItem('wf-ansicht') || '{}')); } catch (e) { /* ohne Speicher */ }
 function ansichtSetzen() { document.documentElement.style.setProperty('--fs', ANSICHT.schrift); try { localStorage.setItem('wf-ansicht', JSON.stringify(ANSICHT)); } catch (e) { /* ohne Speicher */ } einpassen(); }
 function einpassen() {
-  const b = $('buehne'), r = $('rolle'), finger = document.body.classList.contains('beruehrung'), quer = innerWidth > innerHeight;
-  document.documentElement.style.setProperty('--fs', ANSICHT.schrift);
-  r.style.paddingBottom = finger && !quer ? '66px' : '0px';
-  const s = getComputedStyle(r), W = innerWidth - parseFloat(s.paddingLeft) - parseFloat(s.paddingRight), H = innerHeight - parseFloat(s.paddingBottom);
-  const k = (finger && quer ? W / b.offsetWidth : Math.min(W / b.offsetWidth, H / b.offsetHeight)) * ANSICHT.zoom;
+  const b = $('buehne'), r = $('rolle'), finger = document.body.classList.contains('beruehrung');
+  document.documentElement.style.setProperty('--fs', ANSICHT.schrift); r.style.paddingBottom = '0px';
+  const s = getComputedStyle(r), B = r.offsetWidth, quer = B > r.offsetHeight; if (finger && !quer) r.style.paddingBottom = '66px';
+  const W = B - parseFloat(s.paddingLeft) - parseFloat(s.paddingRight), H = r.offsetHeight - parseFloat(s.paddingTop) - (finger && !quer ? 66 : 0);
+  const k = (finger && quer ? W / b.offsetWidth : Math.min(W / b.offsetWidth, H / b.offsetHeight)) * ANSICHT.zoom * (typeof ZOOM === 'object' ? ZOOM.bild : 1);
   b.style.transform = `scale(${k})`; const m = $('rahmen'); m.style.width = Math.floor(b.offsetWidth * k) + 'px'; m.style.height = Math.floor(b.offsetHeight * k) + 'px';
 }
-addEventListener('resize', einpassen); addEventListener('orientationchange', () => setTimeout(einpassen, 300));

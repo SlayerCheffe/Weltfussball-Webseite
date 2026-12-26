@@ -73,8 +73,8 @@ async function aufstellungZeigen() {
 }
 const aufstellungOriginal = M_Aufstellung_Verkauf_Vertrag;
 M_Aufstellung_Verkauf_Vertrag = async function () {
-  HANDY.aufstellung = !g.v136c && !g.v1368; HANDY.weg = false;
-  try { await aufstellungOriginal(); } finally { HANDY.aufstellung = false; aufstellungZu(); HANDY.gezeigt = false; }
+  HANDY.felder = [[0, 0, 1422, 60], [0, 60, 500, 836], [500, 460, 1422, 836]]; HANDY.aufstellung = !g.v136c && !g.v1368; HANDY.weg = false;
+  try { await aufstellungOriginal(); } finally { HANDY.felder = null; HANDY.aufstellung = false; aufstellungZu(); HANDY.gezeigt = false; }
 };
 
 // ---------- Transferliste untereinander (Klassisch / Nationalspieler), nur im Ein-Hand-Modus ----------
@@ -132,15 +132,16 @@ function handyTakt() {
   grossKnopf.style.display = HANDY.aufstellung && wartet && !aufstellungFenster && !dialog ? 'block' : 'none';
   if (einhand() && HANDY.aufstellung && wartet && !HANDY.weg && !dialog) aufstellungZeigen();
   if (einhand() && HANDY.markt && wartet && !dialog) marktZeigen(); else if (marktFenster && (dialog || !einhand())) marktZu();
+  if (HANDY.realMarkt && einhand() && wartet && !dialog) { mausDruck(0, 0, 3); setTimeout(() => { maus.k = 0; }, 30); }
   if (aufstellungFenster) aufstellungFenster.style.visibility = dialog ? 'hidden' : '';
   const tafelDa = einhand() && !!menueWarter && !dialog && !andere && !aufstellungFenster && !marktFenster;
   if (tafelDa && !gebaut) { tafelBauen(); gebaut = true; }
   if (!tafelDa) gebaut = false;
+  b.classList.toggle('fenster', dialog || !!document.querySelector('.vollfenster')); { const r = $('rolle'), s = [r.scrollLeft, r.scrollTop, document.querySelector('#rahmen').offsetWidth].join(); if (s === HANDY.rolle) knopfSetzen(); HANDY.rolle = s; }
   tafel.style.display = tafelDa ? 'block' : 'none';
   if (tafelDa) tafel.style.top = Math.ceil($('rahmen').getBoundingClientRect().bottom) + 'px';
 }
 setInterval(handyTakt, 150);
-addEventListener('resize', () => setTimeout(einpassen, 50));
 
 // Vertragswahl beim Kauf: im Ein-Hand-Modus grosse Knoepfe statt der zwei Felder im Bild
 const vertragOriginal = P3_7EA2;

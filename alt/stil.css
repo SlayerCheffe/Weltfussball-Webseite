@@ -2,7 +2,7 @@
 @font-face { font-family: "WF Mono"; font-weight: 700; src: url(schrift/WFMono-Bold.woff2) format("woff2"); }
 @font-face { font-family: "WF Mono"; font-weight: 400; src: url(schrift/WFMono-Regular.woff2) format("woff2"); }
 * { box-sizing: border-box; }
-html, body { margin: 0; height: 100%; background: #000; overflow: hidden; overscroll-behavior: none; touch-action: pan-x pan-y pinch-zoom; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+html, body { margin: 0; height: 100%; background: #000; overflow: hidden; overscroll-behavior: none; touch-action: pan-x pan-y; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
 #buehne { position: absolute; left: 0; top: 0; width: 1423px; height: 880px; transform-origin: 0 0; background: #fff; font: 13px "MS Sans Serif", Tahoma, "Segoe UI", Arial, sans-serif; }
 #titelzeile { height: 21px; background: linear-gradient(#a9c6ea, #7ba2d4); color: #000; display: flex; align-items: center; justify-content: center; position: relative; font-size: 13px; }
 #titelzeile img { position: absolute; left: 4px; top: 2px; width: 16px; height: 16px; image-rendering: pixelated; }
@@ -15,8 +15,8 @@ html, body { margin: 0; height: 100%; background: #000; overflow: hidden; oversc
 .mpunkt.offen .mliste { display: block; }
 .meintrag { padding: 1px 26px 1px 20px; height: 22px; line-height: 20px; cursor: default; color: #000; font-size: calc(13px * var(--fs, 1)); }
 .meintrag:hover { background: #3399ff; color: #fff; }
-#flaeche { display: block; width: 1423px; height: 842px; touch-action: pan-x pan-y pinch-zoom; }
-#rolle { position: fixed; inset: 0; display: flex; overflow: auto; -webkit-overflow-scrolling: touch; overscroll-behavior: contain; padding: 0 env(safe-area-inset-right, 0px) 0 env(safe-area-inset-left, 0px); touch-action: pan-x pan-y pinch-zoom; }
+#flaeche { display: block; width: 1423px; height: 842px; touch-action: pan-x pan-y; }
+#rolle { position: fixed; inset: 0; display: flex; overflow: auto; -webkit-overflow-scrolling: touch; overscroll-behavior: contain; padding: 0 env(safe-area-inset-right, 0px) 0 env(safe-area-inset-left, 0px); touch-action: pan-x pan-y; }
 #rahmen { position: relative; flex: none; overflow: hidden; margin: auto; }
 #zurueck { display: none; position: absolute; right: 3px; top: 3px; width: 88px; height: 63px; z-index: 31; font: bold 40px/1 Arial, sans-serif; background: #ffe36e; border: 2px solid #333; border-radius: 10px; color: #111; padding: 0; touch-action: manipulation; opacity: .4; }
 body.beruehrung #zurueck { display: block; } body.beruehrung.wartet #zurueck, body.beruehrung.bereit.bild #zurueck { opacity: 1; }
@@ -48,7 +48,7 @@ body.beruehrung .eintrag { padding: 11px 10px; font-size: calc(19px * var(--fs, 
 .infobox .kopf { height: 19px; line-height: 19px; text-align: center; font: bold 12px Arial, sans-serif; color: #fff; background: linear-gradient(#a0bfe6, #7096c8); position: relative; margin-bottom: 40px; } .infobox .kopf img { position: absolute; left: 4px; top: 2px; width: 15px; height: 15px; }
 .infobox p { margin: 0 0 20px 50px; width: 350px; height: 20px; line-height: 20px; text-align: center; background: #f4f4f4; white-space: pre; }
 .meldung.dateien label, .meldung.dateien .liste, .meldung.dateien .hinweis { grid-column: 1 / 3; }
-.meldung.dateien { width: 460px; } .meldung.dateien .liste { background: #fff; border: 2px inset #ccc; height: 230px; overflow-y: auto; touch-action: pan-y; font-weight: normal; }
+.meldung.dateien { width: 460px; } .meldung.dateien .liste { background: #fff; border: 2px inset #ccc; height: 230px; overflow-y: auto; touch-action: pan-x pan-y; font-weight: normal; }
 .eintrag { display: flex; justify-content: space-between; padding: 5px 8px; } .eintrag small { color: #555; font-size: calc(13px * var(--fs, 1)); } .eintrag.an { background: #000080; color: #fff; } .eintrag.an small { color: #ddd; }
 .meldung.dateien input { font: calc(16px * var(--fs, 1)) Tahoma, Arial, sans-serif; width: 290px; margin-left: 10px; padding: 3px 6px; user-select: text; -webkit-user-select: text; } .meldung.dateien .hinweis { min-height: 20px; color: #a00000; font-weight: normal; }
 .eingabe { position: absolute; margin-top: 38px; padding: 0; border: 0; outline: 1px dashed #666; background: #fff; caret-color: #000; user-select: text; -webkit-user-select: text; z-index: 20; }
@@ -56,8 +56,8 @@ body.beruehrung .eintrag { padding: 11px 10px; font-size: calc(19px * var(--fs, 
 #ende { display: none; position: absolute; inset: 0; background: #000; color: #fff; z-index: 60; align-items: center; justify-content: center; font: 26px Arial, sans-serif; } #ende button { display: block; margin: 20px auto 0; font: 20px Arial, sans-serif; padding: 8px 20px; }
 #lade { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; color: #fff; font: 22px Arial, sans-serif; }
 .blatt { background: #fffef6; color: #111; width: 1120px; height: 760px; border: 2px solid #333; box-shadow: 4px 4px 14px rgba(0,0,0,.5); display: flex; flex-direction: column; }
-.blatt h2 { margin: 0; padding: 12px 22px; background: #000080; color: #fff; font: bold calc(22px * var(--fs, 1)) Arial, sans-serif; } .blatt .text { flex: 1; overflow: auto; padding: 10px 26px; font: calc(18px * var(--fs, 1))/1.45 Arial, sans-serif; touch-action: pan-y; user-select: text; -webkit-user-select: text; } .blatt .text h3 { margin: 14px 0 4px; } .blatt .text ul { margin: 0 0 10px; padding-left: 0; list-style: none; } .blatt .text li::before { content: "– "; }
-.blatt iframe { touch-action: pan-y; flex: 1; border: 0; width: 100%; background: #fff; } .blatt .fuss { padding: 10px; text-align: center; background: #ddd; } .blatt button { font: bold calc(18px * var(--fs, 1)) Arial, sans-serif; padding: 6px 26px; }
+.blatt h2 { margin: 0; padding: 12px 22px; background: #000080; color: #fff; font: bold calc(22px * var(--fs, 1)) Arial, sans-serif; } .blatt .text { flex: 1; overflow: auto; padding: 10px 26px; font: calc(18px * var(--fs, 1))/1.45 Arial, sans-serif; touch-action: pan-x pan-y; user-select: text; -webkit-user-select: text; } .blatt .text h3 { margin: 14px 0 4px; } .blatt .text ul { margin: 0 0 10px; padding-left: 0; list-style: none; } .blatt .text li::before { content: "– "; }
+.blatt iframe { touch-action: pan-x pan-y; flex: 1; border: 0; width: 100%; background: #fff; } .blatt .fuss { padding: 10px; text-align: center; background: #ddd; } .blatt button { font: bold calc(18px * var(--fs, 1)) Arial, sans-serif; padding: 6px 26px; }
 
 .meldung.ansicht { width: 620px; } .meldung.ansicht p { grid-column: 1 / 3; margin: 0; font-weight: normal; } .meldung.ansicht .wahlreihe { grid-column: 1 / 3; display: flex; gap: 10px; } .meldung.ansicht .wahlreihe button { flex: 1; } .meldung.ansicht .wahlreihe button.an { background: #000080; color: #fff; }
 /* Variante Realistisch: Transferliste, Gegnerkader, Saisonmeldungen (Vollbild) */
@@ -66,7 +66,7 @@ body.beruehrung .eintrag { padding: 11px 10px; font-size: calc(19px * var(--fs, 
 .meldung.markt .kopf { margin: 0; display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; padding: 8px 12px; }
 .markt .reiter { display: flex; gap: 4px; padding: 0 8px; } .markt .reiter button { flex: 1; min-width: 0; padding: 8px 2px; font-size: calc(15px * var(--fs, 1)); } .markt .reiter button.an { background: #000080; color: #fff; }
 .markt .hinweis { padding: 0 12px; font-weight: normal; min-height: 0; }
-.markt .liste { flex: 1; min-height: 0; overflow-y: auto; background: #fff; margin: 0 8px; border: 2px inset #ccc; touch-action: pan-y; font-weight: normal; }
+.markt .liste { flex: 1; min-height: 0; overflow-y: auto; background: #fff; margin: 0 8px; border: 2px inset #ccc; touch-action: pan-x pan-y; font-weight: normal; }
 .markt .liste p { margin: 8px 12px; line-height: 1.35; }
 .markt .zeile { display: grid; grid-template-columns: 1fr 3em 3.6em 10.5em; gap: 4px; padding: 9px 8px; border-bottom: 1px solid #ddd; cursor: pointer; white-space: nowrap; }
 .markt .zeile span { overflow: hidden; text-overflow: ellipsis; } .markt .zeile span:nth-child(2), .markt .zeile span:nth-child(3) { text-align: center; } .markt .zeile span:nth-child(4) { text-align: right; }
@@ -138,3 +138,7 @@ body.einhand #rahmen { margin-top: env(safe-area-inset-top); }
 .zwl i { display: inline-block; min-width: 92px; font-style: normal; color: #555; } .zwl span { display: inline-block; margin: 2px 4px 2px 0; padding: 1px 8px; background: #cfeec6; border-radius: 6px; font-weight: bold; }
 .zwb .knoepfe button { margin: 4px; min-height: 36px; font-size: 14px; }
 #zwknopf { display: none; position: fixed; right: max(8px, env(safe-area-inset-right)); bottom: max(8px, env(safe-area-inset-bottom)); z-index: 55; font: bold 16px Arial, sans-serif; min-height: 48px; padding: 6px 14px; background: #ffe36e; border: 2px solid #333; border-radius: 12px; color: #111; }
+/* Zoom mit zwei Fingern (zoom.js) */
+.vollfenster.gezoomt { overflow: auto; justify-content: flex-start; align-items: flex-start; touch-action: pan-x pan-y; }
+#einhandtafel > * { zoom: var(--tz, 1); }
+body.fenster #weiterknopf { display: none !important; }
