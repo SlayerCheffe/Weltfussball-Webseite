@@ -168,3 +168,10 @@ body.einhand.ohnebild #einhandtafel { padding-top: max(8px, env(safe-area-inset-
 
 /* Ein-Hand: die letzten Knoepfe lassen sich ueber den Knopf unten rechts schieben */
 #einhandtafel { padding-bottom: 96px; }
+
+/* Ein-Hand: Stadion, Kredit, Bandenwerbung */
+.seite .wert { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; padding: 7px 6px; font-size: 16px; border-bottom: 1px solid #999; } .seite .wert b { text-align: right; }
+.seite .wahl { display: block; width: 100%; min-height: 54px; margin: 8px 0 0; padding: 6px 10px; font: bold 17px Arial, sans-serif; white-space: normal; }
+.seite .wahl.gross { min-height: 66px; font-size: 20px; }
+.seite .wahl.an { background: #000080; color: #fff; }
+.seite .wahl:disabled { opacity: .45; }

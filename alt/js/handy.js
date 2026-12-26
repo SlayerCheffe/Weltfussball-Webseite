@@ -123,6 +123,77 @@ function marktZeigen() {
   b.append(kopf, HE('div', 'hinweis', 'Kapital ' + rEuro(g.Kapital[m])), liste); marktFenster.append(b); document.body.append(marktFenster); liste.scrollTop = rollePos;
 }
 
+// ---------- Stadion, Kredit, Bandenwerbung im Ein-Hand-Modus ----------
+// Die grossen Knoepfe klicken dieselben Stellen wie im Originalbild an, damit alle Regeln und Rueckfragen gleich bleiben.
+let seite = null, seiteFenster = null, seiteStand = '';
+function seiteZu() { if (seiteFenster) { seiteFenster.remove(); seiteFenster = null; seiteStand = ''; } }
+function seiteKlick(x, y, k = 1) { if (!maus.warter) return false; seiteZu(); mausDruck(x, y, k); setTimeout(() => { maus.k = 0; }, 30); return true; }
+const zahl = n => Math.round(n).toLocaleString('de-DE');
+const SEITEN = {
+  stadion: {
+    titel: 'Stadion umbauen',
+    stand: () => [g.Stadion[g.LigaVon[g.AktSpieler]][g.NrVon[g.AktSpieler]], g.Kapital[g.AktSpieler], g.v13a0, g.v13f0, g.v140c],
+    bauen(liste, zeile, knopf) {
+      const gross = g.Stadion[g.LigaVon[g.AktSpieler]][g.NrVon[g.AktSpieler]], art = g.v13a0;
+      zeile('Stadiongröße', zahl(gross) + ' Zuschauer'); zeile('Kapital', rEuro(g.Kapital[g.AktSpieler])); zeile('Höchstens', '220.000 Zuschauer');
+      knopf(`Vergrößern (je 1.000: ${rEuro(g.v1480)})`, art === 1 ? 'an' : '', gross < 220000, () => seiteKlick(1095, 275));
+      knopf('Verkleinern (je 1.000: ' + rEuro(100000) + ')', art === 2 ? 'an' : '', true, () => seiteKlick(1095, 420));
+      zeile(art === 2 ? 'Verkleinern um' : 'Vergrößern um', zahl(g.v13f0) + ' Zuschauer'); zeile('Kosten', rEuro(g.v140c));
+      knopf('+ 1.000 Zuschauer', 'gross', art === 1 || art === 2, () => seiteKlick(600, 450));
+      knopf(art === 2 ? 'Jetzt verkleinern' : 'Jetzt bauen', 'vor', g.v13f0 > 0, () => seiteKlick(700, 450, 2));
+      if (g.v13f0 > 0) knopf('Menge auf 0 setzen', '', true, () => seiteKlick(1095, art === 2 ? 420 : 275));
+    },
+    async schliessen() {   // erst die Menge zuruecksetzen, sonst fragt das Spiel nach dem Bauen
+      if (g.v13f0 > 0) { if (!seiteKlick(1095, g.v13a0 === 2 ? 420 : 275)) return; for (let i = 0; i < 200 && !maus.warter; i++) await new Promise(f => setTimeout(f, 30)); }
+      seiteKlick(700, 450, 2);
+    },
+  },
+  kredit: {
+    titel: 'Sparkasse',
+    stand: () => [g.Kapital[g.AktSpieler], g.Schulden[g.AktSpieler], g.v1438],
+    bauen(liste, zeile, knopf) {
+      const m = g.AktSpieler;
+      zeile('Kapital', rEuro(g.Kapital[m])); zeile('Schulden', rEuro(g.Schulden[m])); zeile('Kredit-Höhe', rEuro(g.v1438));
+      knopf('Maximaler Kredit', 'gross', g.v1438 - g.Schulden[m] >= 1, () => seiteKlick(320, 400));
+      knopf('Maximal tilgen', 'gross', g.Schulden[m] >= 1 && g.Kapital[m] >= 1, () => seiteKlick(320, 480));
+      knopf('Umschulden', 'gross', g.Kapital[m] < 0, () => seiteKlick(320, 560));
+      knopf('Cheat 100.000.000 €', '', true, () => seiteKlick(270, 70));
+      if (g.Schulden[m] >= g.v1438) zeile('Hinweis', 'Mit den Schulden würdest Du keine Lizenz erhalten!');
+    },
+    schliessen: () => seiteKlick(700, 450, 2),
+  },
+  banden: {
+    titel: 'Bandenwerbung',
+    stand: () => [g.Kapital[g.AktSpieler], g.A1b20[g.AktSpieler], g.A1b00.slice(1, 21).join('')],
+    bauen(liste, zeile, knopf) {
+      zeile('Kapital', rEuro(g.Kapital[g.AktSpieler])); zeile('Angenommen', g.A1b20[g.AktSpieler] + ' von 3');
+      for (let i = 1; i <= 20; i++) {
+        const frei = g.A1b00[i] === 0, x = i <= 10 ? 400 : 1000, y = 271 + 36 * ((i - 1) % 10);
+        knopf(`${g.A1e30$[i].trim()} · ${g.A1b10[i]}.000.000 €${frei ? '' : ' (vergeben)'}`, frei ? '' : 'weg', frei, () => seiteKlick(x, y));
+      }
+    },
+    schliessen: () => seiteKlick(700, 450, 2),
+  },
+};
+function seiteZeigen() {
+  const S = SEITEN[seite], stand = [seite, g.AktSpieler, ...S.stand()].join('|');
+  if (seiteFenster && stand === seiteStand) return;
+  const rollePos = seiteFenster ? seiteFenster.querySelector('.liste').scrollTop : 0; seiteZu(); seiteStand = stand;
+  seiteFenster = HE('div', 'vollfenster gross seite'); const b = HE('div', 'meldung markt aufst'); const kopf = HE('div', 'kopf');
+  kopf.append(HE('span', '', S.titel), HK('Schließen', 'vor', () => S.schliessen()));
+  const liste = HE('div', 'liste');
+  const zeile = (name, wert) => { const z = HE('div', 'wert'); z.append(HE('span', '', name), HE('b', '', wert)); liste.append(z); };
+  const knopf = (text, cls, geht, tun) => { const k = HK(text, 'wahl ' + cls, tun); k.disabled = !geht; liste.append(k); };
+  S.bauen(liste, zeile, knopf);
+  b.append(kopf, liste); seiteFenster.append(b); document.body.append(seiteFenster); liste.scrollTop = rollePos;
+}
+const stadionOriginal = M_Stadion;
+M_Stadion = async function () { seite = 'stadion'; try { await stadionOriginal(); } finally { seite = null; seiteZu(); } };
+const kreditOriginal = M_Kredit;
+M_Kredit = async function () { seite = 'kredit'; try { await kreditOriginal(); } finally { seite = null; seiteZu(); } };
+const bandenOriginal = M_BandenWerbung;
+M_BandenWerbung = async function () { seite = g.Spieltag >= 3 && g.A1b20[g.AktSpieler] < 3 ? 'banden' : null; try { await bandenOriginal(); } finally { seite = null; seiteZu(); } };
+
 // Jedes Bild mit "Auf geht's ..." ist ein Startbild (neues Spiel wie geladener Spielstand)
 const startOriginal = P1_1660;
 P1_1660 = async function () { window.WF_STARTBILD = true; return startOriginal(); };
@@ -132,7 +203,7 @@ const neuesOriginal = NEUES_SPIEL;
 NEUES_SPIEL = async function () { if (ANSICHT.einhand) { ANSICHT.einhand = 0; ansichtSetzen(); } return neuesOriginal(); };
 
 // ---------- Menue untereinander ----------
-const WF_STAND = 'Version 1.4 · Stand 27.12. 00:24';
+const WF_STAND = 'Version 1.4 · Stand 27.12. 00:29';
 const tafel = HE('div'); tafel.id = 'einhandtafel'; document.body.append(tafel);
 let tafelOffen = '';
 const schoen = t => /^(\S )+\S$/.test(t.trim().replace(/\s+/g, ' ')) ? t.replace(/(\S) (?=\S)/g, '$1').replace(/\s+/g, ' ').trim() : t.trim();
@@ -165,10 +236,12 @@ function handyTakt() {
   grossKnopf.style.display = HANDY.aufstellung && wartet && !aufstellungFenster && !dialog ? 'block' : 'none';
   if (einhand() && (HANDY.aufstellung || HANDY.verlaengern) && wartet && !HANDY.weg && !dialog) aufstellungZeigen();
   if (einhand() && HANDY.markt && wartet && !dialog) marktZeigen(); else if (marktFenster && (dialog || !einhand())) marktZu();
+  if (einhand() && seite && wartet && !dialog && !andere) seiteZeigen(); else if (seiteFenster && !einhand()) seiteZu();
+  if (seiteFenster) seiteFenster.style.visibility = dialog || andere ? 'hidden' : '';
   if (typeof rBlattZu === 'function' && !einhand() && !dialog) rBlattZu();
   if (HANDY.realMarkt && einhand() && wartet && !dialog) { mausDruck(0, 0, 3); setTimeout(() => { maus.k = 0; }, 30); }
   if (aufstellungFenster) aufstellungFenster.style.visibility = dialog ? 'hidden' : '';
-  const tafelDa = einhand() && !!menueWarter && !dialog && !andere && !aufstellungFenster && !marktFenster;
+  const tafelDa = einhand() && !!menueWarter && !dialog && !andere && !aufstellungFenster && !marktFenster && !seiteFenster;
   if (tafelDa && !gebaut) { tafelBauen(); gebaut = true; }
   if (!tafelDa) gebaut = false;
   b.classList.toggle('fenster', dialog || !!document.querySelector('.vollfenster')); { const r = $('rolle'), s = [r.scrollLeft, r.scrollTop, document.querySelector('#rahmen').offsetWidth].join(); if (s === HANDY.rolle) knopfSetzen(); HANDY.rolle = s; }
