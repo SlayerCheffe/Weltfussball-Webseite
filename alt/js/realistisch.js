@@ -165,6 +165,18 @@ function rSaisonComputer() {                        // Ende der Saison: Wachstum
   }
   for (const v of rComputer()) for (let j = 0; j < 11; j++) if (v.k[j] >= 8 && rR() < .2) rAbgang(v, j, rWert(v.k[j]) * 1.1, 2);
 }
+// Formkurve nach dem Sommerhandel: Vereine haben auch schwache Jahre, und keine Liga wird auf Dauer immer staerker
+const rMittel = l => { const L = rComputer().filter(v => v.liga === l); return L.length ? rSumme(L.map(v => rSumme(v.k))) / L.length : 0; };
+const rBasis = () => { if (!REAL.basis) REAL.basis = [0, 1, 2, 3, 4].map(l => l ? rMittel(l) : 0); };
+function rSchwaecher(v, n) { for (let t = 0; n > 0 && t < 60; t++) { const j = rN(11); if (v.k[j] > 1) { v.k[j]--; n--; } } }
+function rFormkurve() {
+  rBasis();
+  for (const v of rComputer()) if (rR() < (v.liga === 1 && v.platz && v.platz <= 3 ? .3 : .16)) rSchwaecher(v, 4 + rN(5));
+  for (let l = 1; l <= 4; l++) {
+    const L = rComputer().filter(v => v.liga === l); if (!L.length) continue; const ziel = REAL.basis[l] + rN(3) - 1;
+    for (let t = 0; t < 600 && rMittel(l) > ziel; t++) { const a = L[rN(L.length)], b = L[rN(L.length)]; rSchwaecher(rSumme(a.k) >= rSumme(b.k) ? a : b, 1); }
+  }
+}
 // eigene Spieler: Platz und Titel dieser Saison (vor dem Zuruecksetzen)
 function rEigeneLage(m) {
   const li = g.LigaVon[m], nr = g.NrVon[m], pl = g.TabName$[li].indexOf(g.SpielerVerein$[m]);
@@ -283,8 +295,8 @@ const rOrig = { M_Transfermarkt, STARTSTAERKEN, ZUSCHAUER_EINNAHMEN, SAISONENDE,
 M_Transfermarkt = async function () { if (istReal() && g.Wahl >= 1 && g.Wahl <= 4) { await rMarktFenster(g.Wahl - 1); SETMOUSE(500, 60); return; } return rOrig.M_Transfermarkt(); };
 STARTSTAERKEN = async function () {
   await rOrig.STARTSTAERKEN(); if (g.Variante !== 3) { REAL = null; return; }
-  if (g.Saison[1] === 1) { REAL = { rz: RANDOM(2147483647), alter: {}, rente: {}, frei: [], liste: [], ziel: [], v: {} }; rGruenden(); }
-  else { for (let l = 1; l <= 4; l++) for (let i = 1; i <= 16; i++) { const v = REAL.v[g.VereinName$[l][i]]; if (v) { v.liga = l; v.nr = i; } } rAuffrischen(); rHandel(true); }
+  if (g.Saison[1] === 1) { REAL = { rz: RANDOM(2147483647), alter: {}, rente: {}, frei: [], liste: [], ziel: [], v: {} }; rGruenden(); rBasis(); }
+  else { for (let l = 1; l <= 4; l++) for (let i = 1; i <= 16; i++) { const v = REAL.v[g.VereinName$[l][i]]; if (v) { v.liga = l; v.nr = i; } } rAuffrischen(); rHandel(true); rFormkurve(); }
   rEintragen();
 };
 ZUSCHAUER_EINNAHMEN = async function () {
@@ -334,6 +346,20 @@ function realInfo(q, name, s, verkauf) {
     PRINT_AT(23, 11); PRINT('Dein Erlös beim Verkauf    : ', 0); PRINT_USING('###,###,###', rNetto(verkauf)); PRINT('', 1);
   }
 }
+
+// Wer sein Karriereende angekuendigt hat, wird nicht mehr verkauft und bekommt auch kein Angebot
+const rName141 = () => { const v = g.v141c, m = g.AktSpieler; return String(v < 3 ? g.A1db0$[m][v] : v < 11 ? g.A1dc0$[m][v - 3] : v < 17 ? g.A1dd0$[m][v - 10] : g.A1de0$[m][v - 17]).trim(); };
+const rBleibt = () => istReal() && REAL.rente[rName141()];
+const rNein = async () => { await ALERT(1, ` ${rName141()} beendet nach dieser Saison| seine Karriere.| Er kann nicht mehr verkauft werden.`, 1, 'OK'); g.v1354 = 2; };
+const rVerkauf = P9_3DFE, rTausch = P9_2B7A, rAngebotAlt = P5_1630;
+P9_3DFE = async function () { if (rBleibt()) return rNein(); return rVerkauf(); };
+P9_2B7A = async function () { if (rBleibt()) return rNein(); return rTausch(); };
+P5_1630 = async function () {   // die Vereine bieten nur fuer Spieler ab Technik 131: angekuendigte kurz darunter setzen
+  if (!istReal()) return rAngebotAlt();
+  const m = g.AktSpieler, gemerkt = [];
+  for (let q = 1; q < 4; q++) for (const p of rKader(m, q)) { const x = g[R_FELD[q][2]][m][p.i]; if (REAL.rente[p.n] && x[12] > 100) { gemerkt.push([q, p.n, x[12]]); x[12] = 100; } }
+  try { return await rAngebotAlt(); } finally { for (const [q, n, t] of gemerkt) { const p = rKader(m, q).find(y => y.n === n); if (p) g[R_FELD[q][2]][m][p.i][12] = t; } }
+};
 
 EXTRAS.splice(1, 0, ['Kader der Gegner (Realistisch)', nurBereit(async () => { if (istReal()) await rMarktFenster(4); else await ALERT(1, ' Das gibt es nur in der Variante Realistisch.', 1, 'OK'); })]);
 

@@ -15,6 +15,13 @@ button.an { background: #cfeec6; border-color: #2c7a1e; } button.gesperrt { back
 #unten { position: fixed; left: 0; right: 0; bottom: 0; padding: 8px 8px max(10px, env(safe-area-inset-bottom)); background: #dfe6f0; border-top: 1px solid #99a; }
 #unten button { justify-content: center; font-weight: bold; background: #ffe36e; border-color: #333; margin: 0; } #unten button.an { background: #2c7a1e; color: #fff; }
 .hinweis { color: #900; font-weight: bold; }
+.tabs { display: flex; gap: 6px; position: sticky; top: env(safe-area-inset-top); background: #dfe6f0; padding: 6px 0; z-index: 5; } .tabs button { justify-content: center; font-weight: bold; margin: 0; } .tabs button.an { background: #000080; color: #fff; }
+#schirm { display: block; width: calc(100% + 16px); margin: 0 -8px; touch-action: pinch-zoom; }
+#ov { background: #c0c0c0; border: 2px solid #333; border-radius: 10px; padding: 8px; margin: 6px 0; overflow-x: auto; }
+#ov .kopf { display: flex; flex-wrap: wrap; gap: 6px; font-weight: bold; margin-bottom: 6px; } #ov button { min-height: 44px; font-size: 16px; } #ov .knoepfe, #ov .kopf, #ov .reiter { display: flex; flex-wrap: wrap; gap: 6px; } #ov .knoepfe button, #ov .kopf button, #ov .reiter button { width: auto; flex: 1; justify-content: center; }
+#ov .zeilen { white-space: pre-line; font-size: 17px; margin: 6px 0; } #ov .symbol svg { width: 36px; height: 36px; } #ov img { max-width: 40px; }
+#ov .liste > * { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 8px 4px; border-bottom: 1px solid #888; background: #fff; } #ov .liste button { width: auto; margin: 0 0 0 auto; }
+#ov select { font-size: 17px; padding: 8px; margin: 4px 0; } #ov input { font-size: 18px; padding: 8px; width: 100%; box-sizing: border-box; } #ov table { width: 100%; border-collapse: collapse; background: #fff; } #ov td, #ov th { padding: 8px 4px; border-bottom: 1px solid #aaa; text-align: left; }
 </style>
 </head>
 <body>
@@ -24,7 +31,7 @@ button.an { background: #cfeec6; border-color: #2c7a1e; } button.gesperrt { back
 'use strict';
 const code = location.hash.slice(1).toUpperCase().replace(/[^A-Z0-9]/g, '');
 const ich = 'p' + WFRelais.id();
-let m = 0, stand = null, zeit = 0, nr = 0, offen = [], weg = null;
+let m = 0, stand = null, zeit = 0, nr = 0, offen = [], weg = null, seite = 'auf', schirm = null, auf = '';
 try { m = +sessionStorage.getItem('wf-m-' + code) || 0; } catch (e) { /* ohne Speicher */ }
 const E = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text !== undefined) e.textContent = text; return e; };
 const K = (cls, tun) => { const k = E('button', cls); k.type = 'button'; k.onclick = tun; return k; };
@@ -35,11 +42,18 @@ function zeichne() {
   const alt = document.getElementById('unten'); if (alt) alt.remove();
   if (code.length !== 6) { s.append(E('h1', '', 'Weltfussball'), E('p', '', 'Bitte den QR-Code auf dem Fernseher mit der Kamera scannen.')); return; }
   if (!stand) { s.append(E('h1', '', 'Weltfussball'), E('p', '', 'Suche den Fernseher / PC … Raumcode ' + code)); return; }
-  if (!m) { s.append(E('h1', '', 'Wer bist du?')); stand.m.forEach((x, i) => { const k = K('', () => { m = i + 1; try { sessionStorage.setItem('wf-m-' + code, m); } catch (e) { /* egal */ } sende({ y: 'hallo' }); zeichne(); }); k.append(E('span', '', `${x.name} (${x.verein})`)); s.append(k); }); return; }
+  if (!m) { s.append(E('h1', '', 'Wer bist du?')); if (!stand.m) { s.append(E('p', '', 'Bitte warten, bis am Fernseher das Spiel zu zweit läuft.')); return; } stand.m.forEach((x, i) => { const k = K('', () => { m = i + 1; try { sessionStorage.setItem('wf-m-' + code, m); } catch (e) { /* egal */ } sende({ y: 'hallo', bn: schirm ? schirm.bn : 0 }); zeichne(); }); k.append(E('span', '', `${x.name} (${x.verein})`)); s.append(k); }); return; }
+  const tabs = E('div', 'tabs'), meins = stand.chef === ich, andere = stand.chef && !meins;
+  const zeigAlles = seite === 'alles' || !stand.m || (stand.laeuft && !stand.ruhig);
+  const t1 = K(zeigAlles ? '' : 'an', () => { seite = 'auf'; befehl({ art: 'steuern', an: false }); zeichne(); }); t1.textContent = 'Aufstellung';
+  const t2 = K(zeigAlles ? 'an' : '', () => { seite = 'alles'; befehl({ art: 'steuern', an: true }); zeichne(); }); t2.textContent = 'Alles andere';
+  tabs.append(t1, t2); s.append(tabs);
+  if (andere) s.append(E('p', 'hinweis', 'Dein Mitspieler steuert gerade.'));
+  if (Date.now() - zeit > 9000) s.append(E('p', 'hinweis', 'Keine Verbindung zum Fernseher / PC …'));
+  if (zeigAlles) { zeichneSchirm(s, andere); scrollTo(0, y); return; }
   const x = stand.m[m - 1];
   s.append(E('h1', '', `${x.name} · ${x.verein}`), E('p', '', `${stand.tag}. Spieltag · Abwehr ${x.abwehr} · Sturm ${x.sturm} · ${x.n} aufgestellt`));
-  if (Date.now() - zeit > 9000) s.append(E('p', 'hinweis', 'Keine Verbindung zum Fernseher / PC …'));
-  else if (!stand.frei) s.append(E('p', 'hinweis', 'Bitte warten, am Fernseher läuft gerade etwas.'));
+  if (!stand.frei && !andere) s.append(E('p', 'hinweis', 'Bitte warten, am Fernseher läuft gerade etwas.'));
   const r = E('div', 'reihe'); const a = K('', () => befehl({ art: 'taktik' })); a.textContent = 'Taktik: ' + x.taktik; const b = K('', () => befehl({ art: 'spielweise' })); b.textContent = x.spielweise || 'Technisch'; r.append(a, b); s.append(r);
   ['Torhüter', 'Abwehr', 'Mittelfeld', 'Sturm'].forEach((titel, t) => {
     s.append(E('h2', '', titel));
@@ -53,14 +67,41 @@ function zeichne() {
   const u = E('div'); u.id = 'unten'; const f = K(x.fertig ? 'an' : '', () => befehl({ art: 'fertig', an: !x.fertig })); f.textContent = x.fertig ? '✔ Fertig – warte auf den anderen (antippen: ändern)' : 'Fertig'; u.append(f); document.body.append(u);
   scrollTo(0, y);
 }
+// Alles andere: Bild vom Fernseher, Menue, Fenster und Eingaben
+function zeichneSchirm(s, gesperrt) {
+  const b = schirm; if (!b) { s.append(E('p', '', 'Bild wird geladen …')); return; }
+  const tun = o => { if (!gesperrt) befehl(o); };
+  if (b.html !== null) {
+    const o = E('div'); o.id = 'ov'; o.innerHTML = b.html;
+    o.addEventListener('click', e => { const z = e.target.closest('[data-z]'); if (z && z.tagName !== 'INPUT' && !e.target.closest('select')) tun({ art: 'klick', i: +z.dataset.z, ovn: b.ovn }); });
+    o.addEventListener('change', e => { const z = e.target.closest('input[data-z], select[data-z]'); if (z) tun({ art: 'wert', i: +z.dataset.z, ovn: b.ovn, w: z.value }); });
+    s.append(o);
+  }
+  if (b.eingabe) { const i = E('input'); i.type = 'text'; i.maxLength = b.eingabe.max; i.value = b.eingabe.wert.trim(); i.style.cssText = 'width:100%;font-size:20px;padding:10px;box-sizing:border-box;margin-bottom:6px'; const ok = K('', () => tun({ art: 'eingabe', w: i.value })); ok.textContent = 'OK – Eingabe übernehmen'; s.append(i, ok); }
+  const img = E('img'); img.id = 'schirm'; img.src = b.bild; img.alt = 'Spielbild';
+  let lang = null, war = false, sx = 0, sy = 0;
+  const punkt = e => { const r = img.getBoundingClientRect(); return { x: Math.round((e.clientX - r.left) * b.mass[0] / r.width), y: Math.round((e.clientY - r.top) * b.mass[1] / r.height) }; };
+  img.addEventListener('pointerdown', e => { sx = e.clientX; sy = e.clientY; war = false; const p = punkt(e); lang = setTimeout(() => { war = true; tun(Object.assign({ art: 'tipp', k: 2 }, p)); }, 550); });
+  img.addEventListener('pointerup', e => { clearTimeout(lang); if (!war && Math.hypot(e.clientX - sx, e.clientY - sy) < 12) tun(Object.assign({ art: 'tipp', k: 1 }, punkt(e))); });
+  img.addEventListener('pointercancel', () => clearTimeout(lang)); img.addEventListener('contextmenu', e => e.preventDefault());
+  s.append(img);
+  const r = E('div', 'reihe'); r.style.marginTop = '6px'; const z = K('', () => tun({ art: 'zurueck' })); z.textContent = '↩ Weiter / Zurück'; r.append(z);
+  if (b.eile) { const a1 = K('', () => tun({ art: 'eile' })); a1.textContent = '⏩ Schneller'; const a2 = K('', () => tun({ art: 'eile', ende: true })); a2.textContent = '⏭ Zum Ende'; r.append(a1, a2); }
+  s.append(r);
+  for (const [titel, liste] of b.menue || []) {
+    const h = K('', () => { auf = auf === titel ? '' : titel; zeichne(); }); h.textContent = (auf === titel ? '▾ ' : '▸ ') + titel; h.style.fontWeight = 'bold'; s.append(h);
+    if (auf === titel) for (const [nrM, text] of liste) { const k = K('', () => { auf = ''; tun(titel === 'EXTRAS' ? { art: 'extra', t: nrM } : { art: 'menue', mp: nrM }); }); k.textContent = text; k.style.paddingLeft = '28px'; s.append(k); }
+  }
+}
 (async () => {
   zeichne(); if (code.length !== 6) return;
   weg = await WFRelais.weg(code, ich, p => {
+    if (p && p.y === 'b') { if (!schirm || p.bn > schirm.bn) { schirm = p; const a = document.activeElement; if (!a || (a.tagName !== 'INPUT' && a.tagName !== 'SELECT')) zeichne(); } return; }
     if (!p || p.y !== 's') return;
     offen = offen.filter(b => b.nr > p.quittung); zeit = Date.now();
-    const neu = JSON.stringify(p.m) + p.frei + p.tag, war = stand && JSON.stringify(stand.m) + stand.frei + stand.tag; stand = p; if (neu !== war) zeichne();
-  }, () => sende({ y: 'hallo' }));
-  setInterval(() => { weg.wecken(); sende({ y: 'hallo' }); for (const b of offen) sende(b); if (stand && Date.now() - zeit > 9000) zeichne(); }, 2500);
+    const s1 = q => JSON.stringify(q.m) + q.frei + q.ruhig + q.laeuft + q.chef + q.tag, neu = s1(p), war = stand && s1(stand); stand = p; if (neu !== war) zeichne();
+  }, () => sende({ y: 'hallo', bn: schirm ? schirm.bn : 0 }));
+  setInterval(() => { weg.wecken(); sende({ y: 'hallo', bn: schirm ? schirm.bn : 0 }); for (const b of offen) sende(b); if (stand && Date.now() - zeit > 9000) zeichne(); }, 2500);
 })();
 </script>
 </body>
