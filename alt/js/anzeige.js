@@ -68,7 +68,7 @@ async function LOADBMP(p) {
   const r = { img, b, h, foto: !!o }; if (!o) bildCache[key] = r; return r;
 }
 function PUT(x, y, h) {
-  if (!h) return; if (!h.cv) window.WF_STARTBILD = /gehtlos/i.test(h.pfad || (h.img && h.img.src) || ''); else if (h.b > 600) window.WF_STARTBILD = !!h.sb; if (T.fotos && h.foto) T.fotos.push([x, y, h.b, h.h]); const c = Anz.x; if (h.cv) { c.drawImage(h.cv, x, y, h.b, h.h); return; } if (!h.img) return;
+  if (!h) return; if (h.b > 600) window.WF_STARTBILD = h.cv ? !!h.sb : /gehtlos|titel/i.test(h.pfad || (h.img && h.img.src) || ''); if (T.fotos && h.foto) T.fotos.push([x, y, h.b, h.h]); const c = Anz.x; if (h.cv) { c.drawImage(h.cv, x, y, h.b, h.h); return; } if (!h.img) return;
   const iw = h.img.naturalWidth, ih = h.img.naturalHeight, k = Math.max(h.b / iw, h.h / ih), sw = h.b / k, sh = h.h / k; // fuellend zuschneiden, falls das Bild andere Masse hat
   c.imageSmoothingEnabled = Anz.S !== 1 || k !== 1; c.drawImage(h.img, (iw - sw) / 2, (ih - sh) / 2, sw, sh, x, y, h.b, h.h); c.imageSmoothingEnabled = true;
 }
@@ -237,6 +237,7 @@ function QUIT() { if (window.WF_ORDNER && window.WF_ORDNER.beenden) window.WF_OR
 // PC und hochkant: Buehne ganz sichtbar. Tablet und Handy quer: volle Breite, wenn noetig scrollen. Dazu der gewaehlte Zoom.
 const ANSICHT = { schrift: 1, zoom: 1, einhand: 0 };
 try { Object.assign(ANSICHT, JSON.parse(localStorage.getItem('wf-ansicht') || '{}')); } catch (e) { /* ohne Speicher */ }
+ANSICHT.einhand = 0;   // Ein-Hand ist beim Start immer aus
 function ansichtSetzen() { document.documentElement.style.setProperty('--fs', ANSICHT.schrift); try { localStorage.setItem('wf-ansicht', JSON.stringify(ANSICHT)); } catch (e) { /* ohne Speicher */ } einpassen(); }
 function einpassen() {
   const b = $('buehne'), r = $('rolle'), finger = document.body.classList.contains('beruehrung');

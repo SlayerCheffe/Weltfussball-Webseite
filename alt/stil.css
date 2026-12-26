@@ -165,3 +165,6 @@ body.einhand.ohnetitel .eingabe, body.einhand.ohnetitel .eingabeok, body.einhand
 /* Ein-Hand: kein Startbild, das Menue fuellt den Bildschirm */
 body.einhand.ohnebild #rahmen { visibility: hidden; }
 body.einhand.ohnebild #einhandtafel { padding-top: max(8px, env(safe-area-inset-top)); }
+
+/* Ein-Hand: die letzten Knoepfe lassen sich ueber den Knopf unten rechts schieben */
+#einhandtafel { padding-bottom: 96px; }

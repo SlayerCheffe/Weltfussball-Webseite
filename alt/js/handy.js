@@ -57,7 +57,7 @@ function aufstellungFuellen(b) {
       const x = g[feld][m][i]; if (x[1] < 1) continue;
       const zustand = x[2] === 1 ? 'an' : x[7] >= 1 ? 'gesperrt' : x[3] === 0 ? 'ohne' : '';
       const k = HK('', 'spieler ' + zustand, async () => { await spielerAntippen(feld, i); aufstellungFuellen(b); });
-      const kraft = feld === 'Torhueter' ? '' : `Kraft ${x[13]}`;
+      const kraft = feld === 'Torhueter' ? '' : `Kraft ${x[13]} · Technik ${x[12]}`;
       k.append(HE('i', '', x[2] === 1 ? '✔' : ''), HE('span', 'name', g[namen][m][i].trim()), HE('small', '', zustand === 'gesperrt' ? 'gesperrt' : zustand === 'ohne' ? 'ohne Vertrag' : kraft), HE('b', '', String(x[1])));
       liste.append(k);
     }
@@ -103,8 +103,12 @@ function marktZeigen() {
   b.append(kopf, HE('div', 'hinweis', 'Kapital ' + rEuro(g.Kapital[m])), liste); marktFenster.append(b); document.body.append(marktFenster); liste.scrollTop = rollePos;
 }
 
+// Jedes Bild mit "Auf geht's ..." ist ein Startbild (neues Spiel wie geladener Spielstand)
+const startOriginal = P1_1660;
+P1_1660 = async function () { window.WF_STARTBILD = true; return startOriginal(); };
+
 // ---------- Menue untereinander ----------
-const WF_STAND = 'Version 1.4 · Stand 27.12. 00:02';
+const WF_STAND = 'Version 1.4 · Stand 27.12. 00:18';
 const tafel = HE('div'); tafel.id = 'einhandtafel'; document.body.append(tafel);
 let tafelOffen = '';
 const schoen = t => /^(\S )+\S$/.test(t.trim().replace(/\s+/g, ' ')) ? t.replace(/(\S) (?=\S)/g, '$1').replace(/\s+/g, ' ').trim() : t.trim();
