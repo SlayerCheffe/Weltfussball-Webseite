@@ -4,7 +4,7 @@
 
 const HANDY = { aufstellung: false, markt: false, gegner: null, offen: false, weg: false, gezeigt: false };
 const hochkant = () => innerHeight > innerWidth;
-const einhand = () => !!ANSICHT.einhand && hochkant();
+const einhand = () => !!ANSICHT.einhand && hochkant() && !OL.laeuft;
 const HE = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text !== undefined) e.textContent = text; return e; };
 const HK = (text, cls, tun) => { const k = HE('button', cls, text); k.type = 'button'; k.onclick = tun; return k; };
 
@@ -203,7 +203,7 @@ const neuesOriginal = NEUES_SPIEL;
 NEUES_SPIEL = async function () { if (ANSICHT.einhand) { ANSICHT.einhand = 0; ansichtSetzen(); } return neuesOriginal(); };
 
 // ---------- Menue untereinander ----------
-const WF_STAND = 'Version 1.4 · Stand 27.12. 00:29';
+const WF_STAND = 'Version 1.5 · Stand 27.12. 00:39';
 const tafel = HE('div'); tafel.id = 'einhandtafel'; document.body.append(tafel);
 let tafelOffen = '';
 const schoen = t => /^(\S )+\S$/.test(t.trim().replace(/\s+/g, ' ')) ? t.replace(/(\S) (?=\S)/g, '$1').replace(/\s+/g, ' ').trim() : t.trim();
@@ -241,7 +241,7 @@ function handyTakt() {
   if (typeof rBlattZu === 'function' && !einhand() && !dialog) rBlattZu();
   if (HANDY.realMarkt && einhand() && wartet && !dialog) { mausDruck(0, 0, 3); setTimeout(() => { maus.k = 0; }, 30); }
   if (aufstellungFenster) aufstellungFenster.style.visibility = dialog ? 'hidden' : '';
-  const tafelDa = einhand() && !!menueWarter && !dialog && !andere && !aufstellungFenster && !marktFenster && !seiteFenster;
+  const tafelDa = einhand() && !OL.replay && !document.querySelector('.online') && !!menueWarter && !dialog && !andere && !aufstellungFenster && !marktFenster && !seiteFenster;
   if (tafelDa && !gebaut) { tafelBauen(); gebaut = true; }
   if (!tafelDa) gebaut = false;
   b.classList.toggle('fenster', dialog || !!document.querySelector('.vollfenster')); { const r = $('rolle'), s = [r.scrollLeft, r.scrollTop, document.querySelector('#rahmen').offsetWidth].join(); if (s === HANDY.rolle) knopfSetzen(); HANDY.rolle = s; }

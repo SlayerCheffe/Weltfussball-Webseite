@@ -272,12 +272,13 @@ async function rAngebot(c, j) {
   if (!f) {
     if (await ALERT(2, ` Ein Angebot an ${v}| für ${c.nm[j]} (${c.a[j]} Jahre, Stärke ${s}) ?`, 1, 'Anfragen|Zurück') !== 1) return;
     const zwei = [...c.k].sort((a, b) => b - a)[1], nein = c.geld < 0 ? .1 : rTitel(c) ? .9 : s >= zwei ? .6 : .25;
-    if (rR() < nein) { c.nein.push(j); await rMeldung(` ${v}:| |„Nein, ich behalte den Spieler.“`, 'Schade', 3); return; }
+    if (rR() < nein) { c.nein.push(j); olMelde({ e: 'nein', n: c.n, j }); await rMeldung(` ${v}:| |„Nein, ich behalte den Spieler.“`, 'Schade', 3); return; }
     f = c.ja[j] = s >= zwei ? 1.5 : 1.2;
   }
   const preis = Math.round(rPreis(s, c.a[j]) * f), p = { n: c.nm[j], s, a: c.a[j], nat: CHR$(75) };
   const jahre = await rKaufen(q, p, preis); if (!jahre) return;
-  rBezahlen(preis); rAufnehmen(g.AktSpieler, q, p, jahre); c.geld += rNetto(preis); c.ein += rNetto(preis); c.verk++; c.ja = []; rAbgang(c, j, 0, 3, 1); rEintragen();
+  if (!await olNimm(`c|${c.n}|${p.n}`)) { await rMeldung(` ${p.n} wurde gerade| vom Mitspieler gekauft.`); return; }
+  rBezahlen(preis); rAufnehmen(g.AktSpieler, q, p, jahre); c.geld += rNetto(preis); c.ein += rNetto(preis); c.verk++; c.ja = []; rAbgang(c, j, 0, 3, 1); rEintragen(); olMelde({ e: 'klub', n: c.n, j, k: c.k[j], a: c.a[j], nm: c.nm[j], r: c.r[j], geld: rNetto(preis) });
   await rMeldung(` ${p.n} spielt jetzt für dich.`);
 }
 async function rMarktFenster(reiter) {
@@ -297,7 +298,7 @@ async function rMarkt(q) {
   rSeite = 0;
   for (;;) {
     if (einhand()) { if (await rMarktFenster(q) === 'quer') { q = rReiter; continue; } return; }
-    const w = await rMarktBild(q); if (w === 'gegner') { if (await rMarktFenster(4) === 'quer') q = rReiter; if (menueWunsch !== null) return; } else if (w !== 'neu') return;
+    const w = await rMarktBild(q); if (w === 'gegner' && OL.laeuft) await rMeldung(' Die Gegner kannst du dir| nach dem Spieltag ansehen.'); else if (w === 'gegner') { if (await rMarktFenster(4) === 'quer') q = rReiter; if (menueWunsch !== null) return; } else if (w !== 'neu') return;
   }
 }
 async function rMarktBild(q) {
@@ -329,7 +330,9 @@ async function rMarktBild(q) {
   }
 }
 const rDarf = (q, preis) => g[R_FELD[q][0]][g.AktSpieler] < R_FELD[q][5] && preis <= g.Kapital[g.AktSpieler];
-async function rHolen(q, p, preis, jahre) { rBezahlen(preis); rAufnehmen(g.AktSpieler, q, p, jahre); REAL.liste[q].splice(REAL.liste[q].indexOf(p), 1); }
+async function rHolen(q, p, preis, jahre) {
+  if (!await olNimm(`r|${q}|${p.n}`)) { await rMeldung(` ${p.n} wurde gerade| vom Mitspieler gekauft.`); return; }
+  rBezahlen(preis); rAufnehmen(g.AktSpieler, q, p, jahre); REAL.liste[q].splice(REAL.liste[q].indexOf(p), 1); }
 async function rVertragBild(q, p, preis) {      // Vertragsfenster des Originals, dazu das Alter
   await P10_763E(); COLOR(g.FarbeDunkelrot);
   const z = (y, a, b) => { PRINT_AT(19, y); PRINT(a.padEnd(18) + ': ' + b, 1); };
@@ -359,10 +362,11 @@ SAISONENDE = async function () {
   for (let m = 1; m <= g.Spielerzahl; m++) { const l = rEigeneLage(m); l.technik = {}; for (let q = 1; q < 4; q++) for (const p of rKader(m, q)) l.technik[p.n] = g[R_FELD[q][2]][m][p.i][12]; lagen[m] = l; }
   rSaisonComputer(); await rOrig.SAISONENDE();
   const alt = g.AktSpieler;
-  for (let m = 1; m <= g.Spielerzahl; m++) { const t = rEigeneSaison(m, lagen[m]); if (t.length) await rListe(`Neue Saison – ${g.ManagerName$[m].trim()}`, t); }
+  for (let m = 1; m <= g.Spielerzahl; m++) { g.AktSpieler = m; const t = rEigeneSaison(m, lagen[m]); if (t.length) await rListe(`Neue Saison – ${g.ManagerName$[m].trim()}`, t); }
   g.AktSpieler = alt; await MANNSCHAFTSSTAERKE();
 };
-const rListe = (titel, zeilen) => rUeber(zu => { const b = rEl('div', 'meldung markt'); const li = rEl('div', 'liste'); for (const t of zeilen) li.appendChild(rEl('p', '', t)); const kn = rEl('div', 'knoepfe'), k = rEl('button', 'vor', 'OK'); k.onclick = () => zu(0); kn.appendChild(k); b.append(rEl('div', 'kopf', titel), li, kn); return b; });
+const rListe = (titel, zeilen) => OL.laeuft ? olListe(titel, zeilen) : rListeHier(titel, zeilen);
+const rListeHier = (titel, zeilen) => rUeber(zu => { const b = rEl('div', 'meldung markt'); const li = rEl('div', 'liste'); for (const t of zeilen) li.appendChild(rEl('p', '', t)); const kn = rEl('div', 'knoepfe'), k = rEl('button', 'vor', 'OK'); k.onclick = () => zu(0); kn.appendChild(k); b.append(rEl('div', 'kopf', titel), li, kn); return b; });
 M_ZielDesSpiels = async function () {
   if (!istReal()) return rOrig.M_ZielDesSpiels();
   await rListe('Ziel des Spiels – Realistisch', ['Es gibt kein Ende: führe deinen Verein, solange du willst.', 'Spieler werden älter und hören irgendwann auf. Dafür kommt jemand aus der Jugend.', 'Alle Vereine haben Geld und Kader, kaufen und verkaufen wie du.', 'Bis 23 Jahre kostet ein Spieler mehr, ab 29 wird er günstiger.']);
@@ -371,7 +375,7 @@ aufDenMarkt = function (von, bis, name, staerke, sperre) {
   if (!istReal() || von > 120) return rOrig.aufDenMarkt(von, bis, name, staerke, sperre);
   const q = (von - 1) / 30, n = name.trim(), a = rAlter(n);
   if (REAL.anKlub) rUebernehmen(REAL.anKlub.c, q, { n, s: staerke, a, r: REAL.rente[n] }, REAL.anKlub.preis);
-  else if (!REAL.rente[n] && a < 35) REAL.liste[q].push({ n, s: staerke, a, nat: CHR$(75), sp: 2 });
+  else if (!REAL.rente[n] && a < 35) { const p = { n, s: staerke, a, nat: CHR$(75), sp: 2 }; REAL.liste[q].push(p); olMelde({ e: 'liste', q, p }); }
   delete REAL.alter[n]; delete REAL.rente[n];
 };
 // Angebot eines Vereins fuer einen eigenen Spieler (aufgerufen aus spiel.js)
@@ -414,7 +418,7 @@ EXTRAS.splice(1, 0, ['Kader der Gegner (Realistisch)', nurBereit(async () => { i
 const rBeimSchreiben = T.beimSchreiben;
 T.beimSchreiben = (name, s) => {
   s = rBeimSchreiben ? rBeimSchreiben(name, s) : s; if (!name.endsWith('.SST')) return s;
-  s += 'EINSTELLUNG ' + JSON.stringify({ aus: g.Taktik$, spiel: g.SpielweiseT$, tempo: g.Tempo, chance: g.ChanceAnzeige, spielN: g.Spielweise, ton: g.v1609, pokal: g.v160a, ansicht: ANSICHT, zuzweit: ZWEI.an }) + '\r\n';
+  s += 'EINSTELLUNG ' + JSON.stringify({ aus: g.Taktik$, spiel: g.SpielweiseT$, tempo: g.Tempo, chance: g.ChanceAnzeige, spielN: g.Spielweise, ton: g.v1609, pokal: g.v160a, ansicht: ANSICHT, zuzweit: OL.an ? (OL.tv ? 2 : 1) : 0 }) + '\r\n';
   return istReal() ? s + 'REAL ' + JSON.stringify(REAL, (k, w) => k === 'angebot' || k === 'anKlub' ? undefined : w) + '\r\n' : s;
 };
 const rLaden = M_Laden;
@@ -423,8 +427,7 @@ M_Laden = async function () {
   const s = g.A1ca0$[13] ? dateiLesen(g.A1ca0$[13]) : null; if (!s) return;
   const e = /^EINSTELLUNG (\{.*\})/m.exec(s), r = /^REAL (\{.*\})/m.exec(s);
   if (g.Variante === 3 && r) REAL = JSON.parse(r[1]); else REAL = null;
-  if (e) { const w = JSON.parse(e[1]); for (const i of [1, 2]) { if (w.aus[i] !== undefined) g.Taktik$[i] = w.aus[i]; if (w.spiel[i] !== undefined) g.SpielweiseT$[i] = w.spiel[i]; } for (const i of [1, 2]) if (w.spielN && w.spielN[i] !== undefined) g.Spielweise[i] = w.spielN[i]; g.Tempo = w.tempo; g.ChanceAnzeige = w.chance; g.v1609 = w.ton; g.v160a = w.pokal; if (w.ansicht) { Object.assign(ANSICHT, w.ansicht); ansichtSetzen(); } if (w.zuzweit && g.Spielerzahl === 2) zwOeffnen(); else zwAus(); }
+  if (e) { const w = JSON.parse(e[1]); for (const i of [1, 2]) { if (w.aus[i] !== undefined) g.Taktik$[i] = w.aus[i]; if (w.spiel[i] !== undefined) g.SpielweiseT$[i] = w.spiel[i]; } for (const i of [1, 2]) if (w.spielN && w.spielN[i] !== undefined) g.Spielweise[i] = w.spielN[i]; g.Tempo = w.tempo; g.ChanceAnzeige = w.chance; g.v1609 = w.ton; g.v160a = w.pokal; if (w.ansicht) { Object.assign(ANSICHT, w.ansicht); ansichtSetzen(); } OL.gespeichert = g.Spielerzahl === 2 ? w.zuzweit | 0 : 0; }
 };
 
-if (!PARAM.has('test')) spielStarten();
 

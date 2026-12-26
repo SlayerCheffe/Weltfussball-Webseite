@@ -2,7 +2,7 @@
 /* Verbindung zwischen Fernseher/PC und Handys ohne eigenen Server: freie oeffentliche MQTT-Relais, Inhalt mit dem Raumcode verschluesselt.
    Uebernommen aus den neuen Regeln (netz.js). */
 (function (W) {
-const STUN=[];
+const STUN=[{urls:['stun:stun.l.google.com:19302','stun:stun.cloudflare.com:3478']}];
 const RELAIS=()=>{try{const x=JSON.parse(localStorage.getItem('wfn-relais'));if(x)return x;}catch(e){}return ['wss://broker.emqx.io:8084/mqtt','wss://broker.hivemq.com:8884/mqtt','wss://mqtt.eclipseprojects.io:443/mqtt','wss://test.mosquitto.org:8081/mqtt'];};
 const ZEICHEN='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
 const zufall=n=>{const a=new Uint8Array(n);crypto.getRandomValues(a);return a;};
@@ -29,5 +29,25 @@ async function schluessel(code){if(!(crypto&&crypto.subtle))return {t:'wfm1/klar
 // ---------- Wege: Relais oder WebSocket-Verteiler ----------
 async function RelaisWeg(code,ich,onmsg,onstate){const s=await schluessel(code);const L=RELAIS().map(u=>Mqtt(u,s.t+'/'+ich,async b=>{try{onmsg(JSON.parse(dec.decode(await s.auf(b))));}catch(e){}},()=>onstate()));
   let kette=Promise.resolve();return {art:'relais',an:()=>L.some(x=>x.an),sende:(an,o)=>{kette=kette.then(async()=>{const d=await s.zu(enc.encode(JSON.stringify(o)));for(const x of L)if(x.an)x.sende(s.t+'/'+an,d);}).catch(()=>{});},ende:()=>L.forEach(x=>x.ende()),wecken:()=>L.forEach(x=>x.wecken())};}
-W.WFRelais = { weg: RelaisWeg, code: neuCode, id: neuId };
+// ---------- Zuverlaessiger Kanal zu einem Partner (Reihenfolge, Bestaetigung, Wiederholung) ----------
+function Kanal(ich,er,roh,onmsg,onneu){const sid=ich.sid;let esid=null,nr=0,ein=0,raus=[],puf={},at=0;const k={letzt:Date.now(),er:er};
+  const pack=x=>({v:ich.id,s:sid,z:esid,a:ein,...x});const weg=i=>{i.t=Date.now();roh(er,pack({n:i.n,o:i.o}));};
+  k.sende=o=>{const i={n:++nr,o:o,t:0};raus.push(i);weg(i);};
+  k.roh=()=>roh(er,pack({}));
+  k.rein=p=>{k.letzt=Date.now();if(p.z&&p.z!==sid)return;                       // gilt einer frueheren Sitzung
+    if(p.s!==esid){const war=esid!==null;esid=p.s;nr=0;ein=0;raus=war?[]:raus;puf={};if(!war)raus.forEach(i=>{i.n=++nr;});onneu(war);if(!war)raus.forEach(weg);}
+    if(p.a)raus=raus.filter(i=>i.n>p.a);if(!p.n)return;if(p.n>ein)puf[p.n]=p.o;let neu=false;while(puf[ein+1]!==undefined){const o=puf[++ein];delete puf[ein];neu=true;onmsg(o);}
+    if(!at)at=setTimeout(()=>{at=0;k.roh();},neu?250:60);};
+  k.uhr=setInterval(()=>{const t=Date.now();for(const i of raus.slice(0,10))if(t-i.t>2600)weg(i);if(t-k.letzt>3500||raus.length===0)k.roh();},3000);
+  k.ende=()=>{clearInterval(k.uhr);clearTimeout(at);};return k;}
+// ---------- Direktverbindung ----------
+function warteIce(pc){return new Promise(ok=>{if(pc.iceGatheringState==='complete')return ok();const t=setTimeout(ok,2500);pc.addEventListener('icegatheringstatechange',()=>{if(pc.iceGatheringState==='complete'){clearTimeout(t);ok();}});});}
+function Rtc(partner,sendeSig,onroh,onstate){let pc=null,dc=null;const r={auf:false};
+  const horch=d=>{dc=d;dc.onopen=()=>{r.auf=true;onstate();};dc.onclose=()=>{r.auf=false;onstate();};dc.onmessage=e=>{try{onroh(JSON.parse(e.data));}catch(x){}};};
+  const neu=()=>{r.zu();if(!window.RTCPeerConnection)return null;pc=new RTCPeerConnection({iceServers:STUN});pc.onconnectionstatechange=()=>{if(pc&&(pc.connectionState==='failed'||pc.connectionState==='closed')){r.auf=false;onstate();}};return pc;};
+  r.zu=()=>{r.auf=false;try{if(dc)dc.close();if(pc)pc.close();}catch(e){}pc=null;dc=null;};
+  r.rufe=async()=>{try{const p=neu();if(!p)return;horch(p.createDataChannel('wf',{ordered:true}));await p.setLocalDescription(await p.createOffer());await warteIce(p);if(pc===p)sendeSig({y:'rtc',t:'o',d:p.localDescription.sdp});}catch(e){}};
+  r.signal=async m=>{try{if(m.t==='o'){const p=neu();if(!p)return;p.ondatachannel=e=>horch(e.channel);await p.setRemoteDescription({type:'offer',sdp:m.d});await p.setLocalDescription(await p.createAnswer());await warteIce(p);if(pc===p)sendeSig({y:'rtc',t:'a',d:p.localDescription.sdp});}else if(m.t==='a'&&pc)await pc.setRemoteDescription({type:'answer',sdp:m.d});}catch(e){}};
+  r.sende=o=>{if(r.auf&&dc&&dc.readyState==='open'){try{dc.send(JSON.stringify(o));return true;}catch(e){}}return false;};return r;}
+W.WFRelais = { weg: RelaisWeg, code: neuCode, id: neuId, kanal: Kanal, rtc: Rtc };
 })(window);

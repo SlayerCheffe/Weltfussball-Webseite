@@ -84,7 +84,8 @@ async function HAUPTPROGRAMM() {
     g.Spielerzahl = 1;
     /* API ShowCursor(1) */
     g.v1354 = 0;
-    g.Wahl = (await ALERT(1, "     Ein neues Spiel beginnen ?|    Oder einen Spielstand laden ?", 2, "Neustart|Laden"));
+    g.Wahl = (await ALERT(1, "     Ein neues Spiel beginnen ?|    Oder einen Spielstand laden ?", 2, "Neustart|Laden|Zu zweit online"));
+    if (g.Wahl === 3) { await olStart(); pc = 0x0299; continue; }
     if (g.Wahl !== 1) { pc = 0x0237; continue; }
     await NEUES_SPIEL();
     pc = 0x0299; continue;
@@ -3642,6 +3643,7 @@ async function M_Transfermarkt() {
     if (g.v1538 >= 1) { pc = 0x6E5A; continue; }
     pc = 0x7528; continue;
   case 0x6E5A:
+    if (!(await olNimm("k|" + (g.v13a0 + g.v13fc)))) { await ALERT(1, " Der Mitspieler war schneller.", 1, "OK"); g.A1a00[g.v13a0 + g.v13fc] = 1; g.v1538 = 0; g.v13fc = 0; g.v1354 = 0; pc = 0x5F50; continue; }
     g.A1a00[g.v13a0 + g.v13fc] = 1;
     if (g.Wahl === 1) { pc = 0x6E88; continue; }
     pc = 0x6FA1; continue;
@@ -15747,6 +15749,7 @@ async function P9_2B7A() {
     if ((await ALERT(2, g.Meldung$, 1, "Ja|Nein")) === 1) { pc = 0x2FAE; continue; }
     pc = 0x3899; continue;
   case 0x2FAE:
+    if (!(await olTausch())) { pc = 0x3899; continue; }
     g.v14bc = 1;
     L4 = g.AktSpieler;
     await P5_2A02();

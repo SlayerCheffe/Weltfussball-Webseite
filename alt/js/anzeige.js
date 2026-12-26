@@ -8,6 +8,8 @@ const MASSE = { 700: { 16: [13, 12, 16, 8], 20: [17, 15, 20, 10], 22: [19, 16, 2
 const MUSTER = ['0000000000000000', '0044001100440011', '0055005500550055', '8855225588552255', 'aa55aa55aa55aa55', 'aaddaa77aaddaa77', 'aaffaaffaaffaaff', 'eeffbbffeeffbbff', 'ffffffffffffffff'];
 const SCHRIFTEN = '"Courier New","WF Mono","Liberation Mono",Cousine,Courier,monospace';
 const $ = id => document.getElementById(id);
+const OL = { an: false, laeuft: false, replay: false, rolle: '', mein: 0, nur: 0 };   // gemeinsames Spiel an zwei Geraeten (online.js)
+const merk = (...a) => { if (T.op) T.op(a); };                                      // Zeichenbefehle fuer das andere Geraet
 const PARAM = new URLSearchParams(location.search);
 if (PARAM.has('wine')) for (const w of [700, 400]) for (const h of Object.keys(MASSE[w])) { const p = Math.round(h * 2048 / 2320), o = Math.round(1705 * p / 2048), u = Math.round(615 * p / 2048); MASSE[w][h] = [p, o, o + u, Math.round(1229 * p / 2048)]; } // nur fuer den Bildvergleich mit der Ersatzschrift
 
@@ -26,20 +28,21 @@ function pinsel() {
 }
 // RGB sucht die naechste der 16 Grundfarben (wie GetNearestPaletteIndex im Original)
 function RGB(r, gr, b) { let best = 0, d = 1e9; RGBTAB.forEach((f, i) => { const e = Math.abs(f[0] - r) + Math.abs(f[1] - gr) + Math.abs(f[2] - b); const q = (f[0] - r) ** 2 + (f[1] - gr) ** 2 + (f[2] - b) ** 2; if (q < d) { d = q; best = i; } }); return best; }
-const COLOR = n => { Anz.farbe = n & 15; }, BACKCOLOR = n => { Anz.hinten = n & 15; };
-const DEFFILL = n => { Anz.muster = n; Anz.brush = { farbe: null }; };
-function rahmen(x1, y1, x2, y2) { const x = Anz.x; x.strokeStyle = FARBEN[Anz.farbe]; x.lineWidth = 3; x.lineJoin = 'round'; x.strokeRect(x1 + .5, y1 + .5, x2 - x1, y2 - y1); }
-function PBOX(x1, y1, x2, y2) { if (x2 - x1 > 600 && y2 - y1 > 300) window.WF_STARTBILD = false; const x = Anz.x; x.fillStyle = pinsel(); x.fillRect(x1, y1, x2 - x1 + 1, y2 - y1 + 1); rahmen(x1, y1, x2, y2); }
+const COLOR = n => { merk('c', n); Anz.farbe = n & 15; }, BACKCOLOR = n => { merk('h', n); Anz.hinten = n & 15; };
+const DEFFILL = n => { merk('m', n); Anz.muster = n; Anz.brush = { farbe: null }; };
+function rahmen(x1, y1, x2, y2) { merk('r', x1, y1, x2, y2); zRahmen(x1, y1, x2, y2); }
+function zRahmen(x1, y1, x2, y2) { const x = Anz.x; x.strokeStyle = FARBEN[Anz.farbe]; x.lineWidth = 3; x.lineJoin = 'round'; x.strokeRect(x1 + .5, y1 + .5, x2 - x1, y2 - y1); }
+function PBOX(x1, y1, x2, y2) { if (x2 - x1 > 600 && y2 - y1 > 300) window.WF_STARTBILD = false; merk('b', x1, y1, x2, y2); const x = Anz.x; x.fillStyle = pinsel(); x.fillRect(x1, y1, x2 - x1 + 1, y2 - y1 + 1); zRahmen(x1, y1, x2, y2); }
 const BOX = rahmen;
 let lvx = 0, lvy = 0;
 const LINIE_VON = (y, x) => { lvx = x; lvy = y; };
-function LINIE_BIS(y, x) { const c = Anz.x; c.strokeStyle = FARBEN[Anz.farbe]; c.lineWidth = 3; c.lineCap = 'round'; c.beginPath(); c.moveTo(lvx + .5, lvy + .5); c.lineTo(x + .5, y + .5); c.stroke(); lvx = x; lvy = y; }
-const CLEARW = () => { window.WF_STARTBILD = false; Anz.x.fillStyle = '#ffffff'; Anz.x.fillRect(0, 0, BR, HO); Anz.cx = Anz.cy = 0; };
+function LINIE_BIS(y, x) { merk('l', lvy, lvx, y, x); const c = Anz.x; c.strokeStyle = FARBEN[Anz.farbe]; c.lineWidth = 3; c.lineCap = 'round'; c.beginPath(); c.moveTo(lvx + .5, lvy + .5); c.lineTo(x + .5, y + .5); c.stroke(); lvx = x; lvy = y; }
+const CLEARW = () => { window.WF_STARTBILD = false; merk('w'); Anz.x.fillStyle = '#ffffff'; Anz.x.fillRect(0, 0, BR, HO); Anz.cx = Anz.cy = 0; };
 // Schrift: SCHRIFT() setzt vorher die Werte des LOGFONT-Blocks
 const CreateFontIndirect = () => ({ h: g.v022c || 28, w: g.v0234 || 700 });
-function SELECT_FONT(f) { if (!f || !f.h) return; const t = MASSE[f.w >= 600 ? 700 : 400]; Anz.schrift = t[f.h] || MASSE[700][f.h] || MASSE[700][32]; Anz.font = `${f.w >= 600 ? 'bold' : 'normal'} ${Anz.schrift[0]}px ${SCHRIFTEN}`; }
+function SELECT_FONT(f) { if (!f || !f.h) return; merk('f', f.h, f.w); const t = MASSE[f.w >= 600 ? 700 : 400]; Anz.schrift = t[f.h] || MASSE[700][f.h] || MASSE[700][32]; Anz.font = `${f.w >= 600 ? 'bold' : 'normal'} ${Anz.schrift[0]}px ${SCHRIFTEN}`; }
 function schreibe(px, py, s) {
-  const [, gl, zh, zb] = Anz.schrift, x = Anz.x; if (!s.length) return; x.fillStyle = FARBEN[Anz.hinten]; x.fillRect(px, py, zb * s.length, zh); x.fillStyle = FARBEN[Anz.farbe]; x.font = Anz.font;
+  const [, gl, zh, zb] = Anz.schrift, x = Anz.x; if (!s.length) return; merk('t', px, py, s); x.fillStyle = FARBEN[Anz.hinten]; x.fillRect(px, py, zb * s.length, zh); x.fillStyle = FARBEN[Anz.farbe]; x.font = Anz.font;
   for (let i = 0; i < s.length; i++) if (s[i] > ' ') x.fillText(s[i], px + i * zb, py + gl);
   if (T.texte) T.texte.push([px, py, s]);
 }
@@ -59,7 +62,9 @@ const FEST = { TITEL: [1440, 900], SIEG1: [1424, 827], SIEG2: [1424, 827], GEHTL
 const bildUrl = x => window.WF_URL && window.WF_URL[x] || x;   // Webseite mit verschluesseltem Paket: Adressen aus dem Speicher
 function ladeBild(quellen) { return new Promise(ok => { const q = quellen.slice(), i = new Image(); i.onload = () => ok(i); i.onerror = () => { if (q.length) i.src = bildUrl(q.shift()); else ok(null); }; i.src = bildUrl(q.shift()); }); }
 // Bild/… und Bild2/…: eigene Bilder als .jpg haben Vorrang vor den mitgelieferten .png
-async function LOADBMP(p) {
+let bildNr = 0;
+async function LOADBMP(p) { const r = await bildHolen(p); r.pfad = p; return r; }
+async function bildHolen(p) {
   const t = p.replace(/\\/g, '/').split('/').filter(Boolean), n = t[t.length - 1].replace(/\.bmp$/i, ''); const ordner = t.length > 1 ? t[t.length - 2] : null;
   const key = (ordner || '') + '/' + n.toLowerCase(); if (bildCache[key]) return bildCache[key];
   const o = ordner && /^bild2?$/i.test(ordner) ? (ordner.toLowerCase() === 'bild' ? 'Bild' : 'Bild2') : null;
@@ -68,12 +73,13 @@ async function LOADBMP(p) {
   const r = { img, b, h, foto: !!o }; if (!o) bildCache[key] = r; return r;
 }
 function PUT(x, y, h) {
-  if (!h) return; if (h.b > 600) window.WF_STARTBILD = h.cv ? !!h.sb : /gehtlos|titel/i.test(h.pfad || (h.img && h.img.src) || ''); if (T.fotos && h.foto) T.fotos.push([x, y, h.b, h.h]); const c = Anz.x; if (h.cv) { c.drawImage(h.cv, x, y, h.b, h.h); return; } if (!h.img) return;
+  if (!h) return; if (h.b > 600) window.WF_STARTBILD = h.cv ? !!h.sb : /gehtlos|titel/i.test(h.pfad || (h.img && h.img.src) || ''); merk('p', x, y, h.nr || 0, h.pfad || ''); if (T.fotos && h.foto) T.fotos.push([x, y, h.b, h.h]); const c = Anz.x; if (h.cv) { c.drawImage(h.cv, x, y, h.b, h.h); return; } if (!h.img) return;
   const iw = h.img.naturalWidth, ih = h.img.naturalHeight, k = Math.max(h.b / iw, h.h / ih), sw = h.b / k, sh = h.h / k; // fuellend zuschneiden, falls das Bild andere Masse hat
   c.imageSmoothingEnabled = Anz.S !== 1 || k !== 1; c.drawImage(h.img, (iw - sw) / 2, (ih - sh) / 2, sw, sh, x, y, h.b, h.h); c.imageSmoothingEnabled = true;
 }
-function GET(x1, y1, x2, y2) { const b = Math.min(BR, x2 + 1) - x1, h = Math.min(HO, y2 + 1) - y1, S = Anz.S, cv = document.createElement('canvas'); cv.width = b * S; cv.height = h * S; cv.getContext('2d', { alpha: false }).drawImage(Anz.c, x1 * S, y1 * S, b * S, h * S, 0, 0, b * S, h * S); return { cv, b, h, sb: window.WF_STARTBILD }; }
-function FREEBMP(h) { if (h && h.cv) { h.cv.width = h.cv.height = 1; h.cv = null; } }
+function GET(x1, y1, x2, y2) { const nr = ++bildNr; merk('g', x1, y1, x2, y2, nr); const r = holeAusschnitt(x1, y1, x2, y2); r.nr = nr; r.sb = window.WF_STARTBILD; return r; }
+function holeAusschnitt(x1, y1, x2, y2) { const b = Math.min(BR, x2 + 1) - x1, h = Math.min(HO, y2 + 1) - y1, S = Anz.S, cv = document.createElement('canvas'); cv.width = b * S; cv.height = h * S; cv.getContext('2d', { alpha: false }).drawImage(Anz.c, x1 * S, y1 * S, b * S, h * S, 0, 0, b * S, h * S); return { cv, b, h }; }
+function FREEBMP(h) { if (h && h.cv) { merk('x', h.nr); h.cv.width = h.cv.height = 1; h.cv = null; } }
 const CLOSEW = () => {};
 
 // ---------- Zeit, Maus ----------
@@ -147,7 +153,7 @@ const Ton = (() => {
   document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && a && a.state !== 'running') { try { a.close(); } catch (e) { /* egal */ } a = null; } });
   return { wecken, spiele(f, ms) { if (!a || a.state !== 'running') { if (a) wecken(); return; } const o = a.createOscillator(), v = a.createGain(); o.type = 'square'; o.frequency.value = f; v.gain.value = .05; o.connect(v).connect(a.destination); o.start(); o.stop(a.currentTime + ms / 1000); } };
 })();
-async function SOUND(f, d) { if (T.schnell || EILE.sprung) return; const ms = (d + 1) * 55; Ton.spiele(f, ms / EILE.faktor); await warte(ms); }
+async function SOUND(f, d) { merk('s', f, d); if (T.schnell || EILE.sprung) return; const ms = (d + 1) * 55; Ton.spiele(f, ms / EILE.faktor); await warte(ms); }
 
 // ---------- Meldungen (ALERT) ----------
 const SYMBOLE = { 1: '<svg viewBox="0 0 32 32"><path d="M16 2 31 29H1Z" fill="#ffcc00" stroke="#000" stroke-width="1.6" stroke-linejoin="round"/><path d="M14.4 11h3.2l-.7 9h-1.8z"/><circle cx="16" cy="24.2" r="1.9"/></svg>', 2: '<svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="14" fill="#1c62c8" stroke="#0b2f66" stroke-width="1.5"/><text x="16" y="24" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="22" fill="#fff">?</text></svg>', 3: '<svg viewBox="0 0 32 32"><path d="M10 1h12l9 9v12l-9 9H10l-9-9V10z" fill="#d00000" stroke="#600" stroke-width="1.2"/><path d="M9 9l14 14M23 9 9 23" stroke="#fff" stroke-width="4"/></svg>' };
@@ -217,6 +223,7 @@ function menueBauen() {
   neu('E X T R A S'); for (const [t, f] of EXTRAS) punkt(t, f);
 }
 function menueWahl(nr) {
+  if (OL.replay) return;
   if ($('dialog').style.display === 'flex') return;
   if (menueWarter) { const w = menueWarter; menueWarter = null; w(nr); return; }
   if (menueFrei && WF_KORR.has(7)) { menueWunsch = nr; rausZahl = 0; if (maus.warter) { const w = maus.warter; maus.warter = null; w(); } }
