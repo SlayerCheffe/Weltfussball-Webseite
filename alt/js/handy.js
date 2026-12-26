@@ -27,9 +27,28 @@ async function spielerAntippen(feld, i) {
   const x = g[feld][g.AktSpieler][i];
   if (x[2] === 1) x[2] = 0;
   else if (x[7] >= 1) { await ALERT(1, ' Der Spieler ist noch gesperrt.', 1, 'OK'); return; }
-  else if (x[3] === 0) { await ALERT(1, ' Den Spieler verkaufen| oder den Vertrag verlängern.', 1, 'OK'); return; }
+  else if (x[3] === 0) { await verlaengern(feld, i); return; }
   else x[2] = 1;
   await neuZeichnen();
+}
+// Nummer des Spielers, wie sie das Aufstellungsbild des Originals zaehlt, dann die Vertragsfrage des Originals
+const NUMMER = { Torhueter: 0, Verteidiger: 3, Mittelfeld: 10, Stuermer: 17 };
+async function verlaengern(feld, i) { g.v141c = NUMMER[feld] + i; await P9_3E90(); g.v1544 = 0; }
+function verlaengernFuellen(b) {
+  const m = g.AktSpieler, rolle = b.querySelector('.liste'), oben = rolle ? rolle.scrollTop : 0; b.textContent = '';
+  const kopf = HE('div', 'kopf'); kopf.append(HE('span', '', 'Vertrag verlängern'), HK('Schließen', 'vor', () => { aufstellungZu(); mausDruck(700, 450, 2); setTimeout(() => { maus.k = 0; }, 30); }));
+  const liste = HE('div', 'liste');
+  for (const [titel, feld, anzahl, namen] of TEILE) {
+    liste.append(HE('h3', '', titel));
+    for (let i = 1; i <= g[anzahl][m]; i++) {
+      const x = g[feld][m][i]; if (x[1] < 1) continue;
+      const offen = x[3] === 0;
+      const k = HK('', 'spieler ' + (offen ? 'ohne' : 'gesperrt'), async () => { if (!offen) return; await verlaengern(feld, i); verlaengernFuellen(b); });
+      k.append(HE('i', '', ''), HE('span', 'name', g[namen][m][i].trim()), HE('small', '', offen ? 'jetzt verlängern' : `Vertrag läuft noch ${x[3]} Spiele`), HE('b', '', String(x[1])));
+      liste.append(k);
+    }
+  }
+  b.append(kopf, HE('div', 'hinweis', 'Verlängern geht nur bei abgelaufenem Vertrag.'), liste); liste.scrollTop = oben;
 }
 async function taktikWeiter() {
   const m = g.AktSpieler, L = ['Normal', 'Offensiv', 'Defensiv']; g.Taktik$[m] = L[(L.indexOf(g.Taktik$[m]) + 1) % 3];
@@ -40,6 +59,7 @@ async function spielweiseWeiter() {
   await SCHRIFT(0, 700, 0, 22, 0, 1); COLOR([g.FarbeBlau, g.FarbeDunkelrot, g.FarbeRot][g.Spielweise[m]]); TEXT(1250, 35, '           '); TEXT(1250, 35, g.SpielweiseT$[m]); COLOR(0); await neuZeichnen();
 }
 function aufstellungFuellen(b) {
+  if (HANDY.verlaengern) return verlaengernFuellen(b);
   const m = g.AktSpieler, l = g.LigaVon[m], n = g.NrVon[m], G = HANDY.gegner;
   const rolle = b.querySelector('.liste'), oben = rolle ? rolle.scrollTop : 0; b.textContent = '';
   const kopf = HE('div', 'kopf'); kopf.append(HE('span', '', `${g.AnzahlAufgestellt[m]} Spieler aufgestellt`), HK('Fertig', 'vor', () => aufstellungZu()));
@@ -73,8 +93,8 @@ async function aufstellungZeigen() {
 }
 const aufstellungOriginal = M_Aufstellung_Verkauf_Vertrag;
 M_Aufstellung_Verkauf_Vertrag = async function () {
-  HANDY.felder = [[0, 0, 1422, 60], [0, 60, 500, 836], [500, 460, 1422, 836]]; HANDY.aufstellung = !g.v136c && !g.v1368; HANDY.weg = false;
-  try { await aufstellungOriginal(); } finally { HANDY.felder = null; HANDY.aufstellung = false; aufstellungZu(); HANDY.gezeigt = false; }
+  HANDY.felder = [[0, 0, 1422, 60], [0, 60, 500, 836], [500, 460, 1422, 836]]; HANDY.aufstellung = !g.v136c && !g.v1368; HANDY.verlaengern = g.v136c === 1 && !g.v1368; HANDY.weg = false;
+  try { await aufstellungOriginal(); } finally { HANDY.felder = null; HANDY.aufstellung = false; HANDY.verlaengern = false; aufstellungZu(); HANDY.gezeigt = false; }
 };
 
 // ---------- Transferliste untereinander (Klassisch / Nationalspieler), nur im Ein-Hand-Modus ----------
@@ -112,7 +132,7 @@ const neuesOriginal = NEUES_SPIEL;
 NEUES_SPIEL = async function () { if (ANSICHT.einhand) { ANSICHT.einhand = 0; ansichtSetzen(); } return neuesOriginal(); };
 
 // ---------- Menue untereinander ----------
-const WF_STAND = 'Version 1.4 · Stand 27.12. 00:20';
+const WF_STAND = 'Version 1.4 · Stand 27.12. 00:24';
 const tafel = HE('div'); tafel.id = 'einhandtafel'; document.body.append(tafel);
 let tafelOffen = '';
 const schoen = t => /^(\S )+\S$/.test(t.trim().replace(/\s+/g, ' ')) ? t.replace(/(\S) (?=\S)/g, '$1').replace(/\s+/g, ' ').trim() : t.trim();
@@ -143,7 +163,7 @@ function handyTakt() {
   if (b.classList.contains('einhand') !== einhand()) { b.classList.toggle('einhand', einhand()); einpassen(); }
   { const o = einhand() && !(typeof OL === 'object' && OL.an); if (b.classList.contains('ohnetitel') !== o) { b.classList.toggle('ohnetitel', o); einpassen(); } }
   grossKnopf.style.display = HANDY.aufstellung && wartet && !aufstellungFenster && !dialog ? 'block' : 'none';
-  if (einhand() && HANDY.aufstellung && wartet && !HANDY.weg && !dialog) aufstellungZeigen();
+  if (einhand() && (HANDY.aufstellung || HANDY.verlaengern) && wartet && !HANDY.weg && !dialog) aufstellungZeigen();
   if (einhand() && HANDY.markt && wartet && !dialog) marktZeigen(); else if (marktFenster && (dialog || !einhand())) marktZu();
   if (typeof rBlattZu === 'function' && !einhand() && !dialog) rBlattZu();
   if (HANDY.realMarkt && einhand() && wartet && !dialog) { mausDruck(0, 0, 3); setTimeout(() => { maus.k = 0; }, 30); }
