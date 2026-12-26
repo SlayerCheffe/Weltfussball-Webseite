@@ -225,10 +225,11 @@ function rUeber(bauen) {
     h.appendChild(bauen(zu, t => { taste = t; })); document.body.appendChild(h); document.addEventListener('keydown', taste, true);
   });
 }
-let rReiter = 0, rLiga = 1, rVerein = '', rRolle = 0;
+let rBlattZu = null, rReiter = 0, rLiga = 1, rVerein = '', rRolle = 0;
 // ein Fenster mit Reitern und Zeilen; liefert die angetippte Aktion (null = schliessen)
 function rBlatt() {
-  return rUeber((zu, taste) => {
+  return rUeber((zu0, taste) => {
+    const zu = w => { rBlattZu = null; zu0(w); }; rBlattZu = rReiter < 4 ? () => zu({ art: 'quer' }) : null;
     const m = g.AktSpieler, b = rEl('div', 'meldung markt'); const kopf = rEl('div', 'kopf'); kopf.append(rEl('span', '', rReiter < 4 ? 'Transferliste' : 'Kader der Gegner'), rEl('b', '', 'Kapital ' + rEuro(g.Kapital[m])));
     const reiter = rEl('div', 'reiter'); ['Tor', 'Abwehr', 'Mittelfeld', 'Sturm', 'Gegner'].forEach((t, i) => { const k = rEl('button', i === rReiter ? 'an' : '', t); k.onclick = () => { rReiter = i; rRolle = 0; zu({ art: 'neu' }); }; reiter.appendChild(k); });
     const liste = rEl('div', 'liste'), zeile = (werte, frei, tun) => { const z = rEl('div', 'zeile' + (tun ? '' : ' aus')); for (const w of werte) z.appendChild(rEl('span', '', w)); if (tun) z.onclick = () => { rRolle = liste.scrollTop; zu(tun); }; liste.appendChild(z); };
@@ -282,7 +283,7 @@ async function rAngebot(c, j) {
 async function rMarktFenster(reiter) {
   rReiter = reiter; rRolle = 0;
   for (;;) {
-    const a = await rBlatt(); if (!a) return;
+    const a = await rBlatt(); if (!a) return; if (a.art === 'quer') return 'quer';
     if (a.art === 'kauf') {
       const { q, p } = a, preis = rPreis(p.s, p.a), jahre = await rKaufen(q, p, preis);
       if (jahre) await rHolen(q, p, preis, jahre);
@@ -295,8 +296,8 @@ let rSeite = 0;
 async function rMarkt(q) {
   rSeite = 0;
   for (;;) {
-    if (einhand()) { await rMarktFenster(q); return; }
-    const w = await rMarktBild(q); if (w === 'gegner') { await rMarktFenster(4); if (menueWunsch !== null) return; } else if (w !== 'neu') return;
+    if (einhand()) { if (await rMarktFenster(q) === 'quer') { q = rReiter; continue; } return; }
+    const w = await rMarktBild(q); if (w === 'gegner') { if (await rMarktFenster(4) === 'quer') q = rReiter; if (menueWunsch !== null) return; } else if (w !== 'neu') return;
   }
 }
 async function rMarktBild(q) {
@@ -407,7 +408,7 @@ P5_1630 = async function () {   // die Vereine bieten nur fuer Spieler ab Techni
   try { return await rAngebotAlt(); } finally { for (const [q, n, t] of gemerkt) { const p = rKader(m, q).find(y => y.n === n); if (p) g[R_FELD[q][2]][m][p.i][12] = t; } }
 };
 
-EXTRAS.splice(1, 0, ['Kader der Gegner (Realistisch)', nurBereit(async () => { if (istReal()) await rMarktFenster(4); else await ALERT(1, ' Das gibt es nur in der Variante Realistisch.', 1, 'OK'); })]);
+EXTRAS.splice(1, 0, ['Kader der Gegner (Realistisch)', nurBereit(async () => { if (istReal()) { if (await rMarktFenster(4) === 'quer') await rMarkt(rReiter); } else await ALERT(1, ' Das gibt es nur in der Variante Realistisch.', 1, 'OK'); })]);
 
 // ---------- Spielstand ----------
 const rBeimSchreiben = T.beimSchreiben;

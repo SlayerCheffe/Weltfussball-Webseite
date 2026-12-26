@@ -128,10 +128,11 @@ const grossKnopf = HK('🔍 Große Aufstellung', '', () => { HANDY.weg = false; 
 let gebaut = false;
 function handyTakt() {
   const b = document.body, dialog = $('dialog').style.display === 'flex', andere = !!document.querySelector('.vollfenster:not(.gross)'), wartet = b.classList.contains('wartet');
-  b.classList.toggle('einhand', einhand());
+  if (b.classList.contains('einhand') !== einhand()) { b.classList.toggle('einhand', einhand()); einpassen(); }
   grossKnopf.style.display = HANDY.aufstellung && wartet && !aufstellungFenster && !dialog ? 'block' : 'none';
   if (einhand() && HANDY.aufstellung && wartet && !HANDY.weg && !dialog) aufstellungZeigen();
   if (einhand() && HANDY.markt && wartet && !dialog) marktZeigen(); else if (marktFenster && (dialog || !einhand())) marktZu();
+  if (typeof rBlattZu === 'function' && !einhand() && !dialog) rBlattZu();
   if (HANDY.realMarkt && einhand() && wartet && !dialog) { mausDruck(0, 0, 3); setTimeout(() => { maus.k = 0; }, 30); }
   if (aufstellungFenster) aufstellungFenster.style.visibility = dialog ? 'hidden' : '';
   const tafelDa = einhand() && !!menueWarter && !dialog && !andere && !aufstellungFenster && !marktFenster;

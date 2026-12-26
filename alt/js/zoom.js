@@ -30,13 +30,15 @@ const zZiel = e => {
 // ---------- Gesten ----------
 function zGesten(doc, ziel) {
   let g2 = null; const mass = t => ({ d: Math.hypot(t[0].clientX - t[1].clientX, t[0].clientY - t[1].clientY), x: (t[0].clientX + t[1].clientX) / 2, y: (t[0].clientY + t[1].clientY) / 2 });
-  doc.addEventListener('touchstart', e => { if (e.touches.length !== 2) { g2 = null; return; } const m = mass(e.touches), z = ziel(e); g2 = { d: Math.max(20, m.d), k: z.k, z, x: m.x, y: m.y }; }, { passive: true, capture: true });
+  let zeit = 0; doc.addEventListener('touchstart', e => { if (e.touches.length !== 2) { g2 = null; return; } if (e.cancelable) e.preventDefault(); const m = mass(e.touches), z = ziel(e); g2 = { d: Math.max(20, m.d), k: z.k, z, x: m.x, y: m.y }; }, { passive: false, capture: true });
   doc.addEventListener('touchmove', e => {
-    if (e.touches.length < 2) return; if (e.cancelable) e.preventDefault(); if (!g2) return; const m = mass(e.touches);
+    if (e.touches.length < 2) return; if (e.cancelable) e.preventDefault(); if (!g2) return; const m = mass(e.touches); zeit = Date.now();
     g2.z.tun(g2.k * m.d / g2.d, m.x, m.y); if (g2.z.schieben) g2.z.schieben(g2.x - m.x, g2.y - m.y); g2.x = m.x; g2.y = m.y;
   }, { passive: false, capture: true });
   const ende = e => { if (e.touches.length < 2) g2 = null; }; doc.addEventListener('touchend', ende, true); doc.addEventListener('touchcancel', ende, true);
-  for (const a of ['gesturestart', 'gesturechange', 'gestureend']) doc.addEventListener(a, e => e.preventDefault(), { passive: false });
+  let gz = null; doc.addEventListener('gesturestart', e => { e.preventDefault(); const z = ziel(e); gz = { z, k: z.k }; }, { passive: false, capture: true });
+  doc.addEventListener('gesturechange', e => { e.preventDefault(); if (gz && Date.now() - zeit > 120) gz.z.tun(gz.k * e.scale, e.clientX, e.clientY); }, { passive: false, capture: true });
+  doc.addEventListener('gestureend', e => { e.preventDefault(); gz = null; }, { passive: false, capture: true });
 }
 zGesten(document, zZiel);
 // Textseiten (Anleitung) liegen in einem eigenen Rahmen

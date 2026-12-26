@@ -117,21 +117,15 @@ let knopfSetzen = () => {};
   $('zurueck').addEventListener('click', zurueck);
   // Verschiebbarer Knopf: ziehen verschiebt ihn (die Stelle wird gemerkt), antippen ist "Weiter / Zurueck"
   const wk = $('weiterknopf'); let ort = { x: 1, y: 1 }, zug = null;
-  try { ort = JSON.parse(localStorage.getItem('wf-knopf')) || ort; } catch (e) { /* ohne Speicher */ }
+  try { ort = JSON.parse(localStorage.getItem('wf-knopf2')) || ort; } catch (e) { /* ohne Speicher */ }
   const rand = () => ({ b: Math.max(1, innerWidth - wk.offsetWidth - 16), h: Math.max(1, innerHeight - wk.offsetHeight - 16) });
-  // andere sichtbare Knoepfe duerfen nicht verdeckt werden: dann rueckt dieser Knopf darueber oder darunter
-  const setzen = () => {
-    if (!wk.offsetWidth) return; const r = rand(), b = wk.offsetWidth, h = wk.offsetHeight; let x = 8 + ort.x * r.b, y = 8 + ort.y * r.h;
-    const L = [...document.querySelectorAll('#grossknopf, #eile button, #zwknopf, #zurueck, .online button')].filter(e => e.offsetWidth && getComputedStyle(e).visibility !== 'hidden').map(e => e.getBoundingClientRect());
-    if (typeof HANDY === 'object' && HANDY.felder && ZOOM.bild === 1) { const c = $('flaeche').getBoundingClientRect(), k = c.width / BR; for (const [a, o, z, u] of HANDY.felder) L.push({ left: c.left + a * k, top: c.top + o * k, right: c.left + z * k, bottom: Math.min(c.bottom, c.top + u * k) }); }
-    const stoesst = (x, y) => L.find(k => x < k.right + 6 && x + b > k.left - 6 && y < k.bottom + 6 && y + h > k.top - 6);
-    if (stoesst(x, y)) { let best = null; for (let yy = 8; yy <= 8 + r.h; yy += 6) for (const xx of [x, 8, 8 + r.b]) if (!stoesst(xx, yy)) { const d = Math.hypot(xx - x, yy - y); if (!best || d < best[0]) best = [d, xx, yy]; } if (best) { x = best[1]; y = best[2]; } }
-    wk.style.left = x + 'px'; wk.style.top = y + 'px'; wk.style.transform = '';
-  };
+  // Der Knopf bleibt, wo er ist (Anfang: unten rechts); nur Ziehen verschiebt ihn
+  const setzen = () => { wk.style.left = `calc(8px + ${ort.x} * (100% - 16px))`; wk.style.top = `calc(8px + ${ort.y} * (100% - 16px))`; wk.style.transform = `translate(${-ort.x * 100}%, ${-ort.y * 100}%)`; };   // ohne Messen, deshalb nie einen Moment an falscher Stelle
+  setzen();
   knopfSetzen = setzen;
   wk.addEventListener('pointerdown', e => { e.preventDefault(); e.stopPropagation(); const k = wk.getBoundingClientRect(); zug = { x: e.clientX, y: e.clientY, dx: e.clientX - k.left, dy: e.clientY - k.top, weg: false }; try { wk.setPointerCapture(e.pointerId); } catch (x) { /* egal */ } });
   wk.addEventListener('pointermove', e => { if (!zug) return; if (!zug.weg && Math.hypot(e.clientX - zug.x, e.clientY - zug.y) < 10) return; zug.weg = true; const r = rand(); const q = w => Math.min(1, Math.max(0, w)); ort = { x: q((e.clientX - zug.dx - 8) / r.b), y: q((e.clientY - zug.dy - 8) / r.h) }; setzen(); });
-  wk.addEventListener('pointerup', e => { if (!zug) return; const weg = zug.weg; zug = null; if (weg) { try { localStorage.setItem('wf-knopf', JSON.stringify(ort)); } catch (x) { /* ohne Speicher */ } } else zurueck(); });
+  wk.addEventListener('pointerup', e => { if (!zug) return; const weg = zug.weg; zug = null; if (weg) { try { localStorage.setItem('wf-knopf2', JSON.stringify(ort)); } catch (x) { /* ohne Speicher */ } } else zurueck(); });
   wk.addEventListener('pointercancel', () => { zug = null; });
   new MutationObserver(setzen).observe(document.body, { attributes: true, attributeFilter: ['class'] });
   // Bei Vollbild oder Zoom kann ein Fenster ausserhalb liegen: in den sichtbaren Bereich holen
