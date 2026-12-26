@@ -423,7 +423,7 @@ M_Laden = async function () {
   const s = g.A1ca0$[13] ? dateiLesen(g.A1ca0$[13]) : null; if (!s) return;
   const e = /^EINSTELLUNG (\{.*\})/m.exec(s), r = /^REAL (\{.*\})/m.exec(s);
   if (g.Variante === 3 && r) REAL = JSON.parse(r[1]); else REAL = null;
-  if (e) { const w = JSON.parse(e[1]); if (w.ansicht) delete w.ansicht.einhand; for (const i of [1, 2]) { if (w.aus[i] !== undefined) g.Taktik$[i] = w.aus[i]; if (w.spiel[i] !== undefined) g.SpielweiseT$[i] = w.spiel[i]; } for (const i of [1, 2]) if (w.spielN && w.spielN[i] !== undefined) g.Spielweise[i] = w.spielN[i]; g.Tempo = w.tempo; g.ChanceAnzeige = w.chance; g.v1609 = w.ton; g.v160a = w.pokal; if (w.ansicht) { Object.assign(ANSICHT, w.ansicht); ansichtSetzen(); } if (w.zuzweit && g.Spielerzahl === 2) zwOeffnen(); else zwAus(); }
+  if (e) { const w = JSON.parse(e[1]); for (const i of [1, 2]) { if (w.aus[i] !== undefined) g.Taktik$[i] = w.aus[i]; if (w.spiel[i] !== undefined) g.SpielweiseT$[i] = w.spiel[i]; } for (const i of [1, 2]) if (w.spielN && w.spielN[i] !== undefined) g.Spielweise[i] = w.spielN[i]; g.Tempo = w.tempo; g.ChanceAnzeige = w.chance; g.v1609 = w.ton; g.v160a = w.pokal; if (w.ansicht) { Object.assign(ANSICHT, w.ansicht); ansichtSetzen(); } if (w.zuzweit && g.Spielerzahl === 2) zwOeffnen(); else zwAus(); }
 };
 
 if (!PARAM.has('test')) spielStarten();

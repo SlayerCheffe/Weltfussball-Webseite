@@ -107,8 +107,12 @@ function marktZeigen() {
 const startOriginal = P1_1660;
 P1_1660 = async function () { window.WF_STARTBILD = true; return startOriginal(); };
 
+// Neues Spiel von vorne: Ein-Hand ist aus. Ein geladener Spielstand bringt seine eigene Einstellung mit.
+const neuesOriginal = NEUES_SPIEL;
+NEUES_SPIEL = async function () { if (ANSICHT.einhand) { ANSICHT.einhand = 0; ansichtSetzen(); } return neuesOriginal(); };
+
 // ---------- Menue untereinander ----------
-const WF_STAND = 'Version 1.4 · Stand 27.12. 00:18';
+const WF_STAND = 'Version 1.4 · Stand 27.12. 00:20';
 const tafel = HE('div'); tafel.id = 'einhandtafel'; document.body.append(tafel);
 let tafelOffen = '';
 const schoen = t => /^(\S )+\S$/.test(t.trim().replace(/\s+/g, ' ')) ? t.replace(/(\S) (?=\S)/g, '$1').replace(/\s+/g, ' ').trim() : t.trim();
