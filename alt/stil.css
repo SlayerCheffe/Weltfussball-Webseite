@@ -146,3 +146,13 @@ body.fenster #weiterknopf { display: none !important; }
 body.einhand #menue, body.einhand #zurueck { display: none !important; }
 body.einhand.beruehrung #buehne, body.einhand #buehne { height: 863px; } body.einhand.beruehrung #dialog, body.einhand #dialog { inset: 21px 0 0 0; }
 body.einhand.beruehrung .eingabe, body.einhand.beruehrung .eingabeok, body.einhand .eingabe, body.einhand .eingabeok { margin-top: 21px; }
+
+/* Ein-Hand: Fragefenster gross und ueber die ganze Breite */
+body.einhand #dialog, body.einhand.beruehrung #dialog { position: fixed; inset: 0; z-index: 96; background: #dfe6f0; padding: max(10px, env(safe-area-inset-top)) 8px max(10px, env(safe-area-inset-bottom)); box-sizing: border-box; overflow-y: auto; align-items: flex-start; font: 16px "MS Sans Serif", Tahoma, Arial, sans-serif; }
+body.einhand #dialog > * { margin: auto; width: 100%; max-width: 560px; min-width: 0; box-sizing: border-box; }
+body.einhand #dialog .meldung { grid-template-columns: 34px minmax(0, 1fr); font-size: calc(19px * var(--fs, 1)); }
+body.einhand #dialog .meldung .zeilen { white-space: pre-wrap; overflow-wrap: anywhere; padding-right: 0; }
+body.einhand #dialog .meldung .knoepfe { flex-direction: column; gap: 10px; }
+body.einhand #dialog .meldung .knoepfe button { width: 100%; min-height: 56px; font-size: calc(21px * var(--fs, 1)); }
+body.einhand #dialog .meldung.dateien input { width: 100%; margin: 4px 0 0; box-sizing: border-box; }
+#einhandtafel .standzeile { text-align: center; font: 13px Arial, sans-serif; color: #444; padding: 6px 0; }

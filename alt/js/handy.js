@@ -104,6 +104,7 @@ function marktZeigen() {
 }
 
 // ---------- Menue untereinander ----------
+const WF_STAND = 'Stand 26.12. 23:35';
 const tafel = HE('div'); tafel.id = 'einhandtafel'; document.body.append(tafel);
 let tafelOffen = '';
 const schoen = t => /^(\S )+\S$/.test(t.trim().replace(/\s+/g, ' ')) ? t.replace(/(\S) (?=\S)/g, '$1').replace(/\s+/g, ' ').trim() : t.trim();
@@ -121,12 +122,15 @@ function tafelBauen() {
     if (auf) for (const e of kopf.querySelectorAll('.meintrag')) block.append(HK(e.textContent, '', () => e.click()));
     tafel.append(block);
   }
+  tafel.append(HE('div', 'standzeile', WF_STAND));
 }
 
 // ---------- Knopf "Grosse Aufstellung" auf dem Aufstellungsbild ----------
 const grossKnopf = HK('🔍 Große Aufstellung', '', () => { HANDY.weg = false; aufstellungZeigen(); }); grossKnopf.id = 'grossknopf'; document.body.append(grossKnopf);
 let gebaut = false;
 function handyTakt() {
+  // Fragefenster im Ein-Hand-Modus auf den ganzen Bildschirm (sonst klein im alten Bild)
+  { const d = $('dialog'), soll = einhand() ? document.body : $('buehne'); if (d.parentNode !== soll) soll.append(d); }
   const b = document.body, dialog = $('dialog').style.display === 'flex', andere = !!document.querySelector('.vollfenster:not(.gross)'), wartet = b.classList.contains('wartet');
   if (b.classList.contains('einhand') !== einhand()) { b.classList.toggle('einhand', einhand()); einpassen(); }
   grossKnopf.style.display = HANDY.aufstellung && wartet && !aufstellungFenster && !dialog ? 'block' : 'none';
