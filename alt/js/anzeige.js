@@ -29,12 +29,12 @@ function RGB(r, gr, b) { let best = 0, d = 1e9; RGBTAB.forEach((f, i) => { const
 const COLOR = n => { Anz.farbe = n & 15; }, BACKCOLOR = n => { Anz.hinten = n & 15; };
 const DEFFILL = n => { Anz.muster = n; Anz.brush = { farbe: null }; };
 function rahmen(x1, y1, x2, y2) { const x = Anz.x; x.strokeStyle = FARBEN[Anz.farbe]; x.lineWidth = 3; x.lineJoin = 'round'; x.strokeRect(x1 + .5, y1 + .5, x2 - x1, y2 - y1); }
-function PBOX(x1, y1, x2, y2) { const x = Anz.x; x.fillStyle = pinsel(); x.fillRect(x1, y1, x2 - x1 + 1, y2 - y1 + 1); rahmen(x1, y1, x2, y2); }
+function PBOX(x1, y1, x2, y2) { if (x2 - x1 > 600 && y2 - y1 > 300) window.WF_STARTBILD = false; const x = Anz.x; x.fillStyle = pinsel(); x.fillRect(x1, y1, x2 - x1 + 1, y2 - y1 + 1); rahmen(x1, y1, x2, y2); }
 const BOX = rahmen;
 let lvx = 0, lvy = 0;
 const LINIE_VON = (y, x) => { lvx = x; lvy = y; };
 function LINIE_BIS(y, x) { const c = Anz.x; c.strokeStyle = FARBEN[Anz.farbe]; c.lineWidth = 3; c.lineCap = 'round'; c.beginPath(); c.moveTo(lvx + .5, lvy + .5); c.lineTo(x + .5, y + .5); c.stroke(); lvx = x; lvy = y; }
-const CLEARW = () => { Anz.x.fillStyle = '#ffffff'; Anz.x.fillRect(0, 0, BR, HO); Anz.cx = Anz.cy = 0; };
+const CLEARW = () => { window.WF_STARTBILD = false; Anz.x.fillStyle = '#ffffff'; Anz.x.fillRect(0, 0, BR, HO); Anz.cx = Anz.cy = 0; };
 // Schrift: SCHRIFT() setzt vorher die Werte des LOGFONT-Blocks
 const CreateFontIndirect = () => ({ h: g.v022c || 28, w: g.v0234 || 700 });
 function SELECT_FONT(f) { if (!f || !f.h) return; const t = MASSE[f.w >= 600 ? 700 : 400]; Anz.schrift = t[f.h] || MASSE[700][f.h] || MASSE[700][32]; Anz.font = `${f.w >= 600 ? 'bold' : 'normal'} ${Anz.schrift[0]}px ${SCHRIFTEN}`; }
@@ -68,11 +68,11 @@ async function LOADBMP(p) {
   const r = { img, b, h, foto: !!o }; if (!o) bildCache[key] = r; return r;
 }
 function PUT(x, y, h) {
-  if (!h) return; if (T.fotos && h.foto) T.fotos.push([x, y, h.b, h.h]); const c = Anz.x; if (h.cv) { c.drawImage(h.cv, x, y, h.b, h.h); return; } if (!h.img) return;
+  if (!h) return; if (!h.cv) window.WF_STARTBILD = /gehtlos/i.test(h.pfad || (h.img && h.img.src) || ''); else if (h.b > 600) window.WF_STARTBILD = !!h.sb; if (T.fotos && h.foto) T.fotos.push([x, y, h.b, h.h]); const c = Anz.x; if (h.cv) { c.drawImage(h.cv, x, y, h.b, h.h); return; } if (!h.img) return;
   const iw = h.img.naturalWidth, ih = h.img.naturalHeight, k = Math.max(h.b / iw, h.h / ih), sw = h.b / k, sh = h.h / k; // fuellend zuschneiden, falls das Bild andere Masse hat
   c.imageSmoothingEnabled = Anz.S !== 1 || k !== 1; c.drawImage(h.img, (iw - sw) / 2, (ih - sh) / 2, sw, sh, x, y, h.b, h.h); c.imageSmoothingEnabled = true;
 }
-function GET(x1, y1, x2, y2) { const b = Math.min(BR, x2 + 1) - x1, h = Math.min(HO, y2 + 1) - y1, S = Anz.S, cv = document.createElement('canvas'); cv.width = b * S; cv.height = h * S; cv.getContext('2d', { alpha: false }).drawImage(Anz.c, x1 * S, y1 * S, b * S, h * S, 0, 0, b * S, h * S); return { cv, b, h }; }
+function GET(x1, y1, x2, y2) { const b = Math.min(BR, x2 + 1) - x1, h = Math.min(HO, y2 + 1) - y1, S = Anz.S, cv = document.createElement('canvas'); cv.width = b * S; cv.height = h * S; cv.getContext('2d', { alpha: false }).drawImage(Anz.c, x1 * S, y1 * S, b * S, h * S, 0, 0, b * S, h * S); return { cv, b, h, sb: window.WF_STARTBILD }; }
 function FREEBMP(h) { if (h && h.cv) { h.cv.width = h.cv.height = 1; h.cv = null; } }
 const CLOSEW = () => {};
 

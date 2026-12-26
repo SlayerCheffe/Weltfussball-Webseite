@@ -104,7 +104,7 @@ function marktZeigen() {
 }
 
 // ---------- Menue untereinander ----------
-const WF_STAND = 'Stand 26.12. 23:35';
+const WF_STAND = 'Version 1.4 · Stand 27.12. 00:02';
 const tafel = HE('div'); tafel.id = 'einhandtafel'; document.body.append(tafel);
 let tafelOffen = '';
 const schoen = t => /^(\S )+\S$/.test(t.trim().replace(/\s+/g, ' ')) ? t.replace(/(\S) (?=\S)/g, '$1').replace(/\s+/g, ' ').trim() : t.trim();
@@ -122,7 +122,7 @@ function tafelBauen() {
     if (auf) for (const e of kopf.querySelectorAll('.meintrag')) block.append(HK(e.textContent, '', () => e.click()));
     tafel.append(block);
   }
-  tafel.append(HE('div', 'standzeile', WF_STAND));
+  tafel.append(HE('div', 'standzeile', `${WF_STAND} · Fenster ${innerWidth}×${innerHeight}, Gerät ${screen.width}×${screen.height}`));
 }
 
 // ---------- Knopf "Grosse Aufstellung" auf dem Aufstellungsbild ----------
@@ -133,6 +133,7 @@ function handyTakt() {
   { const d = $('dialog'), soll = einhand() ? document.body : $('buehne'); if (d.parentNode !== soll) soll.append(d); }
   const b = document.body, dialog = $('dialog').style.display === 'flex', andere = !!document.querySelector('.vollfenster:not(.gross)'), wartet = b.classList.contains('wartet');
   if (b.classList.contains('einhand') !== einhand()) { b.classList.toggle('einhand', einhand()); einpassen(); }
+  { const o = einhand() && !(typeof OL === 'object' && OL.an); if (b.classList.contains('ohnetitel') !== o) { b.classList.toggle('ohnetitel', o); einpassen(); } }
   grossKnopf.style.display = HANDY.aufstellung && wartet && !aufstellungFenster && !dialog ? 'block' : 'none';
   if (einhand() && HANDY.aufstellung && wartet && !HANDY.weg && !dialog) aufstellungZeigen();
   if (einhand() && HANDY.markt && wartet && !dialog) marktZeigen(); else if (marktFenster && (dialog || !einhand())) marktZu();
@@ -144,7 +145,18 @@ function handyTakt() {
   if (!tafelDa) gebaut = false;
   b.classList.toggle('fenster', dialog || !!document.querySelector('.vollfenster')); { const r = $('rolle'), s = [r.scrollLeft, r.scrollTop, document.querySelector('#rahmen').offsetWidth].join(); if (s === HANDY.rolle) knopfSetzen(); HANDY.rolle = s; }
   tafel.style.display = tafelDa ? 'block' : 'none';
-  if (tafelDa) tafel.style.top = Math.ceil($('rahmen').getBoundingClientRect().bottom) + 'px';
+  // Das Spielbild bleibt in einem festen Feld (auch gezoomt), die Liste bekommt den ganzen Rest
+  const rahmen = $('rahmen'); let rest = '';
+  // Das Startbild ("Es geht los ...") braucht im Ein-Hand-Modus niemand: das Menue bekommt den ganzen Bildschirm
+  const ohne = tafelDa && !!window.WF_STARTBILD;
+  b.classList.toggle('ohnebild', ohne);
+  if (ohne) tafel.style.top = '0px';
+  if (tafelDa && !ohne) {
+    const feld = Math.ceil((parseFloat(getComputedStyle(rahmen).marginTop) || 0) + innerWidth * $('buehne').offsetHeight / $('buehne').offsetWidth);
+    tafel.style.top = Math.min(Math.ceil(rahmen.getBoundingClientRect().bottom), feld) + 'px';
+    if (rahmen.offsetWidth > innerWidth + 1) rest = Math.max(0, innerHeight - feld) + 'px';   // gezoomt: auch der untere Teil laesst sich ins Feld schieben
+  }
+  if (rahmen.style.marginBottom !== rest) rahmen.style.marginBottom = rest;
 }
 setInterval(handyTakt, 150);
 
