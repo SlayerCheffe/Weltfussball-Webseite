@@ -380,7 +380,7 @@ aufDenMarkt = function (von, bis, name, staerke, sperre) {
 };
 // Angebot eines Vereins fuer einen eigenen Spieler (aufgerufen aus spiel.js)
 async function realAngebot(q, name, s, betrag) {
-  REAL.angebot = null; if (!istReal()) return betrag;
+  if (REAL) REAL.angebot = null; if (!istReal()) return betrag;
   const preis = alterPreis(betrag, name), c = rKaeufer(q, s, preis);
   if (c) { REAL.angebot = { c, preis }; await SCHRIFT(0, 700, 0, 64, 0, 1); COLOR(g.FarbeDunkelrot); TEXT(420, 250, c.n.trim().padEnd(20)); COLOR(g.FarbeBlau); await SCHRIFT(0, 700, 0, 48, 0, 1); }
   return preis;
@@ -418,7 +418,7 @@ EXTRAS.splice(1, 0, ['Kader der Gegner (Realistisch)', nurBereit(async () => { i
 const rBeimSchreiben = T.beimSchreiben;
 T.beimSchreiben = (name, s) => {
   s = rBeimSchreiben ? rBeimSchreiben(name, s) : s; if (!name.endsWith('.SST')) return s;
-  s += 'EINSTELLUNG ' + JSON.stringify({ aus: g.Taktik$, spiel: g.SpielweiseT$, tempo: g.Tempo, chance: g.ChanceAnzeige, spielN: g.Spielweise, ton: g.v1609, pokal: g.v160a, ansicht: ANSICHT, zuzweit: OL.an ? (OL.tv ? 2 : 1) : 0 }) + '\r\n';
+  s += 'EINSTELLUNG ' + JSON.stringify({ aus: g.Taktik$, spiel: g.SpielweiseT$, tempo: g.Tempo, chance: g.ChanceAnzeige, spielN: g.Spielweise, ton: g.v1609, pokal: g.v160a, ansicht: ANSICHT, winter: g.WFWinter | 0, zuzweit: OL.an ? (OL.tv ? 2 : 1) : 0 }) + '\r\n';
   return istReal() ? s + 'REAL ' + JSON.stringify(REAL, (k, w) => k === 'angebot' || k === 'anKlub' ? undefined : w) + '\r\n' : s;
 };
 const rLaden = M_Laden;
@@ -427,7 +427,8 @@ M_Laden = async function () {
   const s = g.A1ca0$[13] ? dateiLesen(g.A1ca0$[13]) : null; if (!s) return;
   const e = /^EINSTELLUNG (\{.*\})/m.exec(s), r = /^REAL (\{.*\})/m.exec(s);
   if (g.Variante === 3 && r) REAL = JSON.parse(r[1]); else REAL = null;
-  if (e) { const w = JSON.parse(e[1]); for (const i of [1, 2]) { if (w.aus[i] !== undefined) g.Taktik$[i] = w.aus[i]; if (w.spiel[i] !== undefined) g.SpielweiseT$[i] = w.spiel[i]; } for (const i of [1, 2]) if (w.spielN && w.spielN[i] !== undefined) g.Spielweise[i] = w.spielN[i]; g.Tempo = w.tempo; g.ChanceAnzeige = w.chance; g.v1609 = w.ton; g.v160a = w.pokal; if (w.ansicht) { Object.assign(ANSICHT, w.ansicht); ansichtSetzen(); } OL.gespeichert = g.Spielerzahl === 2 ? w.zuzweit | 0 : 0; }
+  g.WFWinter = 0;
+  if (e) { const w = JSON.parse(e[1]); g.WFWinter = w.winter | 0; for (const i of [1, 2]) { if (w.aus[i] !== undefined) g.Taktik$[i] = w.aus[i]; if (w.spiel[i] !== undefined) g.SpielweiseT$[i] = w.spiel[i]; } for (const i of [1, 2]) if (w.spielN && w.spielN[i] !== undefined) g.Spielweise[i] = w.spielN[i]; g.Tempo = w.tempo; g.ChanceAnzeige = w.chance; g.v1609 = w.ton; g.v160a = w.pokal; if (w.ansicht) { Object.assign(ANSICHT, w.ansicht); ansichtSetzen(); } OL.gespeichert = g.Spielerzahl === 2 ? w.zuzweit | 0 : 0; }
 };
 
 

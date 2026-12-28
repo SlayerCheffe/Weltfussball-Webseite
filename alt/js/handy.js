@@ -203,7 +203,7 @@ const neuesOriginal = NEUES_SPIEL;
 NEUES_SPIEL = async function () { if (ANSICHT.einhand) { ANSICHT.einhand = 0; ansichtSetzen(); } return neuesOriginal(); };
 
 // ---------- Menue untereinander ----------
-const WF_STAND = 'Version 1.5 · Stand 27.12. 00:39';
+const WF_STAND = 'Version 1.6 · Stand 28.12. 10:43';
 const tafel = HE('div'); tafel.id = 'einhandtafel'; document.body.append(tafel);
 let tafelOffen = '';
 const schoen = t => /^(\S )+\S$/.test(t.trim().replace(/\s+/g, ' ')) ? t.replace(/(\S) (?=\S)/g, '$1').replace(/\s+/g, ' ').trim() : t.trim();
@@ -212,7 +212,7 @@ function tafelBauen() {
   const eintraege = [...document.querySelectorAll('#menue .mpunkt')];
   const finde = name => [...document.querySelectorAll('#menue .meintrag')].find(e => e.textContent === name);
   const schnell = HE('div', 'schnell');
-  schnell.append(HK('Aufstellung', '', () => finde('Aufstellung').click()), HK('Fertig – Spieltag', 'vor', () => finde('Weiter').click()));
+  schnell.append(HK('Aufstellung', '', () => finde('Aufstellung').click()), HK(typeof pauseArt === 'function' && pauseArt() ? `Fertig – ${pauseName(pauseArt())}` : 'Fertig – Spieltag', 'vor', () => finde('Weiter').click()));
   tafel.append(schnell);
   for (const kopf of eintraege) {
     const titel = schoen(kopf.querySelector('span').textContent).replace('FERTIG', 'FERTIG'); if (/^F ?E ?R ?T/.test(titel)) continue;

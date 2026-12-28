@@ -300,7 +300,7 @@ const olReplayLeer = async () => { while (OL.ops.length || OL.zeichnet) { if (!O
 const olWeiterAlt = M_Weiter;
 M_Weiter = async function () {
   if (!OL.an || OL.laeuft) return olWeiterAlt(); const m = OL.mein; if (!m) return; if (OL.rolle === 'gast' && OL.replay) return;
-  if (g.Spieltag < 31 && !(g.WeltTag === 0 && g.Spieltag === 30)) { g.AktSpieler = m; g.Wahl = 0; await AUFSTELLUNG_PRUEFEN(); if (g.Wahl !== 2) return; await MANNSCHAFTSSTAERKE(); }
+  if (g.Spieltag < 31 && !pauseArt() && !(g.WeltTag === 0 && g.Spieltag === 30)) { g.AktSpieler = m; g.Wahl = 0; await AUFSTELLUNG_PRUEFEN(); if (g.Wahl !== 2) return; await MANNSCHAFTSSTAERKE(); }
   olPaketPruefen(true); olFertigSetzen(m, true);
 };
 function olFertigSetzen(m, an) {
