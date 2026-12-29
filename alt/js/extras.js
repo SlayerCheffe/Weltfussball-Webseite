@@ -51,6 +51,7 @@ function standEinlesen() { const i = document.createElement('input'); i.type = '
 async function standLoeschen() { const n = await waehleStand('Welchen Spielstand löschen?'); if (!n) return; if (Speicher.lies(n) === null) { await ALERT(1, ` ${n} ist mitgeliefert und kann nicht gelöscht werden.`, 1, 'OK'); return; } if (await ALERT(3, ` ${n} wirklich löschen?`, 2, 'Löschen|Abbrechen') === 1) Speicher.loesche(n); }
 async function namenZurueck() { const l = dateiListe('.DAT').map(e => e.name).filter(n => !/^REKORD/.test(n) && Speicher.lies(n) !== null); if (!l.length) { await ALERT(1, ' Es sind keine geänderten Vereine oder Spieler gespeichert.', 1, 'OK'); return; } if (await ALERT(3, ' Alle geänderten Vereine und Spieler löschen?| Das nächste neue Spiel nutzt dann wieder die mitgelieferten Namen.', 2, 'Löschen|Abbrechen') === 1) for (const n of l) Speicher.loesche(n); }
 async function zurWahl() { if (await ALERT(2, ' Zurück zur Auswahl Alte / Neue Regeln?| Nicht gespeicherte Spiele gehen verloren.', 2, 'Ja|Abbrechen') === 1) location.href = '../index.html'; }
+async function zurUebersicht() { if (await ALERT(2, ' Spiel wirklich verlassen?' + (g.Spielerzahl > 0 ? '| Es wird vorher gesichert.' : ''), 2, 'Ja|Abbrechen') !== 1) return; if (g.Spielerzahl > 0) try { await autoSichern(); } catch (e) { console.error(e); } window.UEBERSICHT.zurueck(); }
 const zeigeAnsicht = () => fenster((d, zu, taste) => {
   const b = document.createElement('div'); b.className = 'meldung ansicht';
   const zeile = (titel, feld, liste) => `<p>${titel}</p><div class="wahlreihe">${liste.map(([w, t]) => `<button type="button" data-f="${feld}" data-w="${w}">${t}</button>`).join('')}</div>`;
@@ -61,6 +62,7 @@ const zeigeAnsicht = () => fenster((d, zu, taste) => {
 });
 const nurBereit = f => () => { if ((menueWarter || menueFrei) && $('dialog').style.display !== 'flex') f(); };
 const EXTRAS = [['Schrift, Zoom und Ein-Hand', nurBereit(zeigeAnsicht)], ['Versionsübersicht', nurBereit(zeigeVersionen)], ['Bedienungs-Anleitung', nurBereit(() => zeigeSeite('Bedienungs-Anleitung', 'Anleitung_Spieler.html'))], ['Technische Beschreibung', nurBereit(() => zeigeSeite('Technische Beschreibung', 'Anleitung_Technik.html'))], ['Spielstand als Datei sichern', nurBereit(standSichern)], ['Spielstand-Datei einlesen', nurBereit(standEinlesen)], ['Spielstand löschen', nurBereit(standLoeschen)], ['Geänderte Namen zurücksetzen', nurBereit(namenZurueck)], ['Zur Auswahl Alte / Neue Regeln', nurBereit(zurWahl)]];
+if (window.UEBERSICHT && window.UEBERSICHT.an) EXTRAS.push(['Zur Spieleübersicht', nurBereit(zurUebersicht)]);
 
 // ---------- Start ----------
 async function spielStarten() {
@@ -68,5 +70,10 @@ async function spielStarten() {
   const z = new Uint16Array(3); (window.crypto || window.msCrypto).getRandomValues(z); setSeed(z[0], z[1], z[2]);
   g.FensterBreite = 1440; g.FensterHoehe = 900; if (matchMedia('(pointer:coarse)').matches) document.body.classList.add('beruehrung');
   einpassen(); $('lade').style.display = 'none';
+  if (/[?&]weiter=1/.test(location.search)) {   // von der Startseite: neuesten Spielstand ohne Nachfrage laden
+    history.replaceState(null, '', location.pathname);
+    const s = Speicher.liste().filter(e => /\.SST$/.test(e.name)).sort((a, b) => b.zeit - a.zeit)[0];
+    if (s) { T.alert = (t, m, d, k) => { T.alert = null; if (!String(k).startsWith('Neustart|Laden')) return ALERT(t, m, d, k); T.dateiwahl = () => { T.dateiwahl = null; return s.name; }; return 2; }; }
+  }
   try { await HAUPTPROGRAMM(); } catch (e) { console.error(e); await ALERT(3, ' Es ist ein Fehler aufgetreten:| ' + String(e.message).slice(0, 80) + '| | Bitte dem Entwickler melden. Das Spiel startet neu.', 1, 'OK'); location.reload(); }
 }

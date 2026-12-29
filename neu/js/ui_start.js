@@ -3,7 +3,7 @@
 'use strict';
 const U=window.U,esc=U.esc;
 const ball='<svg width="74" height="74" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="46" fill="#fff" stroke="#000" stroke-width="5"/><path d="M50 30 L69 44 L62 66 L38 66 L31 44Z" fill="#000"/><path d="M50 30V6M69 44L92 37M62 66L76 87M38 66L24 87M31 44L8 37" stroke="#000" stroke-width="5"/></svg>';
-U.neu=null;U.sinfo=null;
+U.neu=null;U.sinfo=null;U.UE=window.UEBERSICHT&&window.UEBERSICHT.an?window.UEBERSICHT:null;
 const PV=[];  // Vorschau der Vereine: Staerke aus den Daten
 function vstark(i){if(PV[i]===undefined){const k=W.KADER[i];if(!k)PV[i]=0;else{const a=k.split('|').map(x=>+x.split(';')[3]/10).sort((x,y)=>y-x).slice(0,14);PV[i]=a.reduce((s,x)=>s+x,0)/14;}}return PV[i];}
 const pw=i=>{const v=W.VEREINE[i];return {i:i,kz:v[2],f1:v[5],f2:v[6]};};
@@ -13,7 +13,7 @@ ${rg?`<button class="gr breit" style="margin-bottom:12px" data-a="raumzur">Zurü
 <button class="${i?'bl':'gr'} breit" style="margin-bottom:12px" data-a="neuspiel">Neues Spiel</button><button class="we breit" style="margin-bottom:12px" data-a="ladenseite">Spielstand laden</button>
 <button class="vi breit" style="margin-bottom:12px" data-a="netzstart">Zu zweit mit zwei Geräten</button><button class="vi breit" style="margin-bottom:12px" data-a="tvstart">Auf dem Fernseher, Handys als Steuerung</button>
 <div class="reihe" style="margin-bottom:12px"><button class="we klein" data-a="anleitung">Anleitung</button><button class="we klein" data-a="versionen">Versionen</button><button class="we klein" data-a="zurwahl">Alte Regeln</button></div>
-${U.installHinweis()}<p class="nt zent">Version ${W.VERSION} · von Slayer Cheffe<br>Privates Fanprojekt. Die Stärken sind Schätzungen, das Alter wird bei jedem Spiel ausgelost.</p></div></div>`;};
+${U.UE?'<button class="we breit" style="margin-bottom:12px" data-a="uebersicht">Zur Spieleübersicht</button>':''}${U.installHinweis()}<p class="nt zent">Version ${W.VERSION} · von Slayer Cheffe<br>Privates Fanprojekt. Die Stärken sind Schätzungen, das Alter wird bei jedem Spiel ausgelost.</p></div></div>`;};
 U.installHinweis=function(){const ios=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);const app=window.navigator.standalone||(window.matchMedia&&matchMedia('(display-mode: standalone)').matches);if(!ios||app||U.opt.keinTipp)return '';return `<div class="karte"><b class="dr">Tipp: Vollbild ohne Safari-Leisten</b><p class="nt">Tippe in Safari auf „Teilen“ und dann auf „Zum Home-Bildschirm“. Danach startest du das Spiel wie eine App, auch ohne Internet. Spielstände aus Safari nimmst du mit „Als Datei sichern“ mit.</p><button class="we klein" data-a="tippweg">Nicht mehr zeigen</button></div>`;};
 U.A.raumzur=()=>U.beitreten(U.raum().code);
 U.A.tippweg=()=>{U.opt.keinTipp=1;U.optSpeichern();U.zeichne();};
@@ -56,10 +56,11 @@ U.I.spdatei=async(v,d,e)=>{const f=e.files&&e.files[0];if(!f)return;try{const b=
 U.A.spladen=async d=>{const x=await U.hole(d.s);if(!x){U.toast('Dieser Spielstand ist nicht lesbar.',true);return;}if(U.netz&&U.netz.lade){U.netz.lade(x);return;}U.neu=null;U.oeffne(x);if(U.raumFrage)U.raumFrage(x);};
 U.A.spweg=d=>U.frage('Diesen Spielstand löschen?','Ja, löschen',async()=>{await U.loesche(d.s);if(U.sinfo&&d.s===U.sinfo.slot)U.sinfo=null;ladenListe();},true);
 U.A.hauptmenue=()=>U.frage('Zum Hauptmenü? Das Spiel ist gesichert.','Ja',async()=>{if(U.modus!=='gast')U.auto();if(U.netz)U.netz.ende();U.netz=null;U.modus='lokal';U.seite='start';U.S=null;U.blaetter=[];await start();});
+U.A.uebersicht=()=>{if(U.seite!=='spiel'){U.UE.zurueck();return;}U.frage('Spiel wirklich verlassen? Es wird vorher gesichert.'+(U.netz?' Das gemeinsame Spiel ist so lange unterbrochen.':''),'Ja, zur Spieleübersicht',async()=>{if(U.modus!=='gast'&&U.modus!=='tv')await U.sichere('auto-'+(U.S.gid||'0'),'Automatisch gesichert');U.UE.zurueck();});};
 U.A.versionen=()=>U.blatt('Versionen',()=>window.WF_VERSIONEN_FUER('neu').map(v=>`<div class="karte"><h2>Version ${v.v} <span class="nt" style="font-weight:400">${v.d}, ${esc(v.t)}</span></h2><ul style="margin:0;padding-left:20px">${v.p.map(p=>`<li style="margin:4px 0">${esc(p)}</li>`).join('')}</ul></div>`).join(''));
 U.A.anleitung=()=>U.blatt('Anleitung',()=>`<p><b>Neue Regeln</b></p><button class="gr breit" style="margin-bottom:9px" data-a="doku" data-v="Anleitung_Neu_Spieler.html">Anleitung für Spieler</button><button class="bl breit" data-a="doku" data-v="Anleitung_Neu_Technik.html">Alle Zahlen und Formeln</button>`);
 U.A.doku=d=>{U.blatt('Anleitung',()=>`<iframe src="../anleitung/${d.v}" title="Anleitung" style="width:100%;height:72vh;border:2px solid #000;border-radius:8px;background:#fff"></iframe>`);};
-async function start(){U.zeichne();const l=await U.staende();const A=l.filter(s=>s.slot.startsWith('auto-'));U.sinfo=A[0]||null;if(U.seite==='start')U.zeichne();for(const x of A.slice(8))U.loesche(x.slot);}
+async function start(){U.zeichne();const l=await U.staende();const A=l.filter(s=>s.slot.startsWith('auto-'));U.sinfo=A[0]||null;if(U.seite==='start')U.zeichne();if(/[?&]weiter=1/.test(location.search)){history.replaceState(null,'',location.pathname);if(U.sinfo&&U.seite==='start'&&!U.netz)await U.A.weiterspielen();}for(const x of A.slice(8))U.loesche(x.slot);}
 U.start=start;
 window.addEventListener('DOMContentLoaded',()=>{document.body.insertAdjacentHTML('beforeend','<div id="toast" role="status"></div>');start();
   if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('../sw.js').catch(()=>{});});

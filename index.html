@@ -44,6 +44,7 @@ dialog{border:3px solid #000;border-radius:12px;padding:0;max-width:720px;width:
 </main>
 <dialog id="d"><div class="dk"><span id="dt"></span><button type="button" aria-label="Schließen">✕</button></div><div id="di"></div></dialog>
 <script src="versionen.js"></script>
+<script src="uebersicht.js"></script>
 <script>
 (function(){'use strict';
 const $=i=>document.getElementById(i),V=window.WF_VERSIONEN_ALLE.map(v=>({v:v.v,d:v.d,t:v.t,p:[].concat(v.g,v.alt.map(x=>'Alte Regeln: '+x),v.neu.map(x=>'Neue Regeln: '+x))}));const esc=t=>String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;');
@@ -51,6 +52,16 @@ $('ver').textContent=V[0]?'Version '+V[0].v:'';
 const lies=k=>{try{return localStorage.getItem(k);}catch(e){return null;}},merk=(k,v)=>{try{localStorage.setItem(k,v);}catch(e){}};
 const r=/raum=([A-Za-z0-9]{6})/.exec(location.hash);if(r)location.replace('neu/index.html#raum='+r[1]);
 const l=lies('wf-letzt');if(l){const e=$(l==='alt'?'ra':'rn');const s=document.createElement('span');s.className='letzt';s.textContent='zuletzt gespielt';e.appendChild(s);}
+/* Spieleübersicht und unterbrochenes Spiel */
+const UE=window.UEBERSICHT.an?window.UEBERSICHT:null;
+if(UE){const b=document.createElement('button');b.type='button';b.textContent='Zur Spieleübersicht';b.onclick=UE.zurueck;document.querySelector('.reihe').appendChild(b);}
+const hatAlt=()=>{try{for(let i=0;i<localStorage.length;i++)if(/^weltfussball\/(?!zeit\/).*\.SST$/.test(localStorage.key(i)))return true;}catch(e){}return false;};
+const hatNeu=async()=>{try{for(let i=0;i<localStorage.length;i++)if(localStorage.key(i).startsWith('wfn-i-auto-'))return true;}catch(e){}
+  try{if(indexedDB.databases&&!(await indexedDB.databases()).some(x=>x.name==='weltfussball-neu'))return false;
+    return await new Promise(ok=>{const r=indexedDB.open('weltfussball-neu',1);r.onupgradeneeded=()=>{r.result.createObjectStore('d');r.result.createObjectStore('i');};r.onerror=()=>ok(false);r.onsuccess=()=>{const D=r.result,k=D.transaction('i').objectStore('i').getAllKeys();k.onsuccess=()=>{D.close();ok(k.result.some(x=>String(x).startsWith('auto-')));};k.onerror=()=>{D.close();ok(false);};};});}catch(e){return false;}};
+if(!r&&l&&!window.WF_ORDNER&&!/[?&]wahl=1/.test(location.search))(async()=>{if(!(l==='alt'?hatAlt():await hatNeu())||$('d').open)return;
+  $('dt').textContent='Unterbrochenes Spiel';$('di').innerHTML=`<div class="karte"><h2>${l==='alt'?'Alte Regeln':'Neue Regeln'}</h2><p>Dein letztes Spiel ist gespeichert.</p></div><div class="reihe" style="margin:11px;flex-direction:column"><a href="${l==='alt'?'alt':'neu'}/index.html?weiter=1" style="background:#00A000;color:#fff">Spiel fortsetzen</a><button type="button" id="zh">Zum Hauptmenü</button>${UE?'<button type="button" id="zu">Zur Spieleübersicht</button>':''}</div>`;
+  $('d').showModal?$('d').showModal():$('d').setAttribute('open','');$('zh').onclick=()=>$('d').close?$('d').close():$('d').removeAttribute('open');if(UE)$('zu').onclick=UE.zurueck;})();
 $('rn').onclick=()=>merk('wf-letzt','neu');$('ra').onclick=()=>merk('wf-letzt','alt');
 const zeig=(t,h)=>{$('dt').textContent=t;$('di').innerHTML=h;$('d').showModal?$('d').showModal():$('d').setAttribute('open','');};$('d').querySelector('button').onclick=()=>$('d').close?$('d').close():$('d').removeAttribute('open');$('d').onclick=e=>{if(e.target===$('d'))$('d').close();};
 $('bv').onclick=()=>zeig('Versionen',V.map(v=>`<div class="karte"><h2>Version ${esc(v.v)} <small>(${esc(v.d)}, ${esc(v.t)})</small></h2><ul>${v.p.map(p=>`<li>${esc(p)}</li>`).join('')}</ul></div>`).join(''));
